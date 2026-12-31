@@ -1,0 +1,98 @@
+sources:
+  - id: src-changhe-stele
+    title: 大唐故使持节都督黔思费等十六州诸军事黔州刺史常府君碑（敦煌写本）
+    author: 李义府
+    year: 唐高宗时期（约 7 世纪中叶）
+    tier: contemporary
+    archiveOrCitation: 法国国家图书馆藏敦煌写本 P.2640；录文见《魏晋南北朝隋唐史资料》第 2 辑（1980）
+    reliability: 0.90
+    biasNote: 碑主为唐初北军将领且由高宗朝宰相撰文，对常何功勋有颂扬色彩，但对其原属东宫阵营及后受秦王收拢的履历无法虚构。
+    excerpt: 碑文追叙常何在武德九年政变中倒向秦王、启闭玄武门之关键经过。
+  - id: src-zhenguan-zhengyao
+    title: 贞观政要·卷七·文史
+    author: 吴兢
+    year: 约 720 年
+    tier: contemporary
+    archiveOrCitation: 上海古籍出版社点校本卷七〈论文史第二十八〉
+    reliability: 0.85
+    biasNote: 编纂主旨在于为唐玄宗树立「贞观之治」政治典范，倾向美化和理性化太宗形象，但仍保留太宗索观国史与谏臣反驳的记录。
+  - id: src-jiutangshu-1
+    title: 旧唐书·卷一·高祖本纪
+    author: 刘昫等
+    year: 945 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷一
+    reliability: 0.78
+    biasNote: 依据唐代实录与国史删修，对武德九年六月至八月间册立太子、传位太上皇的诏令日期保存准确，但对政治动机行文隐讳。
+  - id: src-jiutangshu-64
+    title: 旧唐书·卷六十四·隐太子建成传
+    author: 刘昫等
+    year: 945 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷六十四
+    reliability: 0.65
+    biasNote: 底本直接源于贞观年间经太宗审阅修订的《高祖实录》《今上实录》，对李建成存在显著的负面定性与胜者书写偏见。
+  - id: src-jiutangshu-68
+    title: 旧唐书·卷六十八·尉迟敬德传
+    author: 刘昫等
+    year: 945 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷六十八
+    reliability: 0.75
+    biasNote: 侧重渲染尉迟敬德个人忠勇救主，但无意间保留了政变当日其「贯甲持矛」直入高祖泛舟海池之所的武装威慑细节。
+  - id: src-jiutangshu-2
+    title: 旧唐书·卷二·太宗本纪上
+    author: 刘昫等
+    year: 945 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷二
+    reliability: 0.70
+    biasNote: 承袭太宗朝官方定调，着力突出太宗平定天下之功与被迫自卫形象，需与异见史料对勘。
+  - id: src-xintangshu-79
+    title: 新唐书·卷七十九·隐太子建成传
+    author: 欧阳修、宋祁
+    year: 1060 年
+    tier: secondary
+    archiveOrCitation: 中华书局点校本卷七十九
+    reliability: 0.62
+    biasNote: 宋代重修在《旧唐书》基础上删繁就简，文笔更偏向道德评判，进一步强化了李建成「荒淫纵酒」的脸谱化印象。
+  - id: src-tongjian-191
+    title: 资治通鉴·卷一百九十一·唐纪七
+    author: 司马光
+    year: 1084 年
+    tier: secondary
+    archiveOrCitation: 中华书局点校本卷一百九十一（武德九年）
+    reliability: 0.80
+    biasNote: 司马光综合《实录》、旧史及杂记剪裁成编，时间线极为严密，但受正统名分观与既有实录叙事制约，仍采用东宫先谋伏杀之框架。
+  - id: src-tongjian-197
+    title: 资治通鉴·卷一百九十七·唐纪十三
+    author: 司马光
+    year: 1084 年
+    tier: secondary
+    archiveOrCitation: 中华书局点校本卷一百九十七（贞观十七年）
+    reliability: 0.88
+    biasNote: 详录太宗与房玄龄、朱子奢关于帝王观史的问答，及太宗审阅「六月四日事」后命「削去浮词，直书其事」的关键指令。
+  - id: src-taiji-arch
+    title: 唐长安城太极宫遗址考古勘察与布局复原资料
+    author: 中国社会科学院考古研究所西安唐城工作队
+    year: 1959 年起持续勘测
+    tier: archaeological
+    archiveOrCitation: 《考古》历年长安城勘察简报及太极宫平面复原图
+    reliability: 0.94
+    biasNote: 夯土城垣与门址格局属客观物质遗存，不受唐初政治叙事影响；惟建筑内部细部动线仍需结合文献复原。
+  - id: src-chen-yinke-1943
+    title: 唐代政治史述论稿·中篇〈政治革命及党派分野〉
+    author: 陈寅恪
+    year: 1943 年
+    tier: secondary
+    archiveOrCitation: 重庆商务印书馆初版；上海古籍出版社重印本
+    reliability: 0.90
+    biasNote: 开创现代学界打破玄武门胜者神话的先河，但部分推论在《常何墓碑》录文全面刊布前提出，需与后续敦煌考证互补。
+  - id: src-huang-yongnian-1983
+    title: 敦煌写本《常何墓碑》和唐前期宫廷政变中的玄武门
+    author: 黄永年
+    year: 1983 年
+    tier: secondary
+    archiveOrCitation: 《1983 年全国敦煌学术讨论会论文集》，甘肃人民出版社；收入《北朝隋唐史论集》
+    reliability: 0.91
+    biasNote: 结合敦煌写本 P.2640 精密考辨北门禁军易帜机制，论证扎实；对部分宫廷动机推断属于合理的历史阐释。

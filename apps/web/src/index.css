@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --fw-paper: #FAF7F2;
+  --fw-surface: #FFFDF9;
+  --fw-surface-alt: #F3EDE2;
+  --fw-surface-hover: #EFE7D8;
+  --fw-ink: #1C1917;
+  --fw-ink-secondary: #57534E;
+  --fw-ink-muted: #78716C;
+  --fw-border: #E4DDD0;
+  --fw-border-strong: #CFC4B1;
+
+  /* Epistemic archival ink palette */
+  --fw-cinnabar: #991B1B;
+  --fw-cinnabar-bg: #FEF2F2;
+  --fw-cinnabar-border: #F5C2C2;
+
+  --fw-ochre: #B45309;
+  --fw-ochre-bg: #FFFBEB;
+  --fw-ochre-border: #F4D58D;
+
+  --fw-jade: #1E5631;
+  --fw-jade-bg: #F0F7F2;
+  --fw-jade-border: #B8DCC3;
+
+  --fw-indigo: #1D4ED8;
+  --fw-indigo-bg: #EFF6FF;
+  --fw-indigo-border: #BFDBFE;
+}
+
+.dark {
+  --fw-paper: #121110;
+  --fw-surface: #1B1917;
+  --fw-surface-alt: #24211E;
+  --fw-surface-hover: #2C2824;
+  --fw-ink: #F5F0E6;
+  --fw-ink-secondary: #C2B8AA;
+  --fw-ink-muted: #8F8578;
+  --fw-border: #302C27;
+  --fw-border-strong: #453F38;
+
+  --fw-cinnabar: #F87171;
+  --fw-cinnabar-bg: rgba(153, 27, 27, 0.22);
+  --fw-cinnabar-border: rgba(248, 113, 113, 0.38);
+
+  --fw-ochre: #FBBF24;
+  --fw-ochre-bg: rgba(180, 83, 9, 0.2);
+  --fw-ochre-border: rgba(251, 191, 36, 0.36);
+
+  --fw-jade: #4ADE80;
+  --fw-jade-bg: rgba(30, 86, 49, 0.25);
+  --fw-jade-border: rgba(74, 222, 128, 0.36);
+
+  --fw-indigo: #60A5FA;
+  --fw-indigo-bg: rgba(29, 78, 216, 0.22);
+  --fw-indigo-border: rgba(96, 165, 250, 0.38);
+}
+
+@layer base {
+  html {
+    background-color: var(--fw-paper);
+    color: var(--fw-ink);
+    font-family: 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--fw-paper);
+    color: var(--fw-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.archival-card {
+  background-color: var(--fw-surface);
+  border: 1px solid var(--fw-border);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+}
+
+.dark .archival-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.archival-rule {
+  border-color: var(--fw-border);
+}
+
+.archival-paper-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fw-border) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fw-border) 42%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Shockwave animation for affected edges & nodes in DAG */
+@keyframes shockwave-dash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dag-edge-shockwave {
+  stroke-dasharray: 8 4;
+  animation: shockwave-dash 0.9s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dag-node-pulse {
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fw-surface-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fw-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fw-ink-muted);
+}

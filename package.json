@@ -1,0 +1,28 @@
+{
+  "name": "fact-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "史鉴 FactWiki — GitHub-backed falsifiable historical fact wiki with live Epistemic Truth Maintenance",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ping-coder/fact-wiki.git"
+  },
+  "scripts": {
+    "validate": "pnpm --filter @factwiki/cli run validate",
+    "build:data": "pnpm --filter @factwiki/cli run build:data",
+    "diff:data": "pnpm --filter @factwiki/cli run diff",
+    "build:web": "pnpm --filter @factwiki/web run build",
+    "build": "pnpm run build:data && pnpm run build:web",
+    "dev": "pnpm --filter @factwiki/web run dev",
+    "test": "pnpm --filter @factwiki/schema --filter @factwiki/engine --filter @factwiki/cli run test",
+    "test:e2e": "pnpm --filter @factwiki/e2e run test:e2e",
+    "typecheck": "pnpm -r --if-present run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

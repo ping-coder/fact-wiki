@@ -1,0 +1,82 @@
+sources:
+  - id: src-shiji-73
+    title: 史记·卷七十三·白起王翦列传
+    author: 司马迁
+    year: 约公元前 91 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷七十三
+    reliability: 0.78
+    biasNote: 成书距长平之战已逾一百六十年，司马迁依据秦记与战国传闻剪裁，「四十万」「过半」等整数存在古代史书常见的概数修辞与夸大倾向。
+    excerpt: 括军败，卒四十万人降武安君……乃挟诈而尽阬杀之，遗其小者二百四十人归赵。前后斩首虏四十五万人。
+  - id: src-shiji-43
+    title: 史记·卷四十三·赵世家
+    author: 司马迁
+    year: 约公元前 91 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷四十三
+    reliability: 0.76
+    biasNote: 保留了赵国视角的换将压力、外交求助与战后邯郸保卫战编年，但同样受赵氏叙事与战国策士传言影响。
+  - id: src-shiji-81
+    title: 史记·卷八十一·廉颇蔺相如列传
+    author: 司马迁
+    year: 约公元前 91 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷八十一
+    reliability: 0.74
+    biasNote: 为凸显廉颇老成持重与反间计戏剧性，将赵括塑造为只读父书、不知变通的单一反面典型。
+  - id: src-zhanguoce-zhao
+    title: 战国策·赵策四
+    author: 刘向编订
+    year: 西汉末年（前 1 世纪）
+    tier: primary
+    archiveOrCitation: 上海古籍出版社校注本《战国策·赵策四》
+    reliability: 0.65
+    biasNote: 战国策士游说辞令汇编，文学渲染较强，但保留了长平期间赵国粮饷枯竭、向齐借粟受阻等重要外交与经济背景。
+  - id: src-shiji-15
+    title: 史记·卷十五·六国年表
+    author: 司马迁
+    year: 约公元前 91 年
+    tier: primary
+    archiveOrCitation: 中华书局点校本卷十五
+    reliability: 0.84
+    biasNote: 依据秦国《秦记》简明纪年，时间锚点较为可靠（前 262–前 257 年邯郸之战），但缺乏战场具体伤亡细目。
+  - id: src-yonglu-1996
+    title: 长平之战遗址永录 1 号尸骨坑发掘简报
+    author: 石金鸣、宋建忠
+    year: 1996 年
+    tier: archaeological
+    archiveOrCitation: 《文物》1996 年第 6 期
+    reliability: 0.96
+    biasNote: 新中国成立以来对长平之战遗址的首次正式抢救性科学发掘，骨骼病理学观察严谨客观；惟单座坑体受历代农耕扰动，无法直接等同全战场埋骨总数。
+  - id: src-shuihudi-junjue
+    title: 睡虎地秦墓竹简·秦律十八种（军爵律）
+    author: 睡虎地秦墓竹简整理小组
+    year: 1975 年出土 / 1990 年出版
+    tier: archaeological
+    archiveOrCitation: 文物出版社《睡虎地秦墓竹简》（1990 年）〈军爵律〉
+    reliability: 0.95
+    biasNote: 出土战国晚期秦基层法律吏「喜」的实务律令抄本，真实反映秦军「斩首授爵」与行政核算制度；其抄写年代略晚于长平，但制度一脉相承。
+  - id: src-gaoping-survey
+    title: 山西高平丹河沿岸长平之战遗址考古调查资料
+    author: 高平市博物馆等
+    year: 20 世纪 90 年代起
+    tier: archaeological
+    archiveOrCitation: 高平市博物馆长平之战遗址踏勘与散见遗存档案
+    reliability: 0.85
+    biasNote: 丹河沿岸多处散见人骨层与兵器显示战场分布广袤，但未经过大规模全面科学发掘，无法据此精确统计个体数量。
+  - id: src-yang-kuan-zhanguo
+    title: 战国史（增订新版）
+    author: 杨宽
+    year: 2003 年
+    tier: secondary
+    archiveOrCitation: 上海人民出版社《战国史》（2003 年增订新版）
+    reliability: 0.90
+    biasNote: 综合传世文献与战国简牍系统重构秦赵决战战略逻辑与后勤动员，代表中国战国史研究权威观点。
+  - id: src-ge-jianxiong-pop
+    title: 中国人口史·第一卷（先秦至南北朝时期）
+    author: 葛剑雄主编
+    year: 2002 年
+    tier: secondary
+    archiveOrCitation: 复旦大学出版社《中国人口史》第一卷（2002 年）
+    reliability: 0.88
+    biasNote: 依托古代户口、耕地与动员率模型估算战国各国人口规模，受先秦缺乏精确户籍普查限制，结论为合理区间估计而非精确数值。

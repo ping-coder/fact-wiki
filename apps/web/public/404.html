@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>史鉴 FactWiki · 正在跳转</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var base = loc.pathname.indexOf('/fact-wiki/') === 0 ? '/fact-wiki/' : '/';
+        var rel = loc.pathname.slice(base.length).replace(/^\/+/, '');
+        var hash = rel ? '#/' + rel + loc.search : '#/';
+        loc.replace(base + hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#FAF7F2;color:#1C1917;font-family:serif;padding:2rem;">
+    <p>正在前往史鉴 FactWiki 档案库……</p>
+  </body>
+</html>

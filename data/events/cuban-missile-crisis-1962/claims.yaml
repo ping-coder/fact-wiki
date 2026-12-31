@@ -1,0 +1,111 @@
+claims:
+  - id: sc-backchannel-trade-real
+    title: 美苏在危机高潮期确实达成了「朱庇特换古巴」的秘密外交交易
+    statement: 10 月 27 日晚罗伯特·肯尼迪与多勃雷宁的秘密保证及 1963 年 4 月如约撤弹，证明美方作出了实质性的双边妥协。
+    detail: >-
+      秘密交易是破解「公共威慑全胜论」的决定性枢轴；一旦该节点依托的密电与备忘录被证伪，整个秘密妥协结论将轰然倒塌。
+    layer: sub_claim
+    priorNote: 须同时核对美方内部备忘录与俄方驻美大使即时电报的一致性。
+    consensusLabel: 解密档案铁证
+    tags:
+      - 秘密交易
+      - 朱庇特导弹
+  - id: sc-trollope-ploy-deliberate
+    title: 肯尼迪在极端主战压力下主动选择外交降温路径
+    statement: ExComm 原音证明总统拒斥了军方立即空袭入侵的建议，有意识利用赫鲁晓夫 10 月 26 日软函制造回旋余地。
+    detail: >-
+      这修正了「白宫一致铁板一块强硬施压」的简化印象，展现出文官最高决策者与军方鹰派的剧烈路线张力。
+    layer: sub_claim
+    priorNote: 依托未剪辑白宫椭圆办公室原始录音。
+    consensusLabel: 学界主流共识
+    tags:
+      - 决策过程
+      - 文官控军
+  - id: sc-invasion-would-trigger-nukes
+    title: 若美军发动登陆入侵古巴，驻古战术核武器极可能引发实战核交锋
+    statement: 在美国情报界完全不知情的前提下，古巴岛内已就位的 98 枚战术核弹头赋予了前线苏军直接核毁灭登陆滩头的能力。
+    detail: >-
+      这说明危机距核战争绝不是「只需打一场可控常规战役」的遥远距离。
+    layer: sub_claim
+    priorNote: 须以 1992 年哈瓦那披露与俄军运输清单证实战术核弹头实际抵古。
+    consensusLabel: 后冷战史学共识
+    tags:
+      - 战术核武器
+      - 核升级
+  - id: sc-b59-brink-catastrophe
+    title: B-59 潜艇事件将全球推入脱离两国元首控制的即刻核爆边缘
+    statement: 信号深水炸弹引发的严重误判与深潜断联环境，使一艘常规潜艇的核鱼雷发射权瞬间系于阿尔希波夫一人的反对票。
+    detail: >-
+      哪怕白宫与克里姆林宫双方都怀抱和平意愿，也完全可能在海洋水下被一线误判意外拽入核战争。
+    layer: sub_claim
+    priorNote: 须区分「美军投掷信号炸弹事实」与「艇内三人投票机制」。
+    consensusLabel: 2002 年解密后共识
+    tags:
+      - B-59
+      - 误判风险
+  - id: sc-triumphalist-myth-incomplete
+    title: 传统「单边强硬逼退苏联」叙述遗漏了秘密让步与底层失控风险
+    statement: 将危机总结为「眼瞪着眼对方先眨眼」掩盖了双边互让和侥幸逃生的真相，在方法论上存在严重的幸存者偏差。
+    detail: >-
+      这一反思直接受到《十三天》刻意隐瞒口径和腊斯克公众名言的持续抗辩。
+    layer: sub_claim
+    priorNote: 需注意早期隐瞒本身亦是冷战北约联盟政治的产物。
+    consensusLabel: 当代冷战史学主流
+    tags:
+      - 幸存者偏差
+      - 叙事解构
+  - id: sc-decision-misperception
+    title: 美苏双方在严重信息盲区与指挥链失控中博弈
+    statement: 苏联地空军擅自击落 U-2、美方完全漏判古巴战术核武器以及海军信号弹引发潜艇核危机，证明双边理性威慑远非精密可控。
+    detail: >-
+      这直接支撑了对经典「单一理性行为体」简化模型的批判。
+    layer: sub_claim
+    priorNote: 跨军种与跨国档案共同印证了「战争迷雾」的系统性。
+    consensusLabel: 高度共识
+    tags:
+      - 指挥失控
+      - 情报盲区
+  - id: cl-secret-jupiter-deal
+    title: 古巴导弹危机的和平收场依赖秘密「朱庇特换古巴」双边妥协，而非单边强硬逼退
+    statement: 肯尼迪政府以秘密撤除驻土耳其朱庇特导弹与公开承诺不入侵古巴作为实质交换，才为赫鲁晓夫提供了能够撤弹的政治台阶。
+    detail: >-
+      本结论以 RFK—多勃雷宁密谈文件为必要前提，同时受到《十三天》回忆录隐瞒口径的反驳；在沙盒中若推翻该隐瞒口径，本结论置信度将显著上升。
+    layer: conclusion
+    priorNote: 不否认海上隔离与军事压力亦构成促成谈判的重要杠杆。
+    consensusLabel: 当代解密史学定论
+    tags:
+      - 核心结论
+      - 秘密外交
+  - id: cl-arkhipov-averted-nuclear
+    title: 核战争得以规避不仅靠元首谈判，更依赖阿尔希波夫个人否决等一线偶然制衡
+    statement: 在「黑色星期六」多重误判叠加的临界时刻，恰逢支队参谋长在艇并坚决投出反对票才阻止了水下核鱼雷发射，人类存续具有惊人偶然性。
+    detail: >-
+      若推翻 2002 年披露的阿尔希波夫否决事件，本结论即刻崩塌。
+    layer: conclusion
+    priorNote: 并非否定肯尼迪与赫鲁晓夫理性克制的重要作用，而是补全「基层临界点」维度。
+    consensusLabel: 高度确凿结论
+    tags:
+      - 核心结论
+      - 偶然制衡
+  - id: cl-invasion-catastrophic-blindspot
+    title: 美国若依军方建议空袭入侵古巴，极可能在毫无察觉下招致战术核报复
+    statement: 参谋长联席会议力推的登岛作战完全忽略了古巴境内已部署的 98 枚战术核弹头，一场本以为「常规可控」的登陆战极易瞬间失控为核互毁。
+    detail: >-
+      本结论同时依赖「苏联确已部署战术核武器」与「美方情报全程盲区」两大铁证。
+    layer: conclusion
+    priorNote: 关于苏方前线指挥官是否具备独立动用核武书面授权的细微争议不改变「风险极高」的核心判断。
+    consensusLabel: 后冷战主流结论
+    tags:
+      - 核心结论
+      - 情报盲区
+  - id: cl-rational-actor-insufficient
+    title: 将危机奉为「纯靠极限强硬威慑完胜」的典范是危险的幸存者偏差
+    statement: 忽略秘密交换、指挥链走火、情报盲区与水下核险情而一味歌颂「硬碰硬赢下危机」，将严重误导后世处理核大国对峙的风险认知。
+    detail: >-
+      本结论直接面对腊斯克「对方先眨眼」公众神话的抗辩——推翻该简化神话，本结论将获得全面确立。
+    layer: conclusion
+    priorNote: 呼吁以组织摩擦与信息盲区视角补足纯博弈论分析。
+    consensusLabel: 现代国际关系史共识
+    tags:
+      - 核心结论
+      - 威慑批判

@@ -1,0 +1,111 @@
+claims:
+  - id: sc-battlefield-massacre-verified
+    title: 长平战区确实存在大规模军事屠杀与集体乱葬
+    statement: 永录 1 号尸骨坑的青壮年男性骨骼特征与丹河沿岸遗存，证实长平之战确实发生了大规模非正常杀戮与集中掩埋。
+    detail: >-
+      即使剥离「四十万」这一夸张约数，现代考古学已排除「完全虚构屠杀」的极度怀疑论立场。
+    layer: sub_claim
+    priorNote: 以经过碳十四与形制确认的战国晚期军事葬坑为必要基石。
+    consensusLabel: 考古实证共识
+    tags:
+      - 屠杀实证
+      - 考古
+  - id: sc-burial-not-pure-live
+    title: 「阬杀」在物理执行上是以杀戮后抛尸乱葬为主而非整齐活埋
+    statement: 永录坑人骨普遍留存刀砍、箭创与身首分离创伤，说明绝大部分死者在入坑掩埋前已被武器处决或死于战阵屠杀。
+    detail: >-
+      古汉语「阬」亦具聚埋、屠杀坑葬之意，不必僵化等同于现代意义上的无伤集体活埋。
+    layer: sub_claim
+    priorNote: 依赖骨骼病理创伤鉴定报告为必要前提。
+    consensusLabel: 考古与文献交叉共识
+    tags:
+      - 阬杀语义
+      - 骨创伤
+  - id: sc-exact-400k-doubtful
+    title: 「精确坑杀四十万降卒」面临人口上限与战后恢复力的严峻约束
+    statement: 以战国赵国总人口估算、军役动员率及两年后邯郸保卫战的持久战力观之，单役尽失四十万正规野战降卒缺乏可行性。
+    detail: >-
+      并非否认惨烈规模，而是质疑整数化「四十万」是否将随军民夫、阵亡者、分散逃亡者及宣传夸大混为一谈。
+    layer: sub_claim
+    priorNote: 需注意先秦人口为区间估计而非精确普查数。
+    consensusLabel: 现代计量史学主流质疑
+    tags:
+      - 人口约束
+      - 四十万
+  - id: sc-qin-heavy-loss-mutual
+    title: 秦军自身伤亡惨重并产生无力看押降卒的现实恐慌
+    statement: 白起「秦卒死伤者过半」的陈词揭示秦军同样耗尽兵力，缺乏长期监管并供养数十万级敌军俘虏的能力。
+    detail: >-
+      这为白起选择在战后采取极端处决手段提供了冷酷的军事现实逻辑。
+    layer: sub_claim
+    priorNote: 以秦军自身战略态势记录为主要依据。
+    consensusLabel: 学界主流解读
+    tags:
+      - 秦军损耗
+      - 处置动机
+  - id: sc-merit-system-amplification
+    title: 秦军首级授爵体制既驱动杀俘亦催生宏大斩首统计
+    statement: 睡虎地秦简《军爵律》揭示的按首级计功制度，在微观上鼓励割首杀敌而非优待战俘，并在宏观上放大了战果核算规模。
+    detail: >-
+      制度层面同时解释了为何尸骨坑可见斩首裂肢创伤，以及为何秦记倾向输出惊人的「斩首虏」汇总数字。
+    layer: sub_claim
+    priorNote: 秦简抄本虽略晚于长平，但商鞅军爵制度在战国晚期具有连续性。
+    consensusLabel: 简牍制度史共识
+    tags:
+      - 军爵律
+      - 制度激励
+  - id: sc-structural-logistics-collapse
+    title: 赵国换将与速战本质由粮饷耗竭、外交孤立与断粮包抄驱动
+    statement: 长平转折的核心不是个人「纸上谈兵」的愚昧，而是赵国无法继续承受三年坚壁消耗、被迫出击又遭白起绝粮包抄的系统性失败。
+    detail: >-
+      将复杂的后勤—外交—统帅更替危机压缩为性格寓言，遮蔽了战国晚期总体战的残酷本质。
+    layer: sub_claim
+    priorNote: 以绝粮四十六日这一硬性战术过程为必要支撑。
+    consensusLabel: 现代军事史共识
+    tags:
+      - 粮道
+      - 总体战
+  - id: cl-massacre-core-historic
+    title: 长平之战确实发生过惨烈的大规模战后杀戮降卒事件
+    statement: 考古葬坑、暴力创痕、文献内核与秦军自身损耗动机互相印证，证明长平战后确实存在针对战俘与降卒的大规模残酷屠杀。
+    detail: >-
+      若推翻永录 1 号尸骨坑的考古定年与军事属性，本结论的实物支柱将彻底崩塌；而质疑「四十万」数字本身并不推翻屠杀的真实存在。
+    layer: conclusion
+    priorNote: 确认事件性质，不等同确认《史记》所载精确人数。
+    consensusLabel: 高度确凿结论
+    tags:
+      - 核心结论
+      - 屠杀史实
+  - id: cl-kengsha-means-slaughter
+    title: 文献所谓「阬杀」实以先杀后埋的集体处决与乱葬为主
+    statement: 长平降卒大多在反抗或处决过程中遭受刀砍、箭射、钝击乃至斩首后被集中抛入土坑掩埋，并非现代语境下整齐划一的「活埋」。
+    detail: >-
+      本结论同时依赖永录坑骨骼病理分析（必要前提），并受到《史记》字面「活埋」解读传统的抗辩。
+    layer: conclusion
+    priorNote: 不可排除局部极少数个体被活埋之可能。
+    consensusLabel: 考古修正主流结论
+    tags:
+      - 核心结论
+      - 阬杀新解
+  - id: cl-400k-figure-inflated
+    title: 「坑杀四十万」极可能是涵盖混算与夸大的宏观约数而非精确点验数
+    statement: 结合赵国人口上限、邯郸保卫战恢复力以及秦军首级计功统计口径，所谓「四十万尽坑」不大可能是单次精准清点的纯降卒数量。
+    detail: >-
+      本结论同时受《史记》「尽阬四十万」「前后四十五万」文本以及丹河多处散见人骨层（提示规模仍相当可观）的抗辩——若在沙盒中推翻《史记》精确字面说，本结论将显著跃升。
+    layer: conclusion
+    priorNote: 谨慎区间估算多认为实际死伤与被杀规模虽极惨烈（数万至十余万级），但距精确四十万仍有距离。
+    consensusLabel: 计量史学主流判断
+    tags:
+      - 核心结论
+      - 数量考辨
+  - id: cl-zhaokuo-structural-defeat
+    title: 赵军溃败主因是长期消耗、外交孤立与白起断粮，非单纯「纸上谈兵」
+    statement: 赵国在资源与外交全面承压下被迫换将求战，又在战术上落入白起秘密代将的双重断粮包抄，胜负取决于体系动员与后勤韧性而非个人迂腐。
+    detail: >-
+      本结论依托粮饷枯竭与绝粮四十六日的因果链条，并以廉颇坚壁自身高额财政成本作为重要限定条件。
+    layer: conclusion
+    priorNote: 并不否认赵括在侦察与防线纵深部署上确有战术失误。
+    consensusLabel: 现代战国史主流结论
+    tags:
+      - 核心结论
+      - 战略复盘

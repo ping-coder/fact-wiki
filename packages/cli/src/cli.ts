@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+import path from 'node:path';
+import { runBuild } from './commands/build.js';
+import { runDiff } from './commands/diff.js';
+import { runValidate } from './commands/validate.js';
+import { findRepoRoot } from './loader.js';
+
+function printUsage(): void {
+  console.log(`FactWiki CLI — Epistemic Truth Maintenance & Corpus Compiler
+
+Usage:
+  factwiki validate [--data-dir <dir>] [--allow-empty]
+  factwiki build [--data-dir <dir>] [--out-dir <dir>]
+  factwiki diff [<base-dir-or-ref>] [<head-dir-or-ref>] [--output <file>] [--json]
+
+Defaults:
+  --data-dir  <repoRoot>/data/events
+  --out-dir   <repoRoot>/apps/web/public/data
+  diff base   origin/main (fallback: HEAD)
+  diff head   <repoRoot>/data/events
+`);
+}
+
+function parseArgs(rawArgv: string[]): {
+  command: string | undefined;
+  positional: string[];
+  flags: Record<string, string | boolean>;
+} {
+  const args = rawArgv.filter((arg, idx) => !(arg === '--' && idx <= 1));
+  const command = args[0];
+  const positional: string[] = [];
+  const flags: Record<string, string | boolean> = {};
+
+  for (let i = 1; i < args.length; i += 1) {
+    const token = args[i];
+    if (token === undefined || token === '--') continue;
+
+    if (token.startsWith('--')) {
+      const eqIdx = token.indexOf('=');
+      if (eqIdx !== -1) {
+        flags[token.slice(2, eqIdx)] = token.slice(eqIdx + 1);
+      } else {
+        const key = token.slice(2);
+        const next = args[i + 1];
+        if (
+          key === 'json' ||
+          key === 'allow-empty' ||
+          key === 'help' ||
+          next === undefined ||
+          next.startsWith('--')
+        ) {
+          flags[key] = true;
+        } else {
+          flags[key] = next;
+          i += 1;
+        }
+      }
+    } else if (token === '-h') {
+      flags['help'] = true;
+    } else {
+      positional.push(token);
+    }
+  }
+
+  return { command, positional, flags };
+}
+
+function main(): void {
+  const { command, positional, flags } = parseArgs(process.argv.slice(2));
+
+  if (!command || command === 'help' || command === '--help' || command === '-h' || flags['help']) {
+    printUsage();
+    process.exit(0);
+  }
+
+  const repoRoot = findRepoRoot();
+  const defaultDataDir = path.join(repoRoot, 'data', 'events');
+  const defaultOutDir = path.join(repoRoot, 'apps', 'web', 'public', 'data');
+
+  const dataDirFlag = flags['data-dir'];
+  const dataDir =
+    typeof dataDirFlag === 'string'
+      ? path.resolve(process.cwd(), dataDirFlag)
+      : defaultDataDir;
+
+  const outDirFlag = flags['out-dir'];
+  const outDir =
+    typeof outDirFlag === 'string'
+      ? path.resolve(process.cwd(), outDirFlag)
+      : defaultOutDir;
+
+  try {
+    if (command === 'validate') {
+      const result = runValidate({
+        dataDir,
+        allowEmpty: flags['allow-empty'] === true,
+      });
+      for (const line of result.summaryLines) {
+        console.log(line);
+      }
+      if (!result.valid) {
+        console.error(
+          `\nValidation FAILED (${result.loadFailures.length} schema failure(s), ` +
+            `${result.results.reduce((s, r) => s + r.errors.length, 0)} graph/impact error(s)).`,
+        );
+        process.exit(1);
+      }
+      console.log(
+        `\nValidation PASSED: ${result.loaded.length} event(s), ` +
+          `${result.totalCheckedEvidence} non-refuted evidence item(s), ` +
+          `${result.totalVerifiedRefutationPairs} reachable refutation pair(s) verified.`,
+      );
+      process.exit(0);
+    }
+
+    if (command === 'build') {
+      const result = runBuild({ dataDir, outDir });
+      for (const line of result.validation.summaryLines) {
+        console.log(line);
+      }
+      if (!result.success || !result.index) {
+        console.error('\nBuild aborted due to validation errors.');
+        process.exit(1);
+      }
+      console.log(
+        `\nBuild SUCCEEDED: compiled ${result.events.length} event(s) into ${outDir} ` +
+          `(${result.writtenFiles.length} JSON files, ${result.index.stats.totalKeystones} keystone evidence item(s)).`,
+      );
+      process.exit(0);
+    }
+
+    if (command === 'diff') {
+      const base = positional[0] ?? 'origin/main';
+      const head = positional[1] ?? defaultDataDir;
+      const outputFlag = flags['output'];
+      const result = runDiff({
+        base,
+        head,
+        repoRoot,
+        format: flags['json'] === true ? 'json' : 'markdown',
+        outputFile: typeof outputFlag === 'string' ? outputFlag : undefined,
+      });
+      process.stdout.write(result.output);
+      process.exit(0);
+    }
+
+    console.error(`Unknown command: "${command}"\n`);
+    printUsage();
+    process.exit(1);
+  } catch (err) {
+    console.error(
+      `FactWiki CLI Error: ${err instanceof Error ? err.message : String(err)}`,
+    );
+    process.exit(1);
+  }
+}
+
+main();

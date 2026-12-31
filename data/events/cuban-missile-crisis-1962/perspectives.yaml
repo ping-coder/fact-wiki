@@ -1,0 +1,71 @@
+perspectives:
+  - id: persp-declassified-revisionist
+    school: 解密档案修正派（秘密妥协与侥幸脱险说）
+    summary: 依托白宫录音、多勃雷宁密电及 1992/2002 哈瓦那解密档案，认定危机平息依靠秘而不宣的朱庇特交换，而人类免于核毁灭则伴随着极大的盲区与偶然性。
+    proponents:
+      - Sheldon M. Stern
+      - Thomas Blanton
+      - Svetlana Savranskaya
+    reliesOnEvidenceIds:
+      - ev-excomm-tapes-oct27
+      - ev-rfk-dobrynin-trade
+      - ev-jupiter-dismantled-1963
+      - ev-arkhipov-veto
+      - ev-soviet-tactical-nukes
+    challengedByEvidenceIds:
+      - ev-rfk-memoir-omission
+      - ev-public-eyeball-myth
+    supportedClaimIds:
+      - cl-secret-jupiter-deal
+      - cl-arkhipov-averted-nuclear
+      - cl-invasion-catastrophic-blindspot
+      - cl-rational-actor-insufficient
+  - id: persp-orthodox-deterrence
+    school: 传统强硬威慑派（「眼瞪着眼逼退苏联」说）
+    summary: 源自冷战时期的经典叙事，盛赞肯尼迪政府通过坚决的海上隔离与军事威慑展现可信决心，迫使克里姆林宫单边退缩，将土耳其撤弹视作无关紧要的既定现代化计划。
+    proponents:
+      - 罗伯特·肯尼迪（《十三天》公开叙事）
+      - 迪安·腊斯克（冷战公开表态）
+    reliesOnEvidenceIds:
+      - ev-rfk-memoir-omission
+      - ev-public-eyeball-myth
+      - ev-u2-san-cristobal
+    challengedByEvidenceIds:
+      - ev-rfk-dobrynin-trade
+      - ev-jupiter-dismantled-1963
+      - ev-excomm-tapes-oct27
+    supportedClaimIds:
+      - sc-trollope-ploy-deliberate
+  - id: persp-organizational-fog
+    school: 组织过程与失控风险派（理性威慑破产说）
+    summary: 强调军方内部鹰派压力、驻古苏军防空部队擅自击落 U-2、CIA 战术核盲区及 B-59 信号误判，证明大型官僚机器在核危机中根本无法保持绝对理性可控。
+    proponents:
+      - Graham T. Allison & Philip Zelikow
+      - 核指挥控制风险学者
+    reliesOnEvidenceIds:
+      - ev-jcs-airstrike-advocacy
+      - ev-u2-shotdown-anderson
+      - ev-b59-depth-charges
+      - ev-cia-blindspot-tactical
+      - ev-soviet-tactical-nukes
+    challengedByEvidenceIds:
+      - ev-public-eyeball-myth
+    supportedClaimIds:
+      - sc-decision-misperception
+      - cl-invasion-catastrophic-blindspot
+      - cl-rational-actor-insufficient
+  - id: persp-human-agency
+    school: 关键个人制衡派（危机偶然性决定论）
+    summary: 聚焦肯尼迪顶住军方压力的克制与阿尔希波夫在深潜恐慌中的单独否决，指出决定历史生死的往往不是宏大博弈公式，而是高压下极少数个体的理性判断。
+    proponents:
+      - Svetlana Savranskaya
+      - Thomas Blanton
+    reliesOnEvidenceIds:
+      - ev-arkhipov-veto
+      - ev-excomm-tapes-oct27
+      - ev-khrushchev-oct26-letter
+    challengedByEvidenceIds:
+      - ev-public-eyeball-myth
+    supportedClaimIds:
+      - cl-arkhipov-averted-nuclear
+      - cl-secret-jupiter-deal

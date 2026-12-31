@@ -1,0 +1,68 @@
+perspectives:
+  - id: persp-traditional-shiji
+    school: 传统文献采信派（「坑杀四十万」字面说）
+    summary: 高度信赖司马迁《史记》作为最早完整系统文献的权威性，认为长平确系超大规模降卒坑杀与赵括轻敌「纸上谈兵」招致的全军覆没。
+    proponents:
+      - 司马迁（文本源头）
+      - 传统兵法评注家
+    reliesOnEvidenceIds:
+      - ev-shiji-400k-burial
+      - ev-shiji-total-450k
+      - ev-danhe-scattered-pits
+    challengedByEvidenceIds:
+      - ev-yonglu-bone-trauma
+      - ev-zhao-demographics
+      - ev-postwar-zhao-recovery
+      - ev-zhao-grain-shortage
+    supportedClaimIds:
+      - cl-massacre-core-historic
+  - id: persp-archaeology-forensic
+    school: 考古实证修正派（先杀后埋乱葬说）
+    summary: 依托永录 1 号尸骨坑的正式发掘简报、骨骼创痕病理学与伴出刀币兵器，一方面确证屠杀真实存在，另一方面用实物证据纠正「整齐活埋」的刻板理解。
+    proponents:
+      - 石金鸣、宋建忠（山西省考古研究所）
+      - 长平遗址田野考古团队
+    reliesOnEvidenceIds:
+      - ev-yonglu-pit-130
+      - ev-yonglu-bone-trauma
+      - ev-yonglu-knife-coins
+      - ev-shuihudi-headcount-law
+    challengedByEvidenceIds:
+      - ev-shiji-400k-burial
+    supportedClaimIds:
+      - cl-massacre-core-historic
+      - cl-kengsha-means-slaughter
+  - id: persp-quantitative-demographic
+    school: 人口计量与制度怀疑派（概数混算夸大说）
+    summary: 以战国人口估算上限、古代社会动员率及邯郸保卫战恢复力为约束，并结合睡虎地秦简首级授爵体制，判定「四十万尽坑」系混入民夫与夸大修辞的宏观约数。
+    proponents:
+      - 葛剑雄（人口史估算框架）
+      - 现代战国计量与简牍史学者
+    reliesOnEvidenceIds:
+      - ev-zhao-demographics
+      - ev-postwar-zhao-recovery
+      - ev-shuihudi-headcount-law
+      - ev-zhao-conscription-age
+    challengedByEvidenceIds:
+      - ev-shiji-400k-burial
+      - ev-shiji-total-450k
+      - ev-danhe-scattered-pits
+    supportedClaimIds:
+      - cl-400k-figure-inflated
+      - sc-exact-400k-doubtful
+  - id: persp-structural-logistics
+    school: 总体战与后勤结构派（非纯赵括之过说）
+    summary: 跳出「廉颇英明、赵括迂腐」的道德化寓言，聚焦三年坚壁的财政透支、齐国拒借粟的外交孤立以及白起断粮包抄，还原战国晚期系统性消耗战的决定作用。
+    proponents:
+      - 杨宽（《战国史》）
+      - 现代古代军事后勤研究者
+    reliesOnEvidenceIds:
+      - ev-zhao-grain-shortage
+      - ev-zhaokuo-46days-siege
+      - ev-lianpo-fortification
+      - ev-shiji-qin-casualties
+    challengedByEvidenceIds:
+      - ev-shiji-400k-burial
+    supportedClaimIds:
+      - cl-zhaokuo-structural-defeat
+      - sc-structural-logistics-collapse

@@ -1,0 +1,125 @@
+timeline:
+  - id: tl-01
+    dateDisplay: 公元前 262 年（秦昭王四十五年）
+    sortKey: "01-262bce"
+    title: 秦攻上党，廉颇据长平筑垒坚壁
+    summary: 秦军夺取野王切断上党通道，上党郡守冯亭献地归赵；赵王派廉颇驻守长平，双方依托丹河展开旷日持久的对峙。
+    phase: 战略相持
+    evidenceIds:
+      - ev-lianpo-fortification
+    claimIds:
+      - sc-structural-logistics-collapse
+  - id: tl-02
+    dateDisplay: 公元前 261–前 260 年初
+    sortKey: "02-261bce"
+    title: 长期相持拖垮赵国粮饷，齐楚拒绝借粟
+    summary: 坚壁耗空赵国后方储备，赵国向齐国求借军粮遭拒，外交孤立迫使赵孝成王急于打破僵局。
+    phase: 后勤危机
+    evidenceIds:
+      - ev-zhao-grain-shortage
+      - ev-lianpo-fortification
+    claimIds:
+      - sc-structural-logistics-collapse
+      - cl-zhaokuo-structural-defeat
+  - id: tl-03
+    dateDisplay: 公元前 260 年夏
+    sortKey: "03-260bce-06"
+    title: 秦行反间计，赵王以赵括代廉颇、秦暗以白起代王龁
+    summary: 秦相范雎散布「秦独畏马服君之子赵括」谣言，叠加赵国内部财政焦虑，赵括挂帅出击；秦军秘密换上名将白起。
+    phase: 换将变局
+    evidenceIds:
+      - ev-lianpo-fortification
+      - ev-zhao-grain-shortage
+    claimIds:
+      - cl-zhaokuo-structural-defeat
+  - id: tl-04
+    dateDisplay: 公元前 260 年夏秋
+    sortKey: "04-260bce-07"
+    title: 秦王发河内十五岁以上男丁断赵粮道
+    summary: 秦昭王亲赴河内征调十五岁以上全数男丁截击赵军援兵与转输通道，双方进入极限总体战。
+    phase: 决战合围
+    evidenceIds:
+      - ev-zhao-conscription-age
+      - ev-zhaokuo-46days-siege
+    claimIds:
+      - sc-structural-logistics-collapse
+      - sc-exact-400k-doubtful
+  - id: tl-05
+    dateDisplay: 公元前 260 年 9 月
+    sortKey: "05-260bce-09"
+    title: 绝粮四十六日后赵括战死、赵军溃降
+    summary: 赵军绝食四十六日、内阴相杀食，赵括亲率锐卒突围被射杀，残余大军向白起投降。
+    phase: 决战终局
+    evidenceIds:
+      - ev-zhaokuo-46days-siege
+      - ev-shiji-400k-burial
+      - ev-shiji-total-450k
+    claimIds:
+      - sc-structural-logistics-collapse
+      - cl-massacre-core-historic
+  - id: tl-06
+    dateDisplay: 公元前 260 年秋
+    sortKey: "06-260bce-10"
+    title: 战后大规模处决降卒与集中乱葬
+    summary: 面临秦卒伤亡过半与看押风险，白起下令处决大批赵国降卒并仅放还幼卒归赵，在丹河沿岸形成多处乱葬尸骨坑。
+    phase: 战后屠杀
+    evidenceIds:
+      - ev-yonglu-pit-130
+      - ev-yonglu-bone-trauma
+      - ev-yonglu-knife-coins
+      - ev-danhe-scattered-pits
+      - ev-shiji-qin-casualties
+    claimIds:
+      - sc-battlefield-massacre-verified
+      - sc-burial-not-pure-live
+      - cl-massacre-core-historic
+      - cl-kengsha-means-slaughter
+  - id: tl-07
+    dateDisplay: 公元前 258–前 257 年
+    sortKey: "07-258bce"
+    title: 邯郸保卫战与信陵君救赵破秦
+    summary: 距长平惨败仅两年余，赵国仍坚守国都邯郸并配合魏楚援军击退秦军，侧面检验赵国社会尚未如字面般「壮丁尽绝」。
+    phase: 战后检验
+    evidenceIds:
+      - ev-postwar-zhao-recovery
+      - ev-zhao-demographics
+    claimIds:
+      - sc-exact-400k-doubtful
+      - cl-400k-figure-inflated
+  - id: tl-08
+    dateDisplay: 约公元前 91 年（西汉太初—征和年间）
+    sortKey: "08-091bce"
+    title: 司马迁撰成《史记》定型「四十万尽阬」叙事
+    summary: 《白起王翦列传》汇总秦记与战国传言，将全役概括为斩首虏四十五万、坑杀降卒四十万，塑造了两千年的历史记忆。
+    phase: 文献定型
+    evidenceIds:
+      - ev-shiji-400k-burial
+      - ev-shiji-total-450k
+      - ev-shuihudi-headcount-law
+    claimIds:
+      - sc-merit-system-amplification
+      - cl-400k-figure-inflated
+  - id: tl-09
+    dateDisplay: 1975 年 12 月
+    sortKey: "09-1975-12"
+    title: 湖北云梦睡虎地秦简出土
+    summary: 《军爵律》等基层法条面世，揭示了秦军「斩首授爵」与严格行政记功的微观运转逻辑。
+    phase: 现代实证
+    evidenceIds:
+      - ev-shuihudi-headcount-law
+    claimIds:
+      - sc-merit-system-amplification
+  - id: tl-10
+    dateDisplay: 1995 年 10–12 月（1996 年刊布简报）
+    sortKey: "10-1995-10"
+    title: 山西高平永录 1 号尸骨坑正式考古发掘
+    summary: 清理 130 余具青壮年男性零散遗骸、17 枚刀币与大量兵器创伤，确证长平屠杀真实发生且实以杀戮后乱葬为主。
+    phase: 现代实证
+    evidenceIds:
+      - ev-yonglu-pit-130
+      - ev-yonglu-bone-trauma
+      - ev-yonglu-knife-coins
+    claimIds:
+      - sc-battlefield-massacre-verified
+      - sc-burial-not-pure-live
+      - cl-kengsha-means-slaughter

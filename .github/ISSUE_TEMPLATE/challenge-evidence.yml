@@ -1,0 +1,82 @@
+name: 质疑或推翻已有论据
+description: 提交一手史料、考古报告或同行评议考证，提议下调、质疑或推翻现有论据节点并触发结论重算。
+title: "[质疑] "
+labels:
+  - epistemic-challenge
+  - evidence-review
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与 **史鉴 FactWiki** 的可证伪史实协作。请尽可能提供可核查的一手文献、档案馆藏号、考古简报或权威学术出版物，禁止编造引文或链接。
+        如已准备好修改 YAML，也欢迎直接提交 Pull Request（CI 会自动生成 **Epistemic Blast-Radius Diff** 评论）。
+
+  - type: input
+    id: event_id
+    attributes:
+      label: 所属事件 ID（event-id）
+      description: 对应 `data/events/<event-id>/` 目录名（例如：`xuanwu-gate-626`、`changping-battle-260bce`、`cuban-missile-crisis-1962`、`vesuvius-pompeii-79ce`）。
+      placeholder: vesuvius-pompeii-79ce
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_id
+    attributes:
+      label: 目标论据 ID（evidence-id）
+      description: 请填写 `evidence.yaml` 中需要调整状态的论据 ID。
+      placeholder: ev-regio-v-charcoal-graffito
+    validations:
+      required: true
+
+  - type: dropdown
+    id: proposed_status
+    attributes:
+      label: 建议变更后的论据状态
+      description: "不同状态在 TMS 引擎中对应不同的强度系数（`verified: 1.0`, `probable: 0.85`, `contested: 0.55`, `weakened: 0.30`, `refuted: 0.0`）。"
+      options:
+        - refuted（完全推翻，系数 0.0）
+        - weakened（显著削弱，系数 0.30）
+        - contested（存在严重争议，系数 0.55）
+        - probable（下调为高度可能，系数 0.85）
+        - verified（恢复或上调为确凿，系数 1.0）
+    validations:
+      required: true
+
+  - type: textarea
+    id: counter_evidence
+    attributes:
+      label: 反证内容与权威出处（Sources & Citations）
+      description: 请列明作者、书名/报告名、出版年、卷页或馆藏编号、关键原文与白话说明，以及可能的史料偏差（`biasNote`）。
+      placeholder: |
+        - 来源标题：
+        - 作者 / 机构 / 年份：
+        - 馆藏或版本出处：
+        - 关键原文与反驳逻辑：
+    validations:
+      required: true
+
+  - type: textarea
+    id: falsification_check
+    attributes:
+      label: 与原论据 `falsificationCriteria` 的对照说明
+      description: 请说明本条反证如何满足（或补充扩展）原论据预设的可证伪条件。
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected_claims
+    attributes:
+      label: 预期受波及的下游分论点与结论（可选）
+      description: 可在网页端的「假设推翻」沙盒中点击该论据并粘贴模拟影响摘要。
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交前核对
+      options:
+        - label: 我确认上述引文、文献或考古出处均真实可查，不含编造内容。
+          required: true
+        - label: 我理解该质疑将在核实后通过修改 `data/events/` 的 PR 合并，并由引擎自动重算所有下游结论。
+          required: true

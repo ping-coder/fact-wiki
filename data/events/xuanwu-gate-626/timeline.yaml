@@ -1,0 +1,119 @@
+timeline:
+  - id: tl-01
+    dateDisplay: 武德五年至六年（622–623 年）
+    sortKey: "0622-01-01"
+    title: 李建成亲征河北平定刘黑闼
+    summary: 皇太子李建成采纳魏徵招抚策略迅速平定河北叛乱，稳固了在唐初军政体系中的实绩与东宫威望。
+    phase: 实力积聚
+    evidenceIds:
+      - ev-jiancheng-campaign-record
+    claimIds:
+      - sc-east-palace-competence
+      - cl-jiancheng-reassessed
+  - id: tl-02
+    dateDisplay: 武德七年至九年初（624–626 年）
+    sortKey: "0624-06-01"
+    title: 东宫外放秦王幕僚并扩编长林兵
+    summary: 李建成依托合法政治权力逐次调离房玄龄、杜如晦等秦王谋臣，并在长安募兵二千余充实东宫武装。
+    phase: 朝堂博弈
+    evidenceIds:
+      - ev-jiancheng-qingshu-ban
+      - ev-official-kuanren-narrative
+    claimIds:
+      - sc-preemptive-crisis
+      - sc-east-palace-competence
+  - id: tl-03
+    dateDisplay: 武德九年五月末（626 年 6 月）
+    sortKey: "0626-06-25"
+    title: 突厥入寇，拟抽调秦王府猛将北征
+    summary: 李元吉受命督军抗击突厥，并获准挑选尉迟敬德、程知节等秦王府核心悍将，秦王集团面临丧失武装根基的生死危局。
+    phase: 危机引爆
+    evidenceIds:
+      - ev-fubing-transfer-decree
+    claimIds:
+      - sc-preemptive-crisis
+      - cl-qin-preemptive-coup
+  - id: tl-04
+    dateDisplay: 武德九年六月初三晚（626 年 7 月 1 日）
+    sortKey: "0626-07-01"
+    title: 李世民上密奏指控东宫兄弟，北门内应就位
+    summary: 官史载李世民密奏建成、元吉「淫乱后宫」并促高祖召次日早朝对质；敦煌写本印证北门守将常何早已倒向秦王府。
+    phase: 政变前夜
+    evidenceIds:
+      - ev-secret-memorial-june3
+      - ev-changhe-p2640-betrayal
+      - ev-xuanwu-topography
+    claimIds:
+      - sc-north-gate-mastery
+      - sc-coup-planned-by-qin
+  - id: tl-05
+    dateDisplay: 武德九年六月初四黎明（626 年 7 月 2 日晨）
+    sortKey: "0626-07-02-01"
+    title: 玄武门伏兵诛杀李建成与李元吉
+    summary: 李世民抢先潜入玄武门伏兵，在临湖殿附近射杀李建成、由尉迟敬德格杀李元吉；常何守死北门挫败冯立、薛万彻东宫反攻。
+    phase: 政变爆发
+    evidenceIds:
+      - ev-changhe-p2640-betrayal
+      - ev-xuanwu-topography
+      - ev-official-kuanren-narrative
+    claimIds:
+      - sc-north-gate-mastery
+      - sc-coup-planned-by-qin
+      - cl-qin-preemptive-coup
+  - id: tl-06
+    dateDisplay: 武德九年六月初四上午（626 年 7 月 2 日午前）
+    sortKey: "0626-07-02-02"
+    title: 尉迟敬德持矛直入海池逼降手敕
+    summary: 尉迟敬德贯甲持矛闯入李渊泛舟之海池奏报并索要统军手敕，高祖在裴寂、陈叔达劝解下称「此吾之夙心也」并交出兵权。
+    phase: 宫廷易主
+    evidenceIds:
+      - ev-yuchi-armed-audience
+      - ev-liyuan-han-gaozu-remark
+    claimIds:
+      - sc-military-coercion-palace
+      - cl-forced-abdication
+  - id: tl-07
+    dateDisplay: 武德九年六月初七（626 年 7 月 5 日）
+    sortKey: "0626-07-05"
+    title: 册立李世民为皇太子并悉委军国庶事
+    summary: 政变仅三日，高祖即下诏册立李世民为皇太子，宣布自后军国大事悉由太子处决，实质交出最高统治权。
+    phase: 权力交接
+    evidenceIds:
+      - ev-liyuan-abdication-edict
+    claimIds:
+      - sc-military-coercion-palace
+      - cl-forced-abdication
+  - id: tl-08
+    dateDisplay: 武德九年八月初九（626 年 9 月 4 日）
+    sortKey: "0626-09-04"
+    title: 高祖传位太上皇，李世民即位改元
+    summary: 距玄武门血变仅六十六天，李渊正式禅位自称太上皇，次年改元贞观。
+    phase: 权力交接
+    evidenceIds:
+      - ev-liyuan-abdication-edict
+      - ev-liyuan-postcoup-seclusion
+    claimIds:
+      - cl-forced-abdication
+  - id: tl-09
+    dateDisplay: 贞观三年至九年（629–635 年）
+    sortKey: "0629-04-01"
+    title: 李渊移居大安宫并淡出中枢
+    summary: 退位后的太上皇迁居西侧偏宫大安宫，晚年较少介入朝政，与官方美谈中的自愿荣休形成对照。
+    phase: 政变余波
+    evidenceIds:
+      - ev-liyuan-postcoup-seclusion
+    claimIds:
+      - cl-forced-abdication
+  - id: tl-10
+    dateDisplay: 贞观十三年至十七年（639–643 年）
+    sortKey: "0643-07-01"
+    title: 太宗索观《起居注》并定调《高祖》《今上实录》
+    summary: 褚遂良、朱子奢等谏止无果；房玄龄、许敬宗呈献两朝实录，太宗读「六月四日事」后援引周公诛管蔡指示重修定稿。
+    phase: 史料层累
+    evidenceIds:
+      - ev-taizong-qijuzhu
+      - ev-zhushe-liuji-protest
+      - ev-jiutangshu-early-editing
+    claimIds:
+      - sc-record-tampered
+      - cl-winner-narrative-bias

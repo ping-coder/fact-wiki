@@ -1,0 +1,111 @@
+claims:
+  - id: sc-terminus-post-quem-sep
+    title: 提图斯 `IMP XV` 银币与 9 月 8 日退役文凭锁死喷发不早于 9 月中下旬
+    statement: 结合大英博物馆铜质退役文凭与庞贝出土 `IMP XV` 过渡银币，火山爆发的绝对时间下限必定晚于公元 79 年 9 月 8 日。
+    detail: >-
+      这是独立于一切文学抄本与气候推论之外的罗马帝国硬性行政编年证据链。
+    layer: sub_claim
+    priorNote: 以银币确实出土于未扰动火山灰封存层且退役文凭日期确凿为必要前提。
+    consensusLabel: 钱币与铭文学共识
+    tags:
+      - 硬下限
+      - 钱币学
+  - id: sc-charcoal-oct17-bound
+    title: Regio V 炭笔铭文将火山喷发下限推进至公元 79 年 10 月 17 日之后
+    statement: 「花园之屋」翻修墙面上的易褪木炭题记 `XVI K NOV` 几乎不可能跨年保存，极大概率写于灾难降临前的 10 月 17 日。
+    detail: >-
+      它同时承受「铭文未显式标出年份」的审慎反驳；一旦推翻该铭文真实性，10 月 24 日候选假说将立即崩塌。
+    layer: sub_claim
+    priorNote: 依赖 2018 年完整地层发掘与炭迹保存寿命双重证据。
+    consensusLabel: 2018 年以来强共识
+    tags:
+      - 炭笔铭文
+      - 10月17日
+  - id: sc-autumn-bio-climate
+    title: 植物收获、厚重毛衣、火盆与平流层风场共同指向仲秋环境
+    statement: 四条完全独立的自然科学与生活考古线索高度收敛于凉爽秋季（10–11 月），与南意盛夏 8 月格格不入。
+    detail: >-
+      即便个别果实在理论上存在隔年储藏可能，平流层东南风场与大量封缸新酒陶瓮的协同指向仍极具压倒性。
+    layer: sub_claim
+    priorNote: 注意避免单一生物指标的偶然早熟误判。
+    consensusLabel: 多学科收敛共识
+    tags:
+      - 植物考古
+      - 平流层风场
+  - id: sc-pliny-text-corrupted
+    title: 小普林尼现存「8 月 24 日」孤证抄本存在高度传抄讹误可能
+    statement: 9 世纪 Mediceus 抄本距原信逾七百年，而其他抄本分支保留异文与脱月现象，使其不足以推翻多项独立硬证。
+    detail: >-
+      在罗马前朔记日法缩写体系中，`sept.` 与 `nov.` 的传抄混淆完全符合古典校勘学常见误植机制。
+    layer: sub_claim
+    priorNote: 仍受 Mediceus 47.36 高度权威地位的抗辩。
+    consensusLabel: 主流校勘修正观点
+    tags:
+      - 抄本讹误
+      - 孤证批判
+  - id: sc-late-october-window
+    title: 「10 月 24 日」是最具文本与考古契合度的核心候选日期
+    statement: 将 `XVI K NOV`（10 月 17 日）硬下限与 `nonum kal. novembres`（11 月前朔第 9 日＝10 月 24 日）异文结合，恰好契合所有已知约束。
+    detail: >-
+      它完美解释了为何抄本中恰好保留着 `nonum kal.`（第 9 日）的数字结构，而仅在月份词上发生移位。
+    layer: sub_claim
+    priorNote: 属最优推理假说，尚未获得直接标注「10 月 24 日」的同时代实物铭文终审定谳。
+    consensusLabel: 学界流行候选
+    tags:
+      - 10月24日
+      - 假说收敛
+  - id: sc-traditional-aug24-falsified
+    title: 盛行数百年的「8 月 24 日盛夏喷发」传统定年已被多学科交叉证伪
+    statement: 无论货币硬下限、炭笔硬下限还是平流层风场与秋季作物群，均无法与公元 79 年 8 月 24 日共存。
+    detail: >-
+      这是史学可证伪性的教科书示范：一个写进无数百科全书数百年的权威日期，终因无法通过多项独立物理检验而遭淘汰。
+    layer: sub_claim
+    priorNote: 除非出土早于 5 世纪的原始书信残片并推翻全部考古地层解释。
+    consensusLabel: 当代学界新共识
+    tags:
+      - 证伪
+      - 8月24日
+  - id: cl-not-august-24
+    title: 庞贝古城并非毁于传统的公元 79 年 8 月 24 日
+    statement: 面对提图斯 `IMP XV` 银币、9 月 8 日退役文凭与 `XVI K NOV` 炭笔题记的三重夹击，传统「8 月 24 日」教科书定年已宣告破产。
+    detail: >-
+      本结论以「9 月中下旬硬下限」为必要条件，并直接受到 Mediceus 47.36 抄本传统权威的抗辩——在沙盒中若推翻 `ev-mediceus-aug24`，本结论置信度显著跃升。
+    layer: conclusion
+    priorNote: 只需确认任一可靠硬下限晚于 8 月 24 日即足以证伪原日期。
+    consensusLabel: 当代学界压倒性共识
+    tags:
+      - 核心结论
+      - 传统证伪
+  - id: cl-autumn-eruption-established
+    title: 维苏威火山大喷发确凿发生于公元 79 年秋季（9 月下旬之后）
+    statement: 综合自然科学气象风场、植物与酿酒遗存、厚重毛衣火盆、狄奥史书以及多重考古下限，喷发无疑发生于公元 79 年秋季凉爽时节。
+    detail: >-
+      相比具体哪一天，「秋季喷发」本身拥有最高的跨学科稳健度，即便炭笔铭文遭遇争议，货币与地球物理线索仍有力支撑秋季结论。
+    layer: conclusion
+    priorNote: 若将来证明银币与风场均误判，本结论亦会显著动摇。
+    consensusLabel: 极高置信度新共识
+    tags:
+      - 核心结论
+      - 秋季喷发
+  - id: cl-oct24-best-hypothesis
+    title: 公元 79 年 10 月 24 日是目前最优候选假说，但仍保留待证伪边界
+    statement: 结合 10 月 17 日炭笔铭文与抄本「前朔第 9 日」结构，`nonum kal. novembres`（10 月 24 日）最具综合解释力，然仍须注明其非直接纪年铁证。
+    detail: >-
+      若在沙盒中推翻 2018 年 `XVI K NOV` 炭笔铭文，本精确日期假说将即刻崩塌；若推翻「铭文无纪年质疑」，本假说则进一步稳固。
+    layer: conclusion
+    priorNote: 严格区分「否定 8 月 24 日」「确立秋季」与「锁定 10 月 24 日」三层确定性梯度。
+    consensusLabel: 主流工作假说
+    tags:
+      - 核心结论
+      - 10月24日
+  - id: cl-text-copying-caution
+    title: 单一中世纪传抄孤证绝不可凌驾于独立考古与自然科学硬证之上
+    statement: 庞贝日期翻案证明，哪怕是备受尊崇的 9 世纪拉丁权威抄本，在面对地层、钱币、物候与地球物理多线交叉检验时也必须接受证伪与修订。
+    detail: >-
+      这是 FactWiki 所倡导的「可证伪史学」在古典世界中的最佳方法论范本。
+    layer: conclusion
+    priorNote: 方法论原则同样警示：不应矫枉过正否定小普林尼作为目击者对喷发过程本身的高价值记载。
+    consensusLabel: 史学方法论共识
+    tags:
+      - 核心结论
+      - 方法论

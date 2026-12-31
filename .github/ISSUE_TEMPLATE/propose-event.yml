@@ -1,0 +1,70 @@
+name: 提议新增历史事件史实图谱
+description: 提议在 FactWiki 中收录一个新的历史事件，并梳理核心争点、一手史料与正反论据框架。
+title: "[新事件] "
+labels:
+  - new-event
+  - curation
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提议新的历史事件史实图谱！每个收录事件位于 `data/events/<event-id>/`，需包含 7 个严格校验的 YAML 文件：`event.yaml`、`sources.yaml`、`evidence.yaml`、`claims.yaml`、`arguments.yaml`、`timeline.yaml`、`perspectives.yaml`。
+
+  - type: input
+    id: event_title
+    attributes:
+      label: 事件名称与时间
+      placeholder: 例如：赤壁之战（公元 208 年）
+    validations:
+      required: true
+
+  - type: input
+    id: event_id
+    attributes:
+      label: 建议目录 ID（小写 kebab-case）
+      description: 仅允许小写字母、数字和连字符，例如 `red-cliffs-208`。
+      placeholder: red-cliffs-208
+    validations:
+      required: true
+
+  - type: input
+    id: region_and_category
+    attributes:
+      label: 地理区域与史学分类
+      description: 分类可选：`political_coup` / `military_campaign` / `diplomatic_crisis` / `archaeological_dating` / `institutional_change` / `social_history`。
+      placeholder: 中国 · 荆州 / military_campaign
+    validations:
+      required: true
+
+  - type: textarea
+    id: core_question
+    attributes:
+      label: 核心可证伪史学争点（`coreQuestion`）
+      description: 阐明该事件最值得拆解的争议结论，以及哪些关键前提一旦动摇将改写结论。
+    validations:
+      required: true
+
+  - type: textarea
+    id: key_sources
+    attributes:
+      label: 候选核心史料与权威研究（至少 5–8 项）
+      description: 建议覆盖一手文献、同期记载、考古材料与现代权威研究，并简要注明潜在偏见。
+    validations:
+      required: true
+
+  - type: textarea
+    id: key_debates
+    attributes:
+      label: 主要学术分歧与竞争性视角（`perspectives`）
+      description: 概括 2–4 种代表性学派及其依赖的关键论据与相互挑战点。
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交前核对
+      options:
+        - label: 我确认所列史料与学术著作均真实可查，无虚构引文或占位内容。
+          required: true
+        - label: 我已阅读 `CONTRIBUTING.md`（不给结论硬编码置信度或状态，均由引擎实时计算）。
+          required: true

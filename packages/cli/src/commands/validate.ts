@@ -1,0 +1,96 @@
+import type { ValidationResult } from '@factwiki/schema';
+import { validateGraphInvariants } from '@factwiki/engine';
+import {
+  loadAllEventsFromDir,
+  type EventLoadFailure,
+  type LoadedEventRecord,
+} from '../loader.js';
+
+export interface ValidateOptions {
+  dataDir: string;
+  allowEmpty?: boolean;
+}
+
+export interface ValidateCommandResult {
+  valid: boolean;
+  dataDir: string;
+  loaded: LoadedEventRecord[];
+  loadFailures: EventLoadFailure[];
+  results: ValidationResult[];
+  totalCheckedEvidence: number;
+  totalVerifiedRefutationPairs: number;
+  summaryLines: string[];
+}
+
+/**
+ * Validate all event YAML bundles in `dataDir`:
+ * 1. Zod schema strict validation across all 7 YAML files per event
+ * 2. Directory-name == event.id match
+ * 3. Full graph integrity invariants (DAG cycle check, ID uniqueness, referential
+ *    integrity, edge layering, zero orphan claims, zero dead-end evidence, non-empty
+ *    falsificationCriteria, non-zero positive baseline)
+ * 4. Strict Refutation Impact Test across every non-refuted evidence node
+ */
+export function runValidate(options: ValidateOptions): ValidateCommandResult {
+  const { loaded, failures } = loadAllEventsFromDir(options.dataDir);
+  const results: ValidationResult[] = [];
+  const summaryLines: string[] = [];
+
+  let totalCheckedEvidence = 0;
+  let totalVerifiedRefutationPairs = 0;
+  let hasErrors = failures.length > 0;
+
+  if (loaded.length === 0 && failures.length === 0 && !options.allowEmpty) {
+    hasErrors = true;
+    summaryLines.push(
+      `❌ No event directories found in ${options.dataDir}`,
+    );
+  }
+
+  for (const failure of failures) {
+    summaryLines.push(`❌ [SCHEMA] ${failure.eventDirName}:`);
+    for (const err of failure.errors) {
+      summaryLines.push(`   - ${err}`);
+    }
+  }
+
+  for (const record of loaded) {
+    const res = validateGraphInvariants(record.event, record.eventDirName);
+    results.push(res);
+    totalCheckedEvidence += res.checkedEvidenceCount;
+    totalVerifiedRefutationPairs += res.verifiedRefutationPairs;
+
+    if (res.valid) {
+      summaryLines.push(
+        `✅ ${record.event.event.id} (${record.event.event.title}) — ` +
+          `${record.event.sources.length} sources, ` +
+          `${record.event.evidence.length} evidence, ` +
+          `${record.event.claims.length} claims, ` +
+          `${record.event.arguments.length} arguments | ` +
+          `strict impact verified: ${res.checkedEvidenceCount} evidence -> ${res.verifiedRefutationPairs} reachable pairs`,
+      );
+    } else {
+      hasErrors = true;
+      summaryLines.push(
+        `❌ [GRAPH] ${record.event.event.id} (${res.errors.length} error(s)):`,
+      );
+      for (const issue of res.errors) {
+        const pathSuffix = issue.path ? ` [path: ${issue.path.join(' -> ')}]` : '';
+        summaryLines.push(
+          `   - [${issue.code}] ${issue.message}${pathSuffix}`,
+        );
+      }
+    }
+  }
+
+  return {
+    valid: !hasErrors,
+    dataDir: options.dataDir,
+    loaded,
+    loadFailures: failures,
+    results,
+    totalCheckedEvidence,
+    totalVerifiedRefutationPairs,
+    summaryLines,
+  };
+}

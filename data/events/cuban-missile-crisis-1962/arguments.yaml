@@ -1,0 +1,218 @@
+arguments:
+  # Chain 1: Secret Jupiter Deal
+  - id: arg-01
+    fromId: ev-rfk-dobrynin-trade
+    toId: sc-backchannel-trade-real
+    relation: requires
+    weight: 0.96
+    warrant: 美苏双边电报与备忘录互证的 10 月 27 日晚秘密承诺，是确立「后台外交交换」不可或缺的直接证据。
+    criticality: keystone
+  - id: arg-02
+    fromId: ev-jupiter-dismantled-1963
+    toId: sc-backchannel-trade-real
+    relation: supports
+    weight: 0.90
+    warrant: 五个月后如约拆除驻土耳其全部朱庇特导弹，从客观物理行动上闭环证实秘密承诺得以履行。
+    criticality: keystone
+  - id: arg-03
+    fromId: ev-khrushchev-oct27-letter
+    toId: sc-backchannel-trade-real
+    relation: supports
+    weight: 0.72
+    warrant: 赫鲁晓夫 10 月 27 日公开信提出土耳其挂钩，为当晚秘密交易提供了直接议题锚点。
+    criticality: moderate
+  - id: arg-04
+    fromId: ev-excomm-tapes-oct27
+    toId: sc-trollope-ploy-deliberate
+    relation: supports
+    weight: 0.92
+    warrant: 椭圆办公室原音证实肯尼迪本人倾向审慎评估以土耳其换古巴，推翻其绝不退让的刻板印象。
+    criticality: keystone
+  - id: arg-05
+    fromId: ev-khrushchev-oct26-letter
+    toId: sc-trollope-ploy-deliberate
+    relation: supports
+    weight: 0.85
+    warrant: 10 月 26 日降温私函为肯尼迪拒绝鹰派、转向秘密妥协提供了可行的外交抓手。
+    criticality: major
+  - id: arg-06
+    fromId: ev-u2-san-cristobal
+    toId: sc-trollope-ploy-deliberate
+    relation: qualifies
+    weight: 0.55
+    warrant: 确认古巴已存在 R-12 战略导弹是肯尼迪必须兼顾威慑压力与外交回旋的危机前提。
+    criticality: minor
+  - id: arg-07
+    fromId: sc-backchannel-trade-real
+    toId: cl-secret-jupiter-deal
+    relation: requires
+    weight: 0.94
+    warrant: 若不能证实秘密承诺真实存在并履约，则「双边秘密妥协收场」的核心结论不复成立。
+    criticality: keystone
+  - id: arg-08
+    fromId: sc-trollope-ploy-deliberate
+    toId: cl-secret-jupiter-deal
+    relation: supports
+    weight: 0.84
+    warrant: 总统本人压制鹰派并主动寻求降温通道，使秘密交易具备清晰的最高层意图连贯性。
+    criticality: major
+  - id: arg-09
+    fromId: ev-rfk-memoir-omission
+    toId: sc-backchannel-trade-real
+    relation: contradicts
+    weight: 0.58
+    warrant: 《十三天》回忆录刻意隐瞒土耳其承诺，在数十年的公众文本中构成反对「秘密交易说」的经典干扰。
+    criticality: major
+  - id: arg-10
+    fromId: ev-rfk-memoir-omission
+    toId: cl-secret-jupiter-deal
+    relation: contradicts
+    weight: 0.52
+    warrant: 早期官方口径与回忆录的「绝未交换」形象持续削弱秘密妥协叙事的公众接受度。
+    criticality: major
+
+  # Chain 2: B-59 / Arkhipov
+  - id: arg-11
+    fromId: ev-arkhipov-veto
+    toId: sc-b59-brink-catastrophe
+    relation: requires
+    weight: 0.96
+    warrant: 若缺少 2002 年披露的阿尔希波夫个人否决事件，B-59 就无法被认定为「单人一票挽救核爆」的临界案例。
+    criticality: keystone
+  - id: arg-12
+    fromId: ev-b59-depth-charges
+    toId: sc-b59-brink-catastrophe
+    relation: supports
+    weight: 0.88
+    warrant: 美军投掷信号深水炸弹引发水下误判战争爆发，提供了触发核鱼雷装填的直接因果环节。
+    criticality: keystone
+  - id: arg-13
+    fromId: sc-b59-brink-catastrophe
+    toId: cl-arkhipov-averted-nuclear
+    relation: requires
+    weight: 0.94
+    warrant: 「规避核战依赖一线偶然制衡」的结论直接系于 B-59 险情的真实性。
+    criticality: keystone
+  - id: arg-14
+    fromId: ev-u2-shotdown-anderson
+    toId: sc-decision-misperception
+    relation: supports
+    weight: 0.88
+    warrant: 前线苏军擅自击落 U-2 证实指挥链失控风险并非虚构，而是危机高潮期的现实常态。
+    criticality: major
+  - id: arg-15
+    fromId: sc-b59-brink-catastrophe
+    toId: sc-decision-misperception
+    relation: supports
+    weight: 0.82
+    warrant: 海上低当量信号引发潜艇核危机，构成跨军种信号误读最骇人的实证。
+    criticality: major
+  - id: arg-16
+    fromId: sc-decision-misperception
+    toId: cl-arkhipov-averted-nuclear
+    relation: supports
+    weight: 0.72
+    warrant: 高层远无法实时控制全战场摩擦的背景，凸显一线个人冷静克制的极端权重。
+    criticality: moderate
+
+  # Chain 3: Tactical nukes & Invasion blindspot
+  - id: arg-17
+    fromId: ev-soviet-tactical-nukes
+    toId: sc-invasion-would-trigger-nukes
+    relation: requires
+    weight: 0.96
+    warrant: 确立入侵古巴必招核反击的风险，必要前提是苏联确实已将战术核弹头秘密运抵古巴。
+    criticality: keystone
+  - id: arg-18
+    fromId: ev-cia-blindspot-tactical
+    toId: sc-invasion-would-trigger-nukes
+    relation: supports
+    weight: 0.86
+    warrant: 白宫与军方在完全不知情下规划登陆，彻底放大了常规作战误触核门槛的概率。
+    criticality: major
+  - id: arg-19
+    fromId: ev-jcs-airstrike-advocacy
+    toId: sc-invasion-would-trigger-nukes
+    relation: qualifies
+    weight: 0.62
+    warrant: 军方持续力主空袭登陆构成了这一潜在灾难险些从推演沦为现实的政策通道。
+    criticality: moderate
+  - id: arg-20
+    fromId: sc-invasion-would-trigger-nukes
+    toId: cl-invasion-catastrophic-blindspot
+    relation: requires
+    weight: 0.92
+    warrant: 只要驻古战术核部署前提崩塌，关于登岛核报复的灾难性评估亦随之塌陷。
+    criticality: keystone
+  - id: arg-21
+    fromId: ev-cia-blindspot-tactical
+    toId: sc-decision-misperception
+    relation: supports
+    weight: 0.85
+    warrant: 对对手 98 枚战术核弹头毫无察觉，是冷战决策史最惊人的情报盲区之一。
+    criticality: major
+  - id: arg-22
+    fromId: sc-decision-misperception
+    toId: cl-invasion-catastrophic-blindspot
+    relation: supports
+    weight: 0.78
+    warrant: 战争迷雾与指挥失控背景大幅抬高了常规入侵滑向全面核战的风险预期。
+    criticality: major
+
+  # Chain 4: Triumphalist myth vs survivor bias
+  - id: arg-23
+    fromId: sc-backchannel-trade-real
+    toId: sc-triumphalist-myth-incomplete
+    relation: supports
+    weight: 0.88
+    warrant: 秘密让步的存在直接拆解了「绝无妥协、纯凭强硬」的单边完胜叙述。
+    criticality: keystone
+  - id: arg-24
+    fromId: sc-decision-misperception
+    toId: sc-triumphalist-myth-incomplete
+    relation: supports
+    weight: 0.84
+    warrant: 遍布全战场的失控与盲区证明结果远非精密威慑设计所能独自保证。
+    criticality: major
+  - id: arg-25
+    fromId: ev-jcs-airstrike-advocacy
+    toId: cl-rational-actor-insufficient
+    relation: supports
+    weight: 0.68
+    warrant: 最高层内部鹰派与文官激烈博弈，证伪「国家作为一个冷静单一理性体」的简化预设。
+    criticality: moderate
+  - id: arg-26
+    fromId: sc-triumphalist-myth-incomplete
+    toId: cl-rational-actor-insufficient
+    relation: supports
+    weight: 0.92
+    warrant: 暴露传统强硬叙事的系统性遗漏，直接导向对「幸存者偏差」的终局警示。
+    criticality: keystone
+  - id: arg-27
+    fromId: ev-public-eyeball-myth
+    toId: sc-triumphalist-myth-incomplete
+    relation: contradicts
+    weight: 0.60
+    warrant: 腊斯克「对方先眨眼」名言半个世纪来深入人心，持续抵消对强硬威慑胜者叙事的解构。
+    criticality: major
+  - id: arg-28
+    fromId: ev-public-eyeball-myth
+    toId: cl-rational-actor-insufficient
+    relation: contradicts
+    weight: 0.56
+    warrant: 「胆小鬼博弈完胜」的通俗印象构成对抗「幸存者偏差批判」的主要认知阻力。
+    criticality: major
+  - id: arg-29
+    fromId: ev-khrushchev-oct27-letter
+    toId: cl-secret-jupiter-deal
+    relation: qualifies
+    weight: 0.55
+    warrant: 公开挂钩同时迫使交易必须秘密进行，解释了为何公众长期只能看到表面强硬。
+    criticality: minor
+  - id: arg-30
+    fromId: ev-u2-san-cristobal
+    toId: cl-invasion-catastrophic-blindspot
+    relation: qualifies
+    weight: 0.52
+    warrant: 高空影像仅捕获 R-12 战略阵地而遗漏战术核弹头，界定了美方盲区的物理成因。
+    criticality: minor

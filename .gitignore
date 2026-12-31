@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & generated artifacts
+dist/
+apps/web/dist/
+apps/web/public/data/
+*.tsbuildinfo
+
+# Test & coverage outputs
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Caches & editor files
+.vite/
+.cache/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local

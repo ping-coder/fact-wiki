@@ -1,0 +1,249 @@
+evidence:
+  - id: ev-yonglu-pit-130
+    title: 永录 1 号尸骨坑实测埋葬逾 130 具青壮年男性零散遗骸
+    summary: 1995 年发掘的永录 1 号尸骨坑（11m×5m×1.2m）共清理推算约 130 余个男性青壮年个体，纵横叠压、无完整骨架。
+    detail: >-
+      该坑由山西省考古研究所等单位于 1995 年 10–12 月正式发掘，位于高平市永录村将军岭下。
+      死者全部为男性且集中在青壮年（约 30 岁左右为主），完全符合古代正规军年龄性别结构，是长平大规模军事乱葬最硬的考古实物锚点。
+    sourceIds:
+      - src-yonglu-1996
+    status: verified
+    baseConfidence: 95
+    category: archaeological
+    date: "前 260 年（1995 年发掘）"
+    falsificationCriteria: 若对永录 1 号坑人骨实施碳十四测年证实其年代偏离战国晚期数百年，或古 DNA/体质人类学鉴定证实死者含大量老弱妇孺属普通灾荒乱葬，则本论据被推翻。
+    tags:
+      - 永录1号坑
+      - 考古发掘
+      - 骨骼分析
+  - id: ev-yonglu-bone-trauma
+    title: 永录坑人骨普遍见刀砍、箭创、钝击与身首分离，极少纯活埋迹象
+    summary: 出土骨骼大量嵌有铜镞/铁镞，并留存明显刀砍斧劈与钝器击打创痕，证明绝大多数死者先遭暴力杀戮后抛尸乱葬。
+    detail: >-
+      《文物》1996 年第 6 期简报指出，130 余具个体中绝大多数存在非正常暴力致命创伤：部分仅存头骨或头颈分离，
+      部分胯骨、胸腔部位深嵌箭头，或见钝器重击痕迹，仅极个别遗骸（约 1 具）疑似存在挣扎活埋现象。
+      这直接修正了后世将「阬杀」望文生义理解为整齐划一「挖坑活埋」的刻板印象。
+    sourceIds:
+      - src-yonglu-1996
+    status: verified
+    baseConfidence: 94
+    category: archaeological
+    date: "前 260 年（1995 年发掘）"
+    falsificationCriteria: 若复核法医人类学报告证明永录坑骨骼上的刀砍与箭创均系死后农具破坏，且多数完整遗骸呈典型掩埋窒息挣扎姿势，则本论据被推翻。
+    tags:
+      - 骨创伤
+      - 阬杀
+      - 武器痕迹
+  - id: ev-yonglu-knife-coins
+    title: 永录 1 号坑伴出战国刀币 17 枚与战国铜铁兵器
+    summary: 墓坑内与人骨共存的 17 枚战国刀币（赵/齐系统流通货币）及铜铁箭头确证了赵军相关战国晚期军事葬坑属性。
+    detail: >-
+      伴生货币与武器不仅将尸骨坑年代精准锚定在战国晚期，而且刀币的流通区域特征高度呼应山西上党与赵国军旅背景，
+      进一步排除了汉代及以后战乱葬坑的可能。
+    sourceIds:
+      - src-yonglu-1996
+    status: verified
+    baseConfidence: 90
+    category: archaeological
+    date: "前 260 年（1995 年发掘）"
+    falsificationCriteria: 若货币学与冶金检测证实永录坑伴出刀币及箭头属后世扰动混入或非战国晚期形制，则其定年与军属指向失效。
+    tags:
+      - 刀币
+      - 兵器断代
+  - id: ev-danhe-scattered-pits
+    title: 高平丹河沿岸多处散见战国人骨层与兵器遗存
+    summary: 除永录 1 号坑外，丹河流域多处村庄（如南王庄、谷口等一带）历代均不断发现零散人骨堆积与战国兵器。
+    detail: >-
+      这些尚未全部系统发掘的遗址带提示长平战役死难者的埋葬并非孤立局限在永录一坑之内；
+      但同时也由于缺少大规模系统发掘与最低个体数（MNI）统计，无法仅凭传说将其直接累加至四十万。
+    sourceIds:
+      - src-gaoping-survey
+    status: probable
+    baseConfidence: 72
+    category: archaeological
+    date: "前 260 年（历代发现）"
+    falsificationCriteria: 若丹河沿岸系统钻探与测年证实除永录村外所谓人骨层实为自然动物骨堆积或明清战乱遗存，则本论据被推翻。
+    tags:
+      - 丹河遗址
+      - 分布范围
+  - id: ev-shiji-400k-burial
+    title: 《史记·白起王翦列传》载「卒四十万人降……尽阬杀之」
+    summary: 司马迁记录四十万赵卒归降后白起「挟诈而尽阬杀之，遗其小者二百四十人归赵」，构成传统「活埋四十万」叙事的唯一核心源头。
+    detail: >-
+      该段落文学张力极强，但司马迁距事百余年且未列具体档案出处。若将其按字面解读为单日之内将四十万成年男子整齐活埋并精确放出二百四十名幼卒，
+      将面临掩埋土方量、警戒兵力、人口上限以及「遗其二百四十人」精确数字真伪的多重质疑。
+    sourceIds:
+      - src-shiji-73
+    status: contested
+    baseConfidence: 58
+    category: documentary
+    date: "约公元前 91 年"
+    originalQuote: 括军败，卒四十万人降武安君。武安君计曰：“前秦已拔上党，上党民不乐为秦而归赵。赵卒反覆。非尽杀之，恐为乱。”乃挟诈而尽阬杀之，遗其小者二百四十人归赵。
+    modernTranslation: 赵括军队大败，四十万士卒向武安君白起投降。白起盘算说：“先前秦国已攻克上党，上党百姓不愿归顺秦国而投归赵国。赵卒反复无常，不全部杀掉恐怕生变。”于是采用欺诈手段将降卒全部坑杀，只放回年纪小的二百四十人返回赵国。
+    falsificationCriteria: 若出土秦代原始《长平战功簿》竹简且明确记录「俘降四十万余、悉数活埋无斩首」并获多座大规模同期尸骨坑实证，则本论据由争议转为确凿。
+    tags:
+      - 史记原文
+      - 争议核心
+      - 四十万
+  - id: ev-shiji-total-450k
+    title: 《史记》同时记录长平全役「前后斩首虏四十五万人」
+    summary: 司马迁将整场长达近三年的对峙与歼灭战总战果概括为「斩首虏四十五万人」，包含阵亡斩首与俘获降卒。
+    detail: >-
+      「四十五万」作为秦军官方宣示战果的整数锚点，从表面文本上支持长平死伤俘虏规模极为浩大；
+      但同一文本中既说「前后斩首虏四十五万」又说「降四十万尽阬」，亦暴露出古代军功统计与后世转述中将后勤民夫、上党散兵与重复记功混算的嫌疑。
+    sourceIds:
+      - src-shiji-73
+      - src-shiji-15
+    status: contested
+    baseConfidence: 52
+    category: quantitative
+    date: "约公元前 91 年"
+    falsificationCriteria: 若发现战国秦国军务总账证实「斩首五万」与「坑降四十万」严格分开造册且不含任何民夫杂役重复统计，则本数字争议大幅消解。
+    tags:
+      - 斩首统计
+      - 数量口径
+  - id: ev-shiji-qin-casualties
+    title: 白起自陈「秦卒死伤者过半，国内空」
+    summary: 长平战后秦昭王欲乘胜攻邯郸，白起明确拒绝，指出秦军自身同样伤亡过半、后方空虚。
+    detail: >-
+      《史记·白起王翦列传》载白起直言「今秦虽破长平军，而秦卒死伤者过半，国内空」。
+      这从侧面揭示了两重现实：其一，白起面对残存秦军根本无法长期看押供养规模庞大的降卒，产生杀俘恐慌；
+      其二，长平是一场双方极端透支国力的消耗决战，并非秦军轻松碾压的歼灭战。
+    sourceIds:
+      - src-shiji-73
+    status: probable
+    baseConfidence: 82
+    category: documentary
+    date: "前 260–前 259 年"
+    originalQuote: 今秦虽破长平军，而秦卒死伤者过半，国内空。远绝河山而争人国都，赵应其内，诸侯攻其外，破秦军必矣。
+    modernTranslation: 如今秦军虽然击破了长平赵军，但秦军士卒死伤也已超过半数，国内兵源空虚。远渡山河去争夺他国都城，赵军在内抵抗，诸侯在外夹击，秦军必败无疑。
+    falsificationCriteria: 若出土秦军军籍记录证实在长平战后数月内秦国主力军团建制完整、伤亡率极低且国库充盈无动员困难，则本论据被推翻。
+    tags:
+      - 秦军伤亡
+      - 杀俘动机
+  - id: ev-shuihudi-headcount-law
+    title: 睡虎地秦简《军爵律》证实秦军「斩首授爵」刚性核算体制
+    summary: 出土秦律明文规定即使刑徒「隶臣」亦可凭战阵斩首获得公士爵位与免罪，反映秦军将首级作为硬通货。
+    detail: >-
+      睡虎地秦简《军爵律》保存了「隶臣斩首为公士」及战功核验、抚恤与文吏计功的严格法条。
+      一方面，这种制度强烈驱动秦军士兵与基层官吏在战斗及追击中追求割取首级而非保留俘虏；
+      另一方面，战功簿逐级汇总的体制既能制造精密的行政记录，也在宏大政治宣传中为「高额斩首虏」提供了制度土壤。
+    sourceIds:
+      - src-shuihudi-junjue
+    status: verified
+    baseConfidence: 91
+    category: archaeological
+    date: "战国晚期（1975 年出土）"
+    originalQuote: 欲归爵二级以免亲父母为隶臣妾者一人，及隶臣斩首为公士，谒归公士而免故妻隶妾一人者，许之，免以为庶人。
+    modernTranslation: 愿交回二级爵位以赦免亲生父母中一人隶臣妾身份的，以及隶臣因斩敌首而获得公士爵位、请求交回公士爵以赦免原妻隶妾一人的，均予批准，免为庶人。
+    falsificationCriteria: 若出土战国中期秦律证实秦军早在长平之前即已废除按首级授爵制度、改为按俘虏活口论功，则本制度推论被推翻。
+    tags:
+      - 睡虎地秦简
+      - 军功爵制
+      - 斩首
+  - id: ev-zhao-conscription-age
+    title: 《史记》载秦王「发年十五以上悉诣长平」极限总动员
+    summary: 双方相持至最后阶段，秦昭王亲自赶赴河内并赐民爵一级，征调十五岁以上所有男丁奔赴前线截断赵军粮道。
+    detail: >-
+      这一极端征兵举措印证长平之战已升级为两国动员极限的生死较量，绝非单一将领失误之偶发战役；
+      同时从侧面说明即便全国倾巢而出之秦国亦已接近兵力天花板，进一步反衬「四十万精确野战正规军全数降伏」的极高门槛。
+    sourceIds:
+      - src-shiji-73
+      - src-yang-kuan-zhanguo
+    status: probable
+    baseConfidence: 78
+    category: documentary
+    date: "前 260 年"
+    falsificationCriteria: 若秦简编年或可靠档案证实河内十五岁以上男丁实仅负责转运而非全员入伍参战，则其反映的兵力极限程度需大幅下调。
+    tags:
+      - 全民动员
+      - 河内
+  - id: ev-zhao-demographics
+    title: 战国后期赵国总人口估算约三百万上下，单役难全丧四十五万壮丁
+    summary: 依据葛剑雄《中国人口史》等研究估算，战国晚期赵国总人口规模仅数百万级，若一次性损失四十五万适龄精壮将超过合理野战兵力占比。
+    detail: >-
+      古代前工业农业社会的长期稳定军役动员极限通常难以超过总人口的 8%–10%（且须扣除守城、屯田与后勤运输人员）。
+      假设赵国当时总人口约三百万至三百五十万，全国适龄壮丁总量仅约六十至八十万；若一役阵亡并被坑杀四十五万野战精锐，国内将几近无人可战。
+      因此「四十万」极可能混入了非战斗随军民夫、上党归降流民乃至宏观夸大约数。
+    sourceIds:
+      - src-ge-jianxiong-pop
+      - src-yang-kuan-zhanguo
+    status: probable
+    baseConfidence: 76
+    category: quantitative
+    date: "前 260 年（现代计量估算）"
+    falsificationCriteria: 若未来战国户籍简牍或高精度聚落考古调查证明公元前 260 年赵国实际总人口高达六百万以上（较现行估算翻倍），则本人口约束被推翻。
+    tags:
+      - 人口上限
+      - 计量史学
+  - id: ev-postwar-zhao-recovery
+    title: 战后仅两年余赵国仍能守住邯郸并会同诸侯大破秦军
+    summary: 长平败亡后至前 258–前 257 年邯郸保卫战期间，赵国不仅未即刻亡国，反而坚守都城一年有余并配合魏楚援军重创秦军。
+    detail: >-
+      《史记·六国年表》与《赵世家》确认，长平后秦军王陵、王龁先后围攻邯郸，赵国在极度艰苦中仍能组织城防与出击配合信陵君救赵。
+      如果公元前 260 年赵国真正被精确屠戮了四十五万青壮年主力，其残余社会动员与军事组织能力极难在两三年内支撑如此规模的长期守城决战。
+    sourceIds:
+      - src-shiji-15
+      - src-shiji-43
+    status: probable
+    baseConfidence: 75
+    category: documentary
+    date: "前 258–前 257 年"
+    falsificationCriteria: 若可靠史料证明邯郸保卫战期间赵国城内主力守军几乎全由燕、魏、楚雇佣军与外援构成，赵国本土基本无力出兵，则本反推显著削弱。
+    tags:
+      - 邯郸之战
+      - 战后恢复力
+  - id: ev-lianpo-fortification
+    title: 廉颇坚壁三年虽避免野战溃败，却也陷入长期高消耗僵持
+    summary: 公元前 262–前 260 年廉颇依托丹河壁垒拒不出战，有效遏制了秦军锋芒，但高昂的长期屯兵粮耗拖垮了赵国财政。
+    detail: >-
+      传统评价往往只颂扬廉颇老成稳健、痛斥赵括轻躁冒进，却忽略了廉颇三年坚壁同样让国力相对弱小的赵国背负了难以承受的粮饷负担；
+      一旦外交孤立、借粟无门，更换统帅尝试决战突围在赵孝成王视角下并非纯粹糊涂昏招。
+    sourceIds:
+      - src-shiji-81
+      - src-yang-kuan-zhanguo
+    status: verified
+    baseConfidence: 86
+    category: documentary
+    date: "前 262–前 260 年"
+    falsificationCriteria: 若证实廉颇坚壁期间赵国境内连年丰收、军粮储备充裕无虞且无需对外求援，则对坚壁策略财政成本的修正不成立。
+    tags:
+      - 廉颇
+      - 坚壁消耗
+  - id: ev-zhao-grain-shortage
+    title: 《战国策》与《赵世家》载赵国粮饷枯竭且齐国拒借粟
+    summary: 赵国面临长期对峙带来的断粮危机，遣使向齐国借粟亦遭冷遇，外部外交孤立倒逼赵王急求速战。
+    detail: >-
+      《战国策·赵策四》保存了赵王因军粮匮乏急求齐国借粮却遭婉拒的记载，与《史记·赵世家》所载长平军情危急、粮运受阻相互印证。
+      这意味着长平换将绝非单靠秦相范雎一纸反间计所能解释，深层动力是赵国难以持续维持数十万大军长期远距驻防的结构性财政与后勤崩塌。
+    sourceIds:
+      - src-zhanguoce-zhao
+      - src-shiji-43
+    status: probable
+    baseConfidence: 84
+    category: documentary
+    date: "前 260 年"
+    falsificationCriteria: 若可靠经济文献证明赵国在长平第三年仍能稳定维持上党前线充足粮运且齐楚已达成实质输粮同盟，则本论据被推翻。
+    tags:
+      - 粮道危机
+      - 借粟
+      - 外交孤立
+  - id: ev-zhaokuo-46days-siege
+    title: 赵括出击遭白起截断粮道，「赵卒不得食四十六日」终至溃败
+    summary: 赵括接掌帅印主动出击后，被暗中代将的白起以两支奇兵分袭后背、切断粮道，赵军在绝粮四十六天后突围失败投降。
+    detail: >-
+      即使在批评赵括最为激烈的《史记》文本中，真正导致赵军彻底覆灭的决定性战术转折也是白起秘密代将后实施的双重包抄断粮，
+      而非赵括个人在正面交战中的「一触即溃」。在无食四十六日、甚至发生「内阴相杀食」的绝境下，任何将领都难以逆转崩溃。
+    sourceIds:
+      - src-shiji-73
+      - src-yang-kuan-zhanguo
+    status: verified
+    baseConfidence: 85
+    category: documentary
+    date: "前 260 年 9 月"
+    originalQuote: 至九月，赵卒不得食四十六日，皆内阴相杀食。来攻秦垒，欲出。为四队，四五复之，不能出。
+    modernTranslation: 到了九月，赵军断粮已有四十六天，内部暗中互相残杀充饥。赵军反复攻打秦军壁垒试图突围，分作四队冲杀四五次，仍无法突围而出。
+    falsificationCriteria: 若考古与古地理研究证明秦军从未在物理上切断赵军后方太行通道与粮运线，赵军在粮草尚足的情况下迅速全军投降，则本论据被推翻。
+    tags:
+      - 断粮四十六日
+      - 白起奇兵

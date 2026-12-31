@@ -1,0 +1,348 @@
+import {
+  TMS_CONSTANTS,
+  type ArgumentRelation,
+  type ClaimStatus,
+  type EventCategory,
+  type EventEra,
+  type EvidenceCategory,
+  type EvidenceStatus,
+  type PerspectiveStatus,
+  type SourceTier,
+  type StatusChangeKind,
+} from '@factwiki/schema';
+
+export const CLAIM_STATUS_META: Record<
+  ClaimStatus,
+  {
+    label: string;
+    shortLabel: string;
+    english: string;
+    color: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+    dotClass: string;
+    barColor: string;
+  }
+> = {
+  established: {
+    label: '确凿成立',
+    shortLabel: '确凿',
+    english: 'Established',
+    color: 'var(--fw-jade)',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/25',
+    textClass: 'text-[#1E5631] dark:text-[#4ADE80]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+    dotClass: 'bg-[#1E5631] dark:bg-[#4ADE80]',
+    barColor: '#1E5631',
+  },
+  probable: {
+    label: '高度可能',
+    shortLabel: '可能',
+    english: 'Probable',
+    color: 'var(--fw-indigo)',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+    dotClass: 'bg-[#1D4ED8] dark:bg-[#60A5FA]',
+    barColor: '#1D4ED8',
+  },
+  contested: {
+    label: '存在争议',
+    shortLabel: '争议',
+    english: 'Contested',
+    color: 'var(--fw-ochre)',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+    dotClass: 'bg-[#B45309] dark:bg-[#FBBF24]',
+    barColor: '#B45309',
+  },
+  weakened: {
+    label: '显著动摇',
+    shortLabel: '动摇',
+    english: 'Weakened',
+    color: '#C2410C',
+    bgClass: 'bg-[#FFF7ED] dark:bg-[#C2410C]/24',
+    textClass: 'text-[#C2410C] dark:text-[#FB923C]',
+    borderClass: 'border-[#FDBA74] dark:border-[#FB923C]/40',
+    dotClass: 'bg-[#C2410C] dark:bg-[#FB923C]',
+    barColor: '#C2410C',
+  },
+  collapsed: {
+    label: '结论崩塌',
+    shortLabel: '崩塌',
+    english: 'Collapsed',
+    color: 'var(--fw-cinnabar)',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/28',
+    textClass: 'text-[#991B1B] dark:text-[#F87171]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/40',
+    dotClass: 'bg-[#991B1B] dark:bg-[#F87171]',
+    barColor: '#991B1B',
+  },
+};
+
+export const EVIDENCE_STATUS_META: Record<
+  EvidenceStatus,
+  {
+    label: string;
+    english: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+    dotClass: string;
+    multiplier: number;
+  }
+> = {
+  verified: {
+    label: '已确证',
+    english: 'Verified',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/25',
+    textClass: 'text-[#1E5631] dark:text-[#4ADE80]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+    dotClass: 'bg-[#1E5631] dark:bg-[#4ADE80]',
+    multiplier: TMS_CONSTANTS.STATUS_MULTIPLIER.verified,
+  },
+  probable: {
+    label: '高度可信',
+    english: 'Probable',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+    dotClass: 'bg-[#1D4ED8] dark:bg-[#60A5FA]',
+    multiplier: TMS_CONSTANTS.STATUS_MULTIPLIER.probable,
+  },
+  contested: {
+    label: '存疑争议',
+    english: 'Contested',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+    dotClass: 'bg-[#B45309] dark:bg-[#FBBF24]',
+    multiplier: TMS_CONSTANTS.STATUS_MULTIPLIER.contested,
+  },
+  weakened: {
+    label: '已被削弱',
+    english: 'Weakened',
+    bgClass: 'bg-[#FFF7ED] dark:bg-[#C2410C]/24',
+    textClass: 'text-[#C2410C] dark:text-[#FB923C]',
+    borderClass: 'border-[#FDBA74] dark:border-[#FB923C]/40',
+    dotClass: 'bg-[#C2410C] dark:bg-[#FB923C]',
+    multiplier: TMS_CONSTANTS.STATUS_MULTIPLIER.weakened,
+  },
+  refuted: {
+    label: '已被推翻',
+    english: 'Refuted',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/30',
+    textClass: 'text-[#991B1B] dark:text-[#F87171]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/45',
+    dotClass: 'bg-[#991B1B] dark:bg-[#F87171]',
+    multiplier: TMS_CONSTANTS.STATUS_MULTIPLIER.refuted,
+  },
+};
+
+export const RELATION_META: Record<
+  ArgumentRelation,
+  {
+    label: string;
+    english: string;
+    description: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+    strokeLight: string;
+    strokeDark: string;
+    strokeDasharray?: string;
+    strokeWidth: number;
+  }
+> = {
+  requires: {
+    label: '必要前提',
+    english: 'requires',
+    description: '承重基石：一旦被推翻，下游结论立即强制崩塌（上限 ≤ 15%）',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/25',
+    textClass: 'text-[#991B1B] dark:text-[#F87171]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/40',
+    strokeLight: '#B45309',
+    strokeDark: '#F59E0B',
+    strokeWidth: 2.6,
+  },
+  supports: {
+    label: '佐证支持',
+    english: 'supports',
+    description: '正向支撑：推翻后通过零饱和公式单调拉低结论置信度',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/25',
+    textClass: 'text-[#1E5631] dark:text-[#4ADE80]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+    strokeLight: '#2E6B47',
+    strokeDark: '#4ADE80',
+    strokeWidth: 1.8,
+  },
+  contradicts: {
+    label: '反证削弱',
+    english: 'contradicts',
+    description: '逆向反驳：削弱目标结论；若该反证被推翻，目标结论立即复权回升',
+    bgClass: 'bg-[#FFF1F2] dark:bg-[#991B1B]/22',
+    textClass: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#FECDD3] dark:border-[#F87171]/35',
+    strokeLight: '#991B1B',
+    strokeDark: '#F87171',
+    strokeDasharray: '6 4',
+    strokeWidth: 2,
+  },
+  qualifies: {
+    label: '边界限定',
+    english: 'qualifies',
+    description: '语境校准：界定结论适用范围，动摇时产生温和衰减',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+    strokeLight: '#1D4ED8',
+    strokeDark: '#60A5FA',
+    strokeDasharray: '2 4',
+    strokeWidth: 1.7,
+  },
+};
+
+export const ERA_LABELS: Record<EventEra, string> = {
+  ancient: '先秦上古',
+  classical: '古典时代',
+  imperial: '帝制时期',
+  early_modern: '近代早期',
+  modern: '近现代',
+  contemporary: '当代史',
+};
+
+export const CATEGORY_LABELS: Record<EventCategory, string> = {
+  political_coup: '宫廷政变与政治史',
+  military_campaign: '战役与军事考证',
+  diplomatic_crisis: '外交与冷战危机',
+  archaeological_dating: '考古断代与器物史',
+  institutional_change: '制度变迁',
+  social_history: '社会与经济史',
+};
+
+export const SOURCE_TIER_LABELS: Record<
+  SourceTier,
+  { label: string; bgClass: string; textClass: string; borderClass: string }
+> = {
+  primary: {
+    label: '一手档案/正史',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+  contemporary: {
+    label: '同时代记述',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/22',
+    textClass: 'text-[#1E5631] dark:text-[#4ADE80]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+  archaeological: {
+    label: '考古发掘报告',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  secondary: {
+    label: '现代学术考证',
+    bgClass: 'bg-[#F5F2EB] dark:bg-[#2C2824]',
+    textClass: 'text-[#57534E] dark:text-[#C2B8AA]',
+    borderClass: 'border-[#D8CFC0] dark:border-[#453F38]',
+  },
+  oral: {
+    label: '口述与当事人回忆',
+    bgClass: 'bg-[#FFF7ED] dark:bg-[#C2410C]/20',
+    textClass: 'text-[#9A3412] dark:text-[#FB923C]',
+    borderClass: 'border-[#FDBA74] dark:border-[#FB923C]/35',
+  },
+};
+
+export const EVIDENCE_CATEGORY_LABELS: Record<EvidenceCategory, string> = {
+  documentary: '文献史料',
+  archaeological: '考古实证',
+  quantitative: '计量与人口粮草',
+  eyewitness: '亲历证言/录音',
+  historiographical: '史源学批判',
+};
+
+export const PERSPECTIVE_STATUS_META: Record<
+  PerspectiveStatus,
+  {
+    label: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+  }
+> = {
+  dominant: {
+    label: '学界主导',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/25',
+    textClass: 'text-[#1E5631] dark:text-[#4ADE80]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+  viable: {
+    label: '论证可成立',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#60A5FA]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+  pressured: {
+    label: '承受压力',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  undermined: {
+    label: '根基动摇',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/28',
+    textClass: 'text-[#991B1B] dark:text-[#F87171]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/40',
+  },
+};
+
+export const STATUS_CHANGE_LABELS: Record<
+  StatusChangeKind,
+  { label: string; toneClass: string }
+> = {
+  collapsed: {
+    label: '崩塌',
+    toneClass: 'text-[#991B1B] dark:text-[#F87171] bg-[#FEF2F2] dark:bg-[#991B1B]/28 border-[#F5C2C2] dark:border-[#F87171]/40',
+  },
+  downgraded: {
+    label: '动摇降级',
+    toneClass: 'text-[#B45309] dark:text-[#FBBF24] bg-[#FFFBEB] dark:bg-[#B45309]/22 border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  unchanged: {
+    label: '置信变动',
+    toneClass: 'text-[#57534E] dark:text-[#C2B8AA] bg-[#F3EDE2] dark:bg-[#2C2824] border-[#D4C9B8] dark:border-[#453F38]',
+  },
+  upgraded: {
+    label: '置信提升',
+    toneClass: 'text-[#1E5631] dark:text-[#4ADE80] bg-[#F0F7F2] dark:bg-[#1E5631]/25 border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+  reinstated: {
+    label: '反转复权',
+    toneClass: 'text-[#1E5631] dark:text-[#4ADE80] bg-[#F0F7F2] dark:bg-[#1E5631]/28 border-[#B8DCC3] dark:border-[#4ADE80]/45',
+  },
+};
+
+export function formatPct(value: number): string {
+  return `${value.toFixed(1)}%`;
+}
+
+export function formatSignedDelta(delta: number): string {
+  const sign = delta > 0 ? '+' : '';
+  return `${sign}${delta.toFixed(1)}%`;
+}
+
+export function getEventGitHubUrl(eventId: string): string {
+  return `${TMS_CONSTANTS.REPO_URL}/tree/main/data/events/${eventId}`;
+}
+
+export function getChallengeIssueUrl(eventTitle: string, evidenceTitle?: string): string {
+  const title = evidenceTitle
+    ? `[质疑论据] ${eventTitle} — ${evidenceTitle}`
+    : `[质疑论据] ${eventTitle}`;
+  return `${TMS_CONSTANTS.REPO_URL}/issues/new?template=challenge-evidence.yml&title=${encodeURIComponent(title)}`;
+}

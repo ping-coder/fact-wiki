@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validate, Test, Build & Blast-Radius Diff
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+          cache: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install, typecheck, validate, test, and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run validate
+          pnpm test
+          pnpm run build:data
+          FACTWIKI_BASE=/fact-wiki/ pnpm --filter @factwiki/web build
+
+      - name: Compute & post Epistemic Blast-Radius Diff
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+
+          if git diff --quiet FETCH_HEAD HEAD -- data/events/; then
+            echo "No changes detected under data/events/; skipping blast-radius diff."
+            exit 0
+          fi
+
+          BASE_WT="$RUNNER_TEMP/factwiki-base"
+          EMPTY_EVENTS="$RUNNER_TEMP/empty-events"
+          DIFF_FILE="$RUNNER_TEMP/blast-radius.md"
+          COMMENT_FILE="$RUNNER_TEMP/pr-comment.md"
+          trap 'git worktree remove --force "$BASE_WT" 2>/dev/null || true; rm -rf "$EMPTY_EVENTS"' EXIT
+
+          git worktree add --detach "$BASE_WT" FETCH_HEAD
+          if [ -d "$BASE_WT/data/events" ]; then
+            BASE_EVENTS_DIR="$BASE_WT/data/events"
+          else
+            mkdir -p "$EMPTY_EVENTS"
+            BASE_EVENTS_DIR="$EMPTY_EVENTS"
+          fi
+
+          if [ -d "$GITHUB_WORKSPACE/data/events" ]; then
+            HEAD_EVENTS_DIR="$GITHUB_WORKSPACE/data/events"
+          else
+            mkdir -p "$EMPTY_EVENTS"
+            HEAD_EVENTS_DIR="$EMPTY_EVENTS"
+          fi
+
+          pnpm --silent --filter @factwiki/cli run diff "$BASE_EVENTS_DIR" "$HEAD_EVENTS_DIR" > "$DIFF_FILE"
+
+          {
+            echo "<!-- factwiki-blast-radius -->"
+            echo "## Epistemic Blast-Radius Diff（认识论波及范围差异）"
+            echo ""
+            cat "$DIFF_FILE"
+            echo ""
+            echo "_Generated automatically against \`origin/${BASE_REF}\` (${{ github.sha }})._"
+          } > "$COMMENT_FILE"
+
+          cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$SAME_REPO" != "true" ]; then
+            echo "Fork pull request detected; diff written to Job Summary only (read-only token)."
+            exit 0
+          fi
+
+          EXISTING_ID="$(gh api --paginate "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" \
+            --jq '.[] | select(.body | contains("<!-- factwiki-blast-radius -->")) | .id' | head -n 1 || true)"
+
+          if [ -n "$EXISTING_ID" ]; then
+            gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${EXISTING_ID}" \
+              -F body=@"$COMMENT_FILE" > /dev/null
+            echo "Updated PR blast-radius comment #${EXISTING_ID}."
+          else
+            gh api --method POST "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" \
+              -F body=@"$COMMENT_FILE" > /dev/null
+            echo "Posted new PR blast-radius comment."
+          fi
