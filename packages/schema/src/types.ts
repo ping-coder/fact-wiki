@@ -44,6 +44,8 @@ import type {
   PerspectivesFileSchema,
   PerspectiveStatusSchema,
   PropagationPathSchema,
+  PublishedManifestEntrySchema,
+  PublishedManifestSchema,
   SiteStatsSchema,
   SourceSchema,
   SourcesFileSchema,
@@ -123,3 +125,11 @@ export type TopKeystoneSummary = z.infer<typeof TopKeystoneSummarySchema>;
 export type CompiledEventSummary = z.infer<typeof CompiledEventSummarySchema>;
 export type SiteStats = z.infer<typeof SiteStatsSchema>;
 export type CompiledSiteIndex = z.infer<typeof CompiledSiteIndexSchema>;
+export type PublishedManifestEntry = z.infer<
+  typeof PublishedManifestEntrySchema
+>;
+export type PublishedManifest = z.infer<typeof PublishedManifestSchema>;
+export type EventYamlFileMap = Record<
+  import('./constants.js').EventYamlFileName,
+  string
+>;

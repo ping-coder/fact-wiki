@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { BookOpen, ExternalLink, GitBranch, Moon, Sun } from 'lucide-react';
 import { TMS_CONSTANTS } from '@factwiki/schema';
+import { PreviewBanner, PublicRepoAction } from '@preview-controls';
 import { useTheme } from '../lib/theme';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-[var(--fw-paper)] text-[var(--fw-ink)] transition-colors duration-200">
       {/* Top archival header */}
       <header className="sticky top-0 z-40 border-b border-[var(--fw-border)] bg-[var(--fw-paper)]/95 backdrop-blur-md">
+        <PreviewBanner />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           {/* Brand Seal & Title */}
           <Link
@@ -75,17 +77,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <span>方法论与演算</span>
             </NavLink>
 
-            <a
+            <PublicRepoAction
               href={TMS_CONSTANTS.REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              actionKind="repo"
+              testId="header-repo-link"
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-[var(--fw-ink-secondary)] hover:text-[var(--fw-ink)] hover:bg-[var(--fw-surface-alt)]/70 transition-colors whitespace-nowrap"
               title="在 GitHub 上查看原始 YAML 史料库并提交修订 PR"
             >
               <GitBranch className="w-3.5 h-3.5" />
               <span>GitHub 史料库</span>
               <ExternalLink className="w-3 h-3 opacity-60" />
-            </a>
+            </PublicRepoAction>
 
             {/* Theme toggle */}
             <button
@@ -135,15 +137,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
             >
               传播数学公式
             </Link>
-            <a
+            <PublicRepoAction
               href={TMS_CONSTANTS.REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              actionKind="repo"
+              testId="footer-repo-link"
               className="hover:text-[var(--fw-ink)] underline underline-offset-4 inline-flex items-center gap-1"
             >
               <span>GitHub 开源修订</span>
               <ExternalLink className="w-3 h-3" />
-            </a>
+            </PublicRepoAction>
             <span className="font-mono-tabular">代码 MIT · 史料 CC BY-SA 4.0</span>
           </div>
         </div>

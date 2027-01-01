@@ -213,13 +213,104 @@ export const ERA_LABELS: Record<EventEra, string> = {
   contemporary: '当代史',
 };
 
+export const CATEGORY_META: Record<
+  EventCategory,
+  {
+    label: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+  }
+> = {
+  political_coup: {
+    label: '宫廷政变与政治史',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/22',
+    textClass: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/35',
+  },
+  military_campaign: {
+    label: '战役与军事考证',
+    bgClass: 'bg-[#FFF7ED] dark:bg-[#C2410C]/22',
+    textClass: 'text-[#9A3412] dark:text-[#FDBA74]',
+    borderClass: 'border-[#FDBA74] dark:border-[#FB923C]/35',
+  },
+  diplomatic_crisis: {
+    label: '外交与冷战危机',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#93C5FD]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+  archaeological_dating: {
+    label: '考古断代与器物史',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#92400E] dark:text-[#FCD34D]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  institutional_change: {
+    label: '制度变迁',
+    bgClass: 'bg-[#F5F2EB] dark:bg-[#2C2824]',
+    textClass: 'text-[#57534E] dark:text-[#D6CFC5]',
+    borderClass: 'border-[#D8CFC0] dark:border-[#575049]',
+  },
+  social_history: {
+    label: '社会与经济史',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/22',
+    textClass: 'text-[#1E5631] dark:text-[#86EFAC]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+  party_history: {
+    label: '党史政党',
+    bgClass: 'bg-[#FFF1F2] dark:bg-[#9F1239]/24',
+    textClass: 'text-[#9F1239] dark:text-[#FDA4AF]',
+    borderClass: 'border-[#FECDD3] dark:border-[#FB7185]/35',
+  },
+  revolutionary_movement: {
+    label: '革命运动',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#B91C1C]/24',
+    textClass: 'text-[#B91C1C] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#FECACA] dark:border-[#F87171]/40',
+  },
+  ideological_cultural: {
+    label: '思想文化',
+    bgClass: 'bg-[#F5F3FF] dark:bg-[#5B21B6]/22',
+    textClass: 'text-[#5B21B6] dark:text-[#C4B5FD]',
+    borderClass: 'border-[#DDD6FE] dark:border-[#A78BFA]/35',
+  },
+  economic_policy: {
+    label: '经济政策',
+    bgClass: 'bg-[#F0FDFA] dark:bg-[#115E59]/24',
+    textClass: 'text-[#115E59] dark:text-[#5EEAD4]',
+    borderClass: 'border-[#99F6E4] dark:border-[#2DD4BF]/35',
+  },
+  legal_constitutional: {
+    label: '法制宪政',
+    bgClass: 'bg-[#EEF2FF] dark:bg-[#3730A3]/24',
+    textClass: 'text-[#3730A3] dark:text-[#A5B4FC]',
+    borderClass: 'border-[#C7D2FE] dark:border-[#818CF8]/35',
+  },
+  biographical_milestone: {
+    label: '人物生平',
+    bgClass: 'bg-[#FEFCE8] dark:bg-[#854D0E]/24',
+    textClass: 'text-[#854D0E] dark:text-[#FDE047]',
+    borderClass: 'border-[#FEF08A] dark:border-[#EAB308]/35',
+  },
+};
+
+export const CATEGORY_ORDER = Object.keys(CATEGORY_META) as EventCategory[];
+
 export const CATEGORY_LABELS: Record<EventCategory, string> = {
-  political_coup: '宫廷政变与政治史',
-  military_campaign: '战役与军事考证',
-  diplomatic_crisis: '外交与冷战危机',
-  archaeological_dating: '考古断代与器物史',
-  institutional_change: '制度变迁',
-  social_history: '社会与经济史',
+  political_coup: CATEGORY_META.political_coup.label,
+  military_campaign: CATEGORY_META.military_campaign.label,
+  diplomatic_crisis: CATEGORY_META.diplomatic_crisis.label,
+  archaeological_dating: CATEGORY_META.archaeological_dating.label,
+  institutional_change: CATEGORY_META.institutional_change.label,
+  social_history: CATEGORY_META.social_history.label,
+  party_history: CATEGORY_META.party_history.label,
+  revolutionary_movement: CATEGORY_META.revolutionary_movement.label,
+  ideological_cultural: CATEGORY_META.ideological_cultural.label,
+  economic_policy: CATEGORY_META.economic_policy.label,
+  legal_constitutional: CATEGORY_META.legal_constitutional.label,
+  biographical_milestone: CATEGORY_META.biographical_milestone.label,
 };
 
 export const SOURCE_TIER_LABELS: Record<

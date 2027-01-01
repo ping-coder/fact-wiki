@@ -32,7 +32,7 @@ body:
     id: region_and_category
     attributes:
       label: 地理区域与史学分类
-      description: 分类可选：`political_coup` / `military_campaign` / `diplomatic_crisis` / `archaeological_dating` / `institutional_change` / `social_history`。
+      description: 分类可选：`political_coup` / `military_campaign` / `diplomatic_crisis` / `archaeological_dating` / `institutional_change` / `social_history` / `party_history` / `revolutionary_movement` / `ideological_cultural` / `economic_policy` / `legal_constitutional` / `biographical_milestone`。
       placeholder: 中国 · 荆州 / military_campaign
     validations:
       required: true

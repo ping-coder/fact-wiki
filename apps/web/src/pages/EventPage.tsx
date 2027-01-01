@@ -22,7 +22,7 @@ import {
   fetchCompiledEvent,
   toEventData,
 } from '../lib/data';
-import { CATEGORY_LABELS, ERA_LABELS } from '../lib/labels';
+import { CATEGORY_META, ERA_LABELS } from '../lib/labels';
 import { SandboxBar } from '../components/SandboxBar';
 import { ConclusionsDashboard } from '../components/ConclusionsDashboard';
 import { DagGraphView } from '../components/DagGraphView';
@@ -244,8 +244,10 @@ export function EventPage() {
             <span className="px-2.5 py-0.5 rounded bg-[var(--fw-surface-alt)] border border-[var(--fw-border-strong)] font-medium text-[var(--fw-ink)]">
               {event.eraLabel ?? ERA_LABELS[event.era]}
             </span>
-            <span className="px-2.5 py-0.5 rounded bg-[var(--fw-surface-alt)]/70 border border-[var(--fw-border)] text-[var(--fw-ink-secondary)]">
-              {CATEGORY_LABELS[event.category]}
+            <span
+              className={`px-2.5 py-0.5 rounded border font-medium ${CATEGORY_META[event.category].bgClass} ${CATEGORY_META[event.category].textClass} ${CATEGORY_META[event.category].borderClass}`}
+            >
+              {CATEGORY_META[event.category].label}
             </span>
             <span className="inline-flex items-center gap-1 font-mono-tabular text-[#991B1B] dark:text-[#FCA5A5] font-medium px-2">
               <Calendar className="w-3.5 h-3.5" />

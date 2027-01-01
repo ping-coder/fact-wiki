@@ -18,7 +18,7 @@ import type {
   EventEra,
 } from '@factwiki/schema';
 import { fetchSiteIndex } from '../lib/data';
-import { CATEGORY_LABELS, ERA_LABELS } from '../lib/labels';
+import { CATEGORY_LABELS, CATEGORY_ORDER, ERA_LABELS } from '../lib/labels';
 import { EventCard } from '../components/EventCard';
 
 export function HomePage() {
@@ -84,7 +84,7 @@ export function HomePage() {
     if (!siteIndex) return [];
     const seen = new Set<EventCategory>();
     for (const ev of siteIndex.events) seen.add(ev.category);
-    return Array.from(seen);
+    return CATEGORY_ORDER.filter((cat) => seen.has(cat));
   }, [siteIndex]);
 
   const filteredEvents = useMemo(() => {

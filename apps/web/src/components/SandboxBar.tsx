@@ -17,6 +17,7 @@ import {
   formatPct,
   getEventGitHubUrl,
 } from '../lib/labels';
+import { PublicRepoAction } from '@preview-controls';
 
 interface SandboxBarProps {
   eventId: string;
@@ -52,7 +53,7 @@ export function SandboxBar({
   return (
     <div
       data-testid="sandbox-bar"
-      className={`md:sticky md:top-16 z-30 border-b transition-colors duration-200 ${
+      className={`md:sticky md:top-[calc(4rem+var(--fw-preview-banner-height,0px))] z-30 border-b transition-colors duration-200 ${
         isActive
           ? 'bg-[#FDF0F0] dark:bg-[#261414] border-[#F5C2C2] dark:border-[#F87171]/40 shadow-sm'
           : 'bg-[var(--fw-surface)] border-[var(--fw-border)]'
@@ -150,16 +151,15 @@ export function SandboxBar({
               <span>重置为原始史实</span>
             </button>
 
-            <a
+            <PublicRepoAction
               href={getEventGitHubUrl(eventId)}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="link-github-pr"
+              actionKind="edit-pr"
+              testId="link-github-pr"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--fw-border)] bg-[var(--fw-surface)] hover:bg-[var(--fw-surface-alt)] text-[var(--fw-ink-secondary)] hover:text-[var(--fw-ink)] transition-colors"
             >
               <span>在 GitHub 上发起史料修订 PR</span>
               <ExternalLink className="w-3 h-3 opacity-70" />
-            </a>
+            </PublicRepoAction>
           </div>
         </div>
 

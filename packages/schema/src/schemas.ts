@@ -37,6 +37,12 @@ export const EventCategorySchema = z.enum([
   'archaeological_dating',
   'institutional_change',
   'social_history',
+  'party_history',
+  'revolutionary_movement',
+  'ideological_cultural',
+  'economic_policy',
+  'legal_constitutional',
+  'biographical_milestone',
 ]);
 
 export const SourceTierSchema = z.enum([
@@ -694,3 +700,54 @@ export const CompiledSiteIndexSchema = z
     events: z.array(CompiledEventSummarySchema),
   })
   .strict();
+
+// ============================================================================
+// Published Release Manifest Schemas (data/published-manifest.json)
+// ============================================================================
+
+export const ContentSha256Schema = z
+  .string()
+  .regex(
+    /^[0-9a-f]{64}$/,
+    'contentSha256 must be a 64-character lowercase hexadecimal SHA-256 digest',
+  );
+
+/**
+ * Strictly bounded public release sign-off entry. `.strict()` forbids any
+ * private draft notes, reviewer comments, or internal file paths.
+ */
+export const PublishedManifestEntrySchema = z
+  .object({
+    eventId: IdSchema,
+    batchId: z.string().trim().min(1, 'batchId must be a non-empty string'),
+    approvedAt: z
+      .string()
+      .datetime({
+        offset: true,
+        message: 'approvedAt must be a valid ISO-8601 timestamp',
+      }),
+    contentSha256: ContentSha256Schema,
+    revision: z.number().int().min(1).optional(),
+  })
+  .strict();
+
+export const PublishedManifestSchema = z
+  .object({
+    schemaVersion: z.literal('1.0.0'),
+    events: z.array(PublishedManifestEntrySchema),
+  })
+  .strict()
+  .superRefine((manifest, ctx) => {
+    const seen = new Set<string>();
+    manifest.events.forEach((entry, idx) => {
+      if (seen.has(entry.eventId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['events', idx, 'eventId'],
+          message: `Duplicate eventId in published manifest: "${entry.eventId}"`,
+        });
+      } else {
+        seen.add(entry.eventId);
+      }
+    });
+  });
