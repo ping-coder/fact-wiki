@@ -1,0 +1,19 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+claims:
+  - id: sc-fictional-casting-date
+    title: 虚构古钟在 1042 年完成原范铸造（中间推论）
+    statement: 封闭陶范印记与冶金配比共同指向该虚构古钟铸造于 1042 年。
+    detail: 作为两跳论证链的中间推论节点，验证上游必要前提断裂引发的多米诺崩塌。
+    layer: sub_claim
+    priorNote: 虚构中间推论测试节点，严禁硬编码状态或置信度。
+    tags:
+      - 虚构推论
+  - id: cl-fictional-bell-1042
+    title: 虚构古钟铭文确属 1042 年原生铸刻而非后世重铸（核心结论）
+    statement: 综合原生铸范、冶金账目与晚近反证评估，该虚构古钟铭文属 1042 年原刻。
+    detail: 虚构核心结论测试节点，同时承接 requires、supports、contradicts 与 qualifies 影响。
+    layer: conclusion
+    priorNote: 虚构核心结论，仅用于引擎、Schema 与 CLI 自动化测试。
+    consensusLabel: 虚构测试基准
+    tags:
+      - 虚构结论

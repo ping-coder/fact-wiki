@@ -1,0 +1,54 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+evidence:
+  - id: ev-fictional-foundry-seal
+    title: 封闭铸造窖坑出土带 1042 纪年模印的钟耳残范（虚构样本）
+    summary: 原生封闭灰层中的陶范纪年印记构成 1042 年铸造的必要物理前提。
+    detail: 虚构测试样本中，陶范与古钟铭文笔画微痕完全契合，且埋藏于未扰动封闭层位，用作 requires 必要前提测试节点。
+    sourceIds:
+      - src-fictional-foundry
+    status: verified
+    baseConfidence: 94
+    category: archaeological
+    date: "1042-09-12"
+    originalQuote: "FICTIONAL SEAL ANNO MXLII"
+    modernTranslation: "虚构模印：纪年 1042 年铸造。"
+    falsificationCriteria: 若虚构地层复核证明陶范系后世填埋或模印为后刻，则本条测试论据被推翻。
+    tags:
+      - 虚构必要前提
+  - id: ev-fictional-alloy-assay
+    title: 钟体铜锡配比与行会 1042 年领料清册吻合（虚构样本）
+    summary: 虚构冶金成分检测与同时期工匠领料账目形成独立佐证。
+    detail: 用作 supports 正向佐证边测试节点，验证零饱和单调衰减。
+    sourceIds:
+      - src-fictional-foundry
+      - src-fictional-ledger
+    status: verified
+    baseConfidence: 88
+    category: quantitative
+    falsificationCriteria: 若虚构成分复测显示铜锡配比与 1042 年批次存在显著偏差，则推翻。
+    tags:
+      - 虚构佐证
+  - id: ev-fictional-copyist-note
+    title: 晚近地方札记旁注称该钟系 1089 年重铸（虚构样本）
+    summary: 一条处于存疑状态的虚构反证，用于测试推翻反证后的去反驳复权效应。
+    detail: 用作 contradicts 反证边测试节点，推翻它时下游核心结论置信度应明显回升。
+    sourceIds:
+      - src-fictional-chronicle
+    status: contested
+    baseConfidence: 76
+    category: documentary
+    falsificationCriteria: 若虚构写本比对证实“1089”系抄手误把“1042”改写，则该反证被推翻。
+    tags:
+      - 虚构反证
+  - id: ev-fictional-rim-wear
+    title: 钟口局部锈蚀使末两字需结合拓片补释（虚构样本）
+    summary: 用于测试 qualifies 边界限定边的温和单调调节效果。
+    detail: 局部锈蚀不影响核心纪年判断，但限定逐字释读完整度。
+    sourceIds:
+      - src-fictional-foundry
+    status: probable
+    baseConfidence: 84
+    category: archaeological
+    falsificationCriteria: 若虚构多光谱扫描显示锈蚀处原字与补释不符，则削弱或推翻。
+    tags:
+      - 虚构限定

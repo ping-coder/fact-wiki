@@ -49,6 +49,7 @@ jobs:
           pnpm test
           pnpm run build:data
           FACTWIKI_BASE=/fact-wiki/ pnpm --filter @factwiki/web build
+          pnpm run verify:dist
 
       - name: Compute & post Epistemic Blast-Radius Diff
         if: github.event_name == 'pull_request'

@@ -16,8 +16,8 @@ body:
     id: event_id
     attributes:
       label: 所属事件 ID（event-id）
-      description: 对应 `data/events/<event-id>/` 目录名（例如：`xuanwu-gate-626`、`changping-battle-260bce`、`cuban-missile-crisis-1962`、`vesuvius-pompeii-79ce`）。
-      placeholder: vesuvius-pompeii-79ce
+      description: 对应 `data/events/<event-id>/` 目录名（小写 kebab-case）。
+      placeholder: sample-event-id
     validations:
       required: true
 
@@ -26,7 +26,7 @@ body:
     attributes:
       label: 目标论据 ID（evidence-id）
       description: 请填写 `evidence.yaml` 中需要调整状态的论据 ID。
-      placeholder: ev-regio-v-charcoal-graffito
+      placeholder: ev-primary-record-01
     validations:
       required: true
 

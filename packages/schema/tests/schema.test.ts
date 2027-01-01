@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 import {
@@ -16,151 +19,34 @@ import {
   TimelineFileSchema,
 } from '../src/index.js';
 
-const SAMPLE_EVENT_YAML = `
-id: vesuvius-pompeii-79ce
-title: 庞贝古城毁灭与维苏威火山喷发日期考
-subtitle: 传世书信与 2018 年炭笔题记之间的可证伪史实博弈
-englishTitle: Eruption of Mount Vesuvius and Pompeii Dating (79 CE)
-dateDisplay: 公元 79 年秋（传统说 8 月 24 日，考古修正倾向 10 月下旬）
-startYear: 79
-era: classical
-eraLabel: 罗马帝国早期
-region: 意大利 · 坎帕尼亚
-category: archaeological_dating
-summary: 围绕维苏威火山摧毁庞贝的具体月份，小普林尼书信抄本传统与近代植物学、钱币学及 2018 年第五区炭笔铭文构成经典可证伪史学案例。
-coreQuestion: 维苏威火山毁灭庞贝究竟发生在公元 79 年 8 月 24 日，还是 10 月下旬？
-methodologyNote: 兼顾拉丁语写本谱系批判与庞贝第五区最新发掘地层学证据。
-tags:
-  - 罗马史
-  - 考古断代
-  - 史料证伪
-lastUpdated: "2026-01-01"
-`;
+const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const FICTIONAL_FIXTURE_DIR = path.resolve(
+  THIS_DIR,
+  '../../../tests/fixtures/fictional-events/fictional-chronicle-1042',
+);
 
-const SAMPLE_SOURCES_YAML = `
-sources:
-  - id: src-pliny-letters
-    title: 小普林尼书信集（卷六第 16、20 封）
-    author: 小普林尼（Pliny the Younger）
-    year: 约 106–107 年
-    tier: contemporary
-    archiveOrCitation: Epistulae VI.16, VI.20（中世纪抄本谱系存在异文）
-    reliability: 0.78
-    biasNote: 事后约二十五年应塔西佗之请追忆叔父遇难经过，日期受中世纪抄写传讹影响显著。
-  - id: src-regio-v-2018
-    title: 庞贝第五区“带花园之家”炭笔铭文考古简报
-    author: Massimo Osanna 等（庞贝考古公园）
-    year: "2018"
-    tier: archaeological
-    archiveOrCitation: Parco Archeologico di Pompei, Regio V Insula 5 发掘报告（2018 年 10 月公布）
-    reliability: 0.94
-    biasNote: 炭笔题记无年份署款，其归属公元 79 年依赖封闭火山灰层位与屋主修缮工期判断。
-`;
-
-const SAMPLE_EVIDENCE_YAML = `
-evidence:
-  - id: ev-charcoal-graffito
-    title: 第五区炭笔铭文标明“十一月朔日前第十六日”（10 月 17 日）
-    summary: 庞贝第五区一座正在粉刷修缮的房屋墙面发现脆弱炭笔题记 XVI K NOV，对应公历 10 月 17 日。
-    detail: 2018 年发掘于封闭火山浮石堆积层之下的灰泥墙面，炭笔字迹极易磨损，按拉丁历法记为 10 月 17 日，若属公元 79 年，则火山喷发不可能早于该日。
-    sourceIds:
-      - src-regio-v-2018
-    status: verified
-    baseConfidence: 92
-    category: archaeological
-    date: "79-10-17"
-    originalQuote: "XVI K NOV in[d]ulsit pro masumis esurit[ioni]"
-    modernTranslation: "十月十七日，他纵情大吃了一顿。"
-    falsificationCriteria: 若地层复核或微痕测年证明该炭笔铭文书于公元 78 年或更早且在粉刷前保存逾一年，或证明该墙面非 79 年封存层，则此论据被推翻。
-    tags:
-      - 铭文
-      - 关键论据
-`;
-
-const SAMPLE_CLAIMS_YAML = `
-claims:
-  - id: sc-mid-october-terminus
-    title: 庞贝城在公元 79 年 10 月 17 日仍处于正常生活状态
-    statement: 至少截至公元 79 年 10 月 17 日，庞贝第五区居民仍在进行室内修缮与日常活动。
-    detail: 易损炭笔题记留存于未完工修缮墙面，为火山喷发提供了明确的最早时间下限（terminus post quem）。
-    layer: sub_claim
-    priorNote: 依赖封闭地层与炭笔保存周期判断。
-    tags:
-      - 时间下限
-  - id: cl-autumn-eruption
-    title: 维苏威火山毁灭庞贝发生于公元 79 年秋季（10 月下旬）而非 8 月 24 日
-    statement: 综合炭笔铭文与秋季物候证据，毁灭庞贝的喷发更可能发生于公元 79 年 10 月下旬。
-    detail: 只要 10 月 17 日的 79 年断代成立，传统 8 月 24 日说即无法维系。
-    layer: conclusion
-    priorNote: 需同时对照小普林尼书信抄本异文进行综合评估。
-    consensusLabel: 近年学界主流倾向
-    tags:
-      - 核心结论
-`;
-
-const SAMPLE_ARGUMENTS_YAML = `
-arguments:
-  - id: arg-01
-    fromId: ev-charcoal-graffito
-    toId: sc-mid-october-terminus
-    relation: requires
-    weight: 0.95
-    warrant: 10 月 17 日炭笔铭文是证明庞贝于该日仍有人活动的直接必要前提。
-    criticality: keystone
-  - id: arg-02
-    fromId: sc-mid-october-terminus
-    toId: cl-autumn-eruption
-    relation: requires
-    weight: 0.9
-    warrant: 若庞贝在 10 月 17 日仍正常运转，则毁灭性喷发必然晚于该日。
-    criticality: keystone
-`;
-
-const SAMPLE_TIMELINE_YAML = `
-timeline:
-  - id: tl-graffito-written
-    dateDisplay: 公元 79 年 10 月 17 日
-    sortKey: "0079-10-17-01"
-    title: 第五区修缮工匠或住户留下炭笔题记
-    summary: 墙面留下标明 XVI K NOV 的炭笔涂鸦，旋即被数日后的火山浮石永久封存。
-    phase: 喷发前夕
-    evidenceIds:
-      - ev-charcoal-graffito
-    claimIds:
-      - sc-mid-october-terminus
-`;
-
-const SAMPLE_PERSPECTIVES_YAML = `
-perspectives:
-  - id: persp-autumn-revision
-    school: 现代考古秋季喷发说（10 月下旬）
-    summary: 综合铭文、钱币、物候与风向，主张喷发晚于 10 月 17 日。
-    proponents:
-      - Massimo Osanna
-      - Grete Stefani
-    reliesOnEvidenceIds:
-      - ev-charcoal-graffito
-    challengedByEvidenceIds: []
-    supportedClaimIds:
-      - cl-autumn-eruption
-`;
+function readFixtureYaml(fileName: string): unknown {
+  return parseYaml(
+    fs.readFileSync(path.join(FICTIONAL_FIXTURE_DIR, fileName), 'utf8'),
+  );
+}
 
 describe('@factwiki/schema', () => {
-  it('parses a complete set of 7 valid event YAML files into EventData', () => {
-    const event = EventMetaSchema.parse(parseYaml(SAMPLE_EVENT_YAML));
-    const { sources } = SourcesFileSchema.parse(parseYaml(SAMPLE_SOURCES_YAML));
+  it('parses the isolated fictional fixture (7 YAML files) into EventData', () => {
+    const event = EventMetaSchema.parse(readFixtureYaml('event.yaml'));
+    const { sources } = SourcesFileSchema.parse(readFixtureYaml('sources.yaml'));
     const { evidence } = EvidenceFileSchema.parse(
-      parseYaml(SAMPLE_EVIDENCE_YAML),
+      readFixtureYaml('evidence.yaml'),
     );
-    const { claims } = ClaimsFileSchema.parse(parseYaml(SAMPLE_CLAIMS_YAML));
+    const { claims } = ClaimsFileSchema.parse(readFixtureYaml('claims.yaml'));
     const { arguments: args } = ArgumentsFileSchema.parse(
-      parseYaml(SAMPLE_ARGUMENTS_YAML),
+      readFixtureYaml('arguments.yaml'),
     );
     const { timeline } = TimelineFileSchema.parse(
-      parseYaml(SAMPLE_TIMELINE_YAML),
+      readFixtureYaml('timeline.yaml'),
     );
     const { perspectives } = PerspectivesFileSchema.parse(
-      parseYaml(SAMPLE_PERSPECTIVES_YAML),
+      readFixtureYaml('perspectives.yaml'),
     );
 
     const assembled = EventDataSchema.parse({
@@ -173,10 +59,10 @@ describe('@factwiki/schema', () => {
       perspectives,
     });
 
-    expect(assembled.event.id).toBe('vesuvius-pompeii-79ce');
-    expect(assembled.evidence).toHaveLength(1);
+    expect(assembled.event.id).toBe('fictional-chronicle-1042');
+    expect(assembled.evidence).toHaveLength(4);
     expect(assembled.claims).toHaveLength(2);
-    expect(assembled.arguments).toHaveLength(2);
+    expect(assembled.arguments).toHaveLength(5);
   });
 
   it('strictly rejects hardcoded status or confidence fields in claims.yaml', () => {
@@ -264,37 +150,59 @@ describe('@factwiki/schema', () => {
       }),
     ).toThrow();
 
+    const parsedEvent = EventMetaSchema.parse(readFixtureYaml('event.yaml'));
     expect(() =>
       EventMetaSchema.parse({
-        ...parseYaml(SAMPLE_EVENT_YAML),
-        startYear: 626,
-        endYear: 620,
+        ...parsedEvent,
+        startYear: 1042,
+        endYear: 1040,
       }),
     ).toThrow();
 
     expect(() =>
       EventMetaSchema.parse({
-        ...parseYaml(SAMPLE_EVENT_YAML),
+        ...parsedEvent,
         id: 'Invalid_Upper_ID',
       }),
     ).toThrow();
   });
 
-  it('validates CompiledEvent and CompiledSiteIndex bundle schemas', () => {
-    const event = EventMetaSchema.parse(parseYaml(SAMPLE_EVENT_YAML));
-    const { sources } = SourcesFileSchema.parse(parseYaml(SAMPLE_SOURCES_YAML));
+  it('validates empty CompiledSiteIndexSchema (0 records) cleanly', () => {
+    const emptyIndex = CompiledSiteIndexSchema.parse({
+      schemaVersion: TMS_CONSTANTS.SCHEMA_VERSION,
+      generatedAt: '2026-01-01T00:00:00.000Z',
+      repoUrl: TMS_CONSTANTS.REPO_URL,
+      stats: {
+        totalEvents: 0,
+        totalSources: 0,
+        totalEvidence: 0,
+        totalSubClaims: 0,
+        totalConclusions: 0,
+        totalArguments: 0,
+        totalKeystones: 0,
+      },
+      events: [],
+    });
+
+    expect(emptyIndex.events).toEqual([]);
+    expect(emptyIndex.stats.totalEvents).toBe(0);
+  });
+
+  it('validates CompiledEvent and CompiledSiteIndex bundle schemas using fictional fixture data', () => {
+    const event = EventMetaSchema.parse(readFixtureYaml('event.yaml'));
+    const { sources } = SourcesFileSchema.parse(readFixtureYaml('sources.yaml'));
     const { evidence } = EvidenceFileSchema.parse(
-      parseYaml(SAMPLE_EVIDENCE_YAML),
+      readFixtureYaml('evidence.yaml'),
     );
-    const { claims } = ClaimsFileSchema.parse(parseYaml(SAMPLE_CLAIMS_YAML));
+    const { claims } = ClaimsFileSchema.parse(readFixtureYaml('claims.yaml'));
     const { arguments: args } = ArgumentsFileSchema.parse(
-      parseYaml(SAMPLE_ARGUMENTS_YAML),
+      readFixtureYaml('arguments.yaml'),
     );
     const { timeline } = TimelineFileSchema.parse(
-      parseYaml(SAMPLE_TIMELINE_YAML),
+      readFixtureYaml('timeline.yaml'),
     );
     const { perspectives } = PerspectivesFileSchema.parse(
-      parseYaml(SAMPLE_PERSPECTIVES_YAML),
+      readFixtureYaml('perspectives.yaml'),
     );
 
     const compiledEvent = CompiledEventSchema.parse({
@@ -311,29 +219,29 @@ describe('@factwiki/schema', () => {
         eventId: event.id,
         overrides: {},
         evidence: {
-          'ev-charcoal-graffito': {
-            id: 'ev-charcoal-graffito',
+          'ev-fictional-foundry-seal': {
+            id: 'ev-fictional-foundry-seal',
             originalStatus: 'verified',
             effectiveStatus: 'verified',
-            originalBaseConfidence: 92,
-            effectiveBaseConfidence: 92,
-            effectiveStrength: 0.92,
-            effectiveConfidence: 92,
+            originalBaseConfidence: 94,
+            effectiveBaseConfidence: 94,
+            effectiveStrength: 0.94,
+            effectiveConfidence: 94,
             isOverridden: false,
             isBroken: false,
           },
         },
         claims: {
-          'sc-mid-october-terminus': {
-            id: 'sc-mid-october-terminus',
+          'sc-fictional-casting-date': {
+            id: 'sc-fictional-casting-date',
             layer: 'sub_claim',
             status: 'established',
-            effectiveStrength: 0.805,
-            effectiveConfidence: 80.5,
-            positiveMass: 0.874,
-            maxPositiveMass: 0.95,
-            positiveScore: 0.826,
-            requiresGate: 0.957,
+            effectiveStrength: 0.85,
+            effectiveConfidence: 85,
+            positiveMass: 1.597,
+            maxPositiveMass: 1.75,
+            positiveScore: 0.86,
+            requiresGate: 0.96,
             defeaterMass: 0,
             defeaterFactor: 1,
             qualifierFactor: 1,
@@ -341,59 +249,59 @@ describe('@factwiki/schema', () => {
             brokenPremiseIds: [],
             incomingContributions: [
               {
-                argumentId: 'arg-01',
-                fromId: 'ev-charcoal-graffito',
-                toId: 'sc-mid-october-terminus',
+                argumentId: 'arg-fictional-01',
+                fromId: 'ev-fictional-foundry-seal',
+                toId: 'sc-fictional-casting-date',
                 relation: 'requires',
                 weight: 0.95,
-                premiseStrength: 0.92,
+                premiseStrength: 0.94,
                 premiseBroken: false,
-                effectiveImpact: 0.874,
+                effectiveImpact: 0.893,
               },
             ],
           },
-          'cl-autumn-eruption': {
-            id: 'cl-autumn-eruption',
+          'cl-fictional-bell-1042': {
+            id: 'cl-fictional-bell-1042',
             layer: 'conclusion',
             status: 'probable',
-            effectiveStrength: 0.72,
-            effectiveConfidence: 72,
-            positiveMass: 0.7245,
-            maxPositiveMass: 0.9,
-            positiveScore: 0.74,
-            requiresGate: 0.9,
-            defeaterMass: 0,
-            defeaterFactor: 1,
-            qualifierFactor: 1,
+            effectiveStrength: 0.65,
+            effectiveConfidence: 65,
+            positiveMass: 0.782,
+            maxPositiveMass: 0.92,
+            positiveScore: 0.76,
+            requiresGate: 0.91,
+            defeaterMass: 0.326,
+            defeaterFactor: 0.78,
+            qualifierFactor: 0.98,
             brokenRequirementIds: [],
             brokenPremiseIds: [],
             incomingContributions: [
               {
-                argumentId: 'arg-02',
-                fromId: 'sc-mid-october-terminus',
-                toId: 'cl-autumn-eruption',
+                argumentId: 'arg-fictional-03',
+                fromId: 'sc-fictional-casting-date',
+                toId: 'cl-fictional-bell-1042',
                 relation: 'requires',
-                weight: 0.9,
-                premiseStrength: 0.805,
+                weight: 0.92,
+                premiseStrength: 0.85,
                 premiseBroken: false,
-                effectiveImpact: 0.7245,
+                effectiveImpact: 0.782,
               },
             ],
           },
         },
         perspectives: {
-          'persp-autumn-revision': {
-            id: 'persp-autumn-revision',
-            viabilityScore: 81,
-            intactReliedCount: 1,
+          'persp-fictional-metallurgy': {
+            id: 'persp-fictional-metallurgy',
+            viabilityScore: 76,
+            intactReliedCount: 2,
             refutedReliedCount: 0,
-            activeChallengeCount: 0,
-            avgSupportedClaimConfidence: 72,
+            activeChallengeCount: 1,
+            avgSupportedClaimConfidence: 65,
             status: 'dominant',
           },
         },
         summary: {
-          totalEvidence: 1,
+          totalEvidence: 4,
           refutedEvidenceCount: 0,
           overriddenEvidenceCount: 0,
           totalClaims: 2,
@@ -405,38 +313,38 @@ describe('@factwiki/schema', () => {
             weakened: 0,
             collapsed: 0,
           },
-          avgConclusionConfidence: 72,
+          avgConclusionConfidence: 65,
         },
       },
       fragility: {
         eventId: event.id,
         byEvidence: {
-          'ev-charcoal-graffito': {
-            evidenceId: 'ev-charcoal-graffito',
+          'ev-fictional-foundry-seal': {
+            evidenceId: 'ev-fictional-foundry-seal',
             targetStatus: 'refuted',
             affectedClaimIds: [
-              'sc-mid-october-terminus',
-              'cl-autumn-eruption',
+              'sc-fictional-casting-date',
+              'cl-fictional-bell-1042',
             ],
-            affectedConclusionIds: ['cl-autumn-eruption'],
-            collapsedConclusionIds: ['cl-autumn-eruption'],
+            affectedConclusionIds: ['cl-fictional-bell-1042'],
+            collapsedConclusionIds: ['cl-fictional-bell-1042'],
             downgradedConclusionIds: [],
             reinstatedConclusionIds: [],
-            maxConfidenceDrop: 72,
+            maxConfidenceDrop: 65,
             maxConfidenceGain: 0,
-            totalAbsoluteDelta: 72,
+            totalAbsoluteDelta: 65,
             isKeystone: true,
             impacts: [],
           },
         },
         byClaim: {
-          'cl-autumn-eruption': {
-            claimId: 'cl-autumn-eruption',
+          'cl-fictional-bell-1042': {
+            claimId: 'cl-fictional-bell-1042',
             layer: 'conclusion',
             vulnerableTo: [
               {
-                evidenceId: 'ev-charcoal-graffito',
-                confidenceDelta: -72,
+                evidenceId: 'ev-fictional-foundry-seal',
+                confidenceDelta: -65,
                 baselineStatus: 'probable',
                 simulatedStatus: 'collapsed',
                 statusChange: 'collapsed',
@@ -447,23 +355,31 @@ describe('@factwiki/schema', () => {
             ],
           },
         },
-        keystoneRanking: ['ev-charcoal-graffito'],
-        mostLethalEvidenceId: 'ev-charcoal-graffito',
+        keystoneRanking: ['ev-fictional-foundry-seal'],
+        mostLethalEvidenceId: 'ev-fictional-foundry-seal',
       },
       topologicalOrder: [
-        'ev-charcoal-graffito',
-        'sc-mid-october-terminus',
-        'cl-autumn-eruption',
+        'ev-fictional-alloy-assay',
+        'ev-fictional-copyist-note',
+        'ev-fictional-foundry-seal',
+        'ev-fictional-rim-wear',
+        'sc-fictional-casting-date',
+        'cl-fictional-bell-1042',
       ],
       layers: {
-        evidenceIds: ['ev-charcoal-graffito'],
-        subClaimIds: ['sc-mid-october-terminus'],
-        conclusionIds: ['cl-autumn-eruption'],
+        evidenceIds: [
+          'ev-fictional-alloy-assay',
+          'ev-fictional-copyist-note',
+          'ev-fictional-foundry-seal',
+          'ev-fictional-rim-wear',
+        ],
+        subClaimIds: ['sc-fictional-casting-date'],
+        conclusionIds: ['cl-fictional-bell-1042'],
       },
     });
 
     expect(compiledEvent.fragility.mostLethalEvidenceId).toBe(
-      'ev-charcoal-graffito',
+      'ev-fictional-foundry-seal',
     );
 
     const index = CompiledSiteIndexSchema.parse({
@@ -472,11 +388,11 @@ describe('@factwiki/schema', () => {
       repoUrl: TMS_CONSTANTS.REPO_URL,
       stats: {
         totalEvents: 1,
-        totalSources: 2,
-        totalEvidence: 1,
+        totalSources: 3,
+        totalEvidence: 4,
         totalSubClaims: 1,
         totalConclusions: 1,
-        totalArguments: 2,
+        totalArguments: 5,
         totalKeystones: 1,
       },
       events: [
@@ -496,11 +412,11 @@ describe('@factwiki/schema', () => {
           tags: event.tags,
           lastUpdated: event.lastUpdated,
           counts: {
-            sources: 2,
-            evidence: 1,
+            sources: 3,
+            evidence: 4,
             subClaims: 1,
             conclusions: 1,
-            arguments: 2,
+            arguments: 5,
             keystones: 1,
           },
           statusBreakdown: {
@@ -510,21 +426,21 @@ describe('@factwiki/schema', () => {
             weakened: 0,
             collapsed: 0,
           },
-          avgConclusionConfidence: 72,
+          avgConclusionConfidence: 65,
           conclusionHighlights: [
             {
-              id: 'cl-autumn-eruption',
-              title: '维苏威火山毁灭庞贝发生于公元 79 年秋季（10 月下旬）而非 8 月 24 日',
+              id: 'cl-fictional-bell-1042',
+              title: '虚构古钟铭文确属 1042 年原生铸刻而非后世重铸（核心结论）',
               status: 'probable',
-              effectiveConfidence: 72,
+              effectiveConfidence: 65,
             },
           ],
           topKeystone: {
-            evidenceId: 'ev-charcoal-graffito',
-            title: '第五区炭笔铭文标明“十一月朔日前第十六日”（10 月 17 日）',
+            evidenceId: 'ev-fictional-foundry-seal',
+            title: '封闭铸造窖坑出土带 1042 纪年模印的钟耳残范（虚构样本）',
             affectedConclusions: 1,
             collapsedConclusions: 1,
-            maxConfidenceDrop: 72,
+            maxConfidenceDrop: 65,
           },
         },
       ],

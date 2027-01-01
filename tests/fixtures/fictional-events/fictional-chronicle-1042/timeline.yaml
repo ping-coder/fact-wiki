@@ -1,0 +1,14 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+timeline:
+  - id: tl-fictional-01
+    dateDisplay: 虚构纪年 1042 年秋
+    sortKey: "1042-09-12-01"
+    title: 阿斯托利亚铸钟坊完成古钟铸造（虚构节点）
+    summary: 虚构时间轴测试节点，锚定陶范与冶金配比两项论据。
+    phase: 虚构铸造阶段
+    evidenceIds:
+      - ev-fictional-foundry-seal
+      - ev-fictional-alloy-assay
+    claimIds:
+      - sc-fictional-casting-date
+      - cl-fictional-bell-1042

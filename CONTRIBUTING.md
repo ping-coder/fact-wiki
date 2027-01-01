@@ -17,7 +17,7 @@
 
 ### A. 新增史料来源与论据（Add Source / Evidence）
 
-1. 在 `data/events/<event-id>/sources.yaml` 中追加来源记录，ID 使用小写 kebab-case（如 `src-shiji-73`）。
+1. 在 `data/events/<event-id>/sources.yaml` 中追加来源记录，ID 使用小写 kebab-case（如 `src-archive-01`）。
 2. 在 `data/events/<event-id>/evidence.yaml` 中追加原子化论据记录，填写：
    - `sourceIds`（至少引用 1 条有效来源 ID）
    - `status`（`verified | probable | contested | weakened | refuted`）

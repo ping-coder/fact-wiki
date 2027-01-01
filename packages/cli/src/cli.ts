@@ -9,7 +9,7 @@ function printUsage(): void {
   console.log(`FactWiki CLI — Epistemic Truth Maintenance & Corpus Compiler
 
 Usage:
-  factwiki validate [--data-dir <dir>] [--allow-empty]
+  factwiki validate [--data-dir <dir>] [--allow-empty] [--require-non-empty]
   factwiki build [--data-dir <dir>] [--out-dir <dir>]
   factwiki diff [<base-dir-or-ref>] [<head-dir-or-ref>] [--output <file>] [--json]
 
@@ -45,6 +45,7 @@ function parseArgs(rawArgv: string[]): {
         if (
           key === 'json' ||
           key === 'allow-empty' ||
+          key === 'require-non-empty' ||
           key === 'help' ||
           next === undefined ||
           next.startsWith('--')
@@ -93,7 +94,7 @@ function main(): void {
     if (command === 'validate') {
       const result = runValidate({
         dataDir,
-        allowEmpty: flags['allow-empty'] === true,
+        allowEmpty: flags['require-non-empty'] === true ? false : true,
       });
       for (const line of result.summaryLines) {
         console.log(line);

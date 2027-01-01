@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
@@ -22,6 +22,8 @@ import { CATEGORY_LABELS, ERA_LABELS } from '../lib/labels';
 import { EventCard } from '../components/EventCard';
 
 export function HomePage() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [siteIndex, setSiteIndex] = useState<CompiledSiteIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -29,6 +31,31 @@ export function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<'all' | EventCategory>(
     'all',
   );
+
+  useEffect(() => {
+    document.title = '史鉴 FactWiki · 可证伪史实维基';
+  }, []);
+
+  useEffect(() => {
+    const hashEventParam = searchParams.get('event')?.trim();
+    const rootSearchParams = new URLSearchParams(window.location.search);
+    const rootEventParam = rootSearchParams.get('event')?.trim();
+    const legacyEventParam = hashEventParam || rootEventParam;
+    if (legacyEventParam) {
+      if (rootEventParam) {
+        rootSearchParams.delete('event');
+        const nextSearch = rootSearchParams.toString();
+        const nextUrl =
+          window.location.pathname +
+          (nextSearch ? `?${nextSearch}` : '') +
+          window.location.hash;
+        window.history.replaceState(null, '', nextUrl);
+      }
+      navigate(`/event/${encodeURIComponent(legacyEventParam)}`, {
+        replace: true,
+      });
+    }
+  }, [searchParams, navigate]);
 
   useEffect(() => {
     let active = true;
@@ -249,7 +276,9 @@ export function HomePage() {
             <div className="font-mono-tabular text-xs text-[var(--fw-ink-muted)] inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#1E5631] dark:text-[#4ADE80]" />
               <span>
-                全部 {siteIndex.stats.totalEvidence} 条论据已通过严格推翻影响不变式校验
+                {siteIndex.stats.totalEvents === 0
+                  ? '当前公开库暂无史实条目（0 条记录）'
+                  : `全部 ${siteIndex.stats.totalEvidence} 条论据已通过严格推翻影响不变式校验`}
               </span>
             </div>
           )}
@@ -263,7 +292,7 @@ export function HomePage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="检索历史事件、核心争点、时代地域或标签（如：玄武门、长平、庞贝、古巴导弹）…"
+              placeholder="检索历史事件、核心争点、时代地域或标签…"
               data-testid="home-search-input"
               className="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-[var(--fw-paper)] border border-[var(--fw-border)] text-[var(--fw-ink)] placeholder:text-[var(--fw-ink-muted)] focus:outline-none focus:border-[var(--fw-border-strong)]"
             />
@@ -330,6 +359,33 @@ export function HomePage() {
                 className="archival-card rounded-xl p-6 h-80 animate-pulse bg-[var(--fw-surface-alt)]/40"
               />
             ))}
+          </div>
+        ) : siteIndex.events.length === 0 ? (
+          <div
+            data-testid="empty-archive-state"
+            className="archival-card rounded-xl p-10 sm:p-12 text-center space-y-3"
+          >
+            <h3 className="font-serif-editorial text-xl font-bold text-[var(--fw-ink)]">
+              当前公开库暂无史实条目
+            </h3>
+            <p className="text-sm text-[var(--fw-ink-secondary)] max-w-md mx-auto leading-relaxed">
+              {searchQuery.trim()
+                ? '当前公开库为空（0 条记录），暂无可匹配的检索结果。'
+                : '当前公开库为空（0 项事件、0 条史料、0 条论据、0 项结论）。'}
+            </p>
+            {searchQuery.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedEra('all');
+                  setSelectedCategory('all');
+                }}
+                className="px-3.5 py-1.5 rounded-md text-xs font-medium border border-[var(--fw-border-strong)] bg-[var(--fw-paper)] hover:bg-[var(--fw-surface-alt)] text-[var(--fw-ink)] cursor-pointer"
+              >
+                清空检索
+              </button>
+            )}
           </div>
         ) : filteredEvents.length === 0 ? (
           <div className="archival-card rounded-xl p-12 text-center space-y-3">

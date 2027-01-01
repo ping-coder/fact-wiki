@@ -67,23 +67,23 @@ All IDs across the repo follow lowercase kebab-case: `^[a-z0-9]+(?:-[a-z0-9]+)*$
 Top-level YAML object describing the historical event monograph:
 
 ```yaml
-id: xuanwu-gate-626                  # Must match directory name
-title: 玄武门之变
-subtitle: 唐武德九年宫廷政变的史料层累与叙事重构
-englishTitle: Xuanwu Gate Incident (626 CE)  # optional
-dateDisplay: 626 年 7 月 2 日（唐武德九年六月初四）
-startYear: 626                       # integer (negative for BCE, e.g., -260)
-endYear: 626                         # optional integer >= startYear
+id: sample-event-1042                # Must match directory name
+title: 示例史实事件标题
+subtitle: 用于说明 Schema 字段结构的合成示例
+englishTitle: Sample Event Schema Illustration (1042)  # optional
+dateDisplay: 公元 1042 年秋
+startYear: 1042                      # integer (negative for BCE, e.g., -200)
+endYear: 1042                        # optional integer >= startYear
 era: imperial                        # ancient | classical | imperial | early_modern | modern | contemporary
-eraLabel: 唐代 · 武德九年             # optional Chinese display badge
-region: 中国 · 长安
-category: political_coup             # political_coup | military_campaign | diplomatic_crisis | archaeological_dating | institutional_change | social_history
+eraLabel: 示范纪元                   # optional Chinese display badge
+region: 示例区域
+category: archaeological_dating      # political_coup | military_campaign | diplomatic_crisis | archaeological_dating | institutional_change | social_history
 summary: 2–4 句史学导言……
 coreQuestion: 本事件最核心的可证伪史学争点……
 methodologyNote: 史料批判方法说明……  # optional
 tags:
-  - 唐史
-  - 宫廷政变
+  - 示例标签
+  - 史料证伪
 lastUpdated: "2026-01-01"            # YYYY-MM-DD
 ```
 
@@ -93,15 +93,15 @@ Top-level key `sources:` containing bibliographic/archival provenance records:
 
 ```yaml
 sources:
-  - id: src-jiutangshu-64
-    title: 旧唐书·隐太子建成传
-    author: 刘昫等
-    year: 945 年
+  - id: src-archive-01
+    title: 示例一手档案卷宗
+    author: 示例编纂者
+    year: 1043 年
     tier: primary                    # primary | contemporary | archaeological | secondary | oral
-    archiveOrCitation: 中华书局点校本卷六十四
+    archiveOrCitation: 示例档案馆藏卷一
     url: https://...                 # optional valid URL
-    reliability: 0.72                # float 0..1
-    biasNote: 成书依托唐代国史与实录，对李建成存在胜者书写偏见。
+    reliability: 0.78                # float 0..1
+    biasNote: 说明该来源的作者立场、成书时代或馆藏局限。
     excerpt: 可选原文节录             # optional
 ```
 
@@ -111,21 +111,21 @@ Top-level key `evidence:` containing atomic, falsifiable evidence nodes:
 
 ```yaml
 evidence:
-  - id: ev-taizong-qijuzhu
-    title: 唐太宗破例索观《起居注》并指示修定《高祖实录》《今上实录》
+  - id: ev-primary-record-01
+    title: 示例原子化可证伪论据标题
     summary: 1–2 句精炼摘要
     detail: 详细史料考证与语境分析
     sourceIds:                       # min 1 unique source ID
-      - src-jiutangshu-64
+      - src-archive-01
     status: verified                 # verified | probable | contested | weakened | refuted
     baseConfidence: 92               # 0..100 (MUST be >= 1 when status != 'refuted')
     category: documentary            # documentary | archaeological | quantitative | eyewitness | historiographical
-    date: 643 年                     # optional
+    date: 1042 年                     # optional
     originalQuote: 原文引文           # optional
     modernTranslation: 白话今译       # optional
     falsificationCriteria: 明确写出何种新史料/考古发现或考证可推翻本条论据（必填！）
     tags:
-      - 改史
+      - 史料考证
 ```
 
 ### 2.4 `claims.yaml` (`ClaimsFileSchema`)
@@ -136,8 +136,8 @@ Top-level key `claims:` containing intermediate `sub_claim` and top-level `concl
 
 ```yaml
 claims:
-  - id: sc-official-record-edited
-    title: 传世官修正史关于玄武门之变的叙事经过李世民干预修饰
+  - id: sc-chronology-check
+    title: 示例中间推论标题
     statement: 清晰、可证伪的史学命题陈述
     detail: 完整论证背景与推理定位
     layer: sub_claim                 # sub_claim | conclusion
@@ -154,8 +154,8 @@ Top-level key `arguments:` containing typed directed edges forming a **strict la
 ```yaml
 arguments:
   - id: arg-01
-    fromId: ev-taizong-qijuzhu       # MUST be an Evidence or sub_claim ID
-    toId: sc-official-record-edited  # MUST be a sub_claim or conclusion ID (fromId != toId)
+    fromId: ev-primary-record-01     # MUST be an Evidence or sub_claim ID
+    toId: sc-chronology-check        # MUST be a sub_claim or conclusion ID (fromId != toId)
     relation: requires               # requires | supports | contradicts | qualifies
     weight: 0.95                     # float 0.1..1.0
     warrant: 明确说明为何前件支持/必要于/反驳/限定后件
@@ -169,15 +169,15 @@ Top-level key `timeline:` containing chronological entries anchored to evidence 
 ```yaml
 timeline:
   - id: tl-01
-    dateDisplay: 武德九年六月初四晨（626-07-02）
-    sortKey: "0626-07-02-01"         # lexicographically sortable string
-    title: 玄武门伏兵发难
+    dateDisplay: 公元 1042 年 9 月
+    sortKey: "1042-09-01-01"         # lexicographically sortable string
+    title: 示例关键时间节点
     summary: 简明经过
-    phase: 政变爆发
+    phase: 核心阶段
     evidenceIds:                     # min 1 valid evidence ID
-      - ev-taizong-qijuzhu
+      - ev-primary-record-01
     claimIds:                        # optional valid claim IDs (defaults to [])
-      - sc-official-record-edited
+      - sc-chronology-check
 ```
 
 ### 2.7 `perspectives.yaml` (`PerspectivesFileSchema`)
@@ -186,17 +186,17 @@ Top-level key `perspectives:` containing competing historiographical schools gro
 
 ```yaml
 perspectives:
-  - id: persp-revisionist
-    school: 现代史料批判派（蓄谋夺嫡与改史说）
+  - id: persp-school-a
+    school: 示例史学视角甲
     summary: 概括该学派核心立场
     proponents:                      # non-empty string array
-      - 陈寅恪
-      - 黄永年
+      - 示例学者甲
+      - 示例学者乙
     reliesOnEvidenceIds:             # min 1 valid evidence ID
-      - ev-taizong-qijuzhu
+      - ev-primary-record-01
     challengedByEvidenceIds: []      # optional valid evidence IDs (defaults to [])
     supportedClaimIds:               # min 1 valid claim ID
-      - cl-coup-premeditated
+      - cl-core-proposition
 ```
 
 ---

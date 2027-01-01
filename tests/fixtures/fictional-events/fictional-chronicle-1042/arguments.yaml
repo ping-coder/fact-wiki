@@ -1,0 +1,34 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+arguments:
+  - id: arg-fictional-01
+    fromId: ev-fictional-foundry-seal
+    toId: sc-fictional-casting-date
+    relation: requires
+    weight: 0.95
+    warrant: 封闭层位中的 1042 年陶范模印是证明 1042 年原范铸造的必要前提。
+    criticality: keystone
+  - id: arg-fictional-02
+    fromId: ev-fictional-alloy-assay
+    toId: sc-fictional-casting-date
+    relation: supports
+    weight: 0.8
+    warrant: 铜锡配比与领料账目独立佐证 1042 年铸造批次。
+  - id: arg-fictional-03
+    fromId: sc-fictional-casting-date
+    toId: cl-fictional-bell-1042
+    relation: requires
+    weight: 0.92
+    warrant: 若 1042 年原范铸造不成立，则 1042 年原生铸刻核心结论随之崩塌。
+    criticality: keystone
+  - id: arg-fictional-04
+    fromId: ev-fictional-copyist-note
+    toId: cl-fictional-bell-1042
+    relation: contradicts
+    weight: 0.78
+    warrant: 晚近札记称 1089 年重铸，构成对 1042 年原刻说的直接反证。
+  - id: arg-fictional-05
+    fromId: ev-fictional-rim-wear
+    toId: cl-fictional-bell-1042
+    relation: qualifies
+    weight: 0.65
+    warrant: 钟口局部锈蚀限定了铭文末尾字符的释读精度。

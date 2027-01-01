@@ -1,0 +1,25 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+perspectives:
+  - id: persp-fictional-metallurgy
+    school: 虚构冶金考古派
+    summary: 依托铸范与合金账目主张 1042 年原生铸造。
+    proponents:
+      - 虚构学者甲
+    reliesOnEvidenceIds:
+      - ev-fictional-foundry-seal
+      - ev-fictional-alloy-assay
+    challengedByEvidenceIds:
+      - ev-fictional-copyist-note
+    supportedClaimIds:
+      - cl-fictional-bell-1042
+  - id: persp-fictional-textual
+    school: 虚构晚出札记派
+    summary: 侧重晚近地方札记中的重铸记载，对原刻断代保持审慎。
+    proponents:
+      - 虚构学者乙
+    reliesOnEvidenceIds:
+      - ev-fictional-copyist-note
+    challengedByEvidenceIds:
+      - ev-fictional-foundry-seal
+    supportedClaimIds:
+      - sc-fictional-casting-date

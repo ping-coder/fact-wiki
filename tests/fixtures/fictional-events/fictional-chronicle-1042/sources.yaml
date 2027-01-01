@@ -1,0 +1,26 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+sources:
+  - id: src-fictional-foundry
+    title: 阿斯托利亚铸钟坊发掘测试简报（虚构样本）
+    author: 测试考古组甲
+    year: "2025"
+    tier: archaeological
+    archiveOrCitation: Fictional Archive Report #F-01
+    reliability: 0.94
+    biasNote: 虚构测试来源，用于检验考古层位引用与偏见标注字段。
+  - id: src-fictional-ledger
+    title: 北境工匠行会清册（虚构样本）
+    author: 虚构书记员乙
+    year: "1043"
+    tier: primary
+    archiveOrCitation: Fictional Ledger Vol. 2
+    reliability: 0.86
+    biasNote: 虚构测试来源，可能存在账目抄录简略问题。
+  - id: src-fictional-chronicle
+    title: 晚近地方札记抄本（虚构样本）
+    author: 虚构编者丙
+    year: "1210"
+    tier: secondary
+    archiveOrCitation: Fictional Chronicle Folio 9
+    reliability: 0.62
+    biasNote: 虚构晚出二手抄本，存在转抄纪年歧义。

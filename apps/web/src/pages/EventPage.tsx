@@ -17,7 +17,11 @@ import type {
   EvidenceStatus,
   OverrideMap,
 } from '@factwiki/schema';
-import { fetchCompiledEvent, toEventData } from '../lib/data';
+import {
+  EventNotFoundError,
+  fetchCompiledEvent,
+  toEventData,
+} from '../lib/data';
 import { CATEGORY_LABELS, ERA_LABELS } from '../lib/labels';
 import { SandboxBar } from '../components/SandboxBar';
 import { ConclusionsDashboard } from '../components/ConclusionsDashboard';
@@ -38,6 +42,7 @@ export function EventPage() {
   const { id } = useParams<{ id: string }>();
   const [compiled, setCompiled] = useState<CompiledEvent | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notFoundEmptyArchive, setNotFoundEmptyArchive] = useState(false);
   const [activeTab, setActiveTab] = useState<EventTab>('conclusions');
   const [overrides, setOverrides] = useState<OverrideMap>({});
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -47,17 +52,27 @@ export function EventPage() {
     let active = true;
     setCompiled(null);
     setError(null);
+    setNotFoundEmptyArchive(false);
     setOverrides({});
     setSelectedNodeId(null);
     setActiveTab('conclusions');
 
     fetchCompiledEvent(id)
       .then((data) => {
-        if (active) setCompiled(data);
+        if (active) {
+          setCompiled(data);
+          document.title = `${data.event.title} · 史鉴 FactWiki`;
+        }
       })
       .catch((err: unknown) => {
         if (active) {
-          setError(err instanceof Error ? err.message : '加载事件档案失败');
+          document.title = '条目不存在 · 史鉴 FactWiki';
+          if (err instanceof EventNotFoundError) {
+            setNotFoundEmptyArchive(err.emptyArchive);
+            setError(err.message);
+          } else {
+            setError(err instanceof Error ? err.message : '加载事件档案失败');
+          }
         }
       });
 
@@ -119,14 +134,18 @@ export function EventPage() {
 
   if (error) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
+      <div
+        data-testid="event-not-found"
+        className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4"
+      >
         <div className="archival-card rounded-xl p-8 space-y-3">
           <h1 className="font-serif-editorial text-2xl font-bold text-[#991B1B] dark:text-[#FCA5A5]">
-            未能找到该历史事件档案
+            {notFoundEmptyArchive ? '该史实条目不存在' : '未能找到该历史事件档案'}
           </h1>
           <p className="text-sm text-[var(--fw-ink-secondary)]">{error}</p>
           <Link
             to="/"
+            data-testid="back-to-home"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C1917] dark:bg-[#F5F0E6] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5" />

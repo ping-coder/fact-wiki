@@ -21,6 +21,7 @@ export interface BuildOptions {
   dataDir: string;
   outDir: string;
   generatedAt?: string;
+  allowEmpty?: boolean;
 }
 
 export interface BuildCommandResult {
@@ -37,7 +38,10 @@ export interface BuildCommandResult {
  * `<outDir>/events/<id>.json`.
  */
 export function runBuild(options: BuildOptions): BuildCommandResult {
-  const validation = runValidate({ dataDir: options.dataDir });
+  const validation = runValidate({
+    dataDir: options.dataDir,
+    allowEmpty: options.allowEmpty ?? true,
+  });
   if (!validation.valid) {
     return {
       success: false,

@@ -39,12 +39,19 @@ export function runValidate(options: ValidateOptions): ValidateCommandResult {
   let totalCheckedEvidence = 0;
   let totalVerifiedRefutationPairs = 0;
   let hasErrors = failures.length > 0;
+  const allowEmpty = options.allowEmpty ?? true;
 
-  if (loaded.length === 0 && failures.length === 0 && !options.allowEmpty) {
-    hasErrors = true;
-    summaryLines.push(
-      `❌ No event directories found in ${options.dataDir}`,
-    );
+  if (loaded.length === 0 && failures.length === 0) {
+    if (!allowEmpty) {
+      hasErrors = true;
+      summaryLines.push(
+        `❌ No event directories found in ${options.dataDir}`,
+      );
+    } else {
+      summaryLines.push(
+        `ℹ️ 0 event(s) in ${options.dataDir} (empty corpus verified).`,
+      );
+    }
   }
 
   for (const failure of failures) {

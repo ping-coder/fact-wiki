@@ -22,17 +22,17 @@ import {
 function makeBaseEvent(overrides?: Partial<EventData>): EventData {
   const base: EventData = {
     event: {
-      id: 'test-event',
-      title: '测试历史事件',
-      subtitle: '用于验证 TMS 认识论引擎的合成图谱',
-      dateDisplay: '公元 626 年',
-      startYear: 626,
+      id: 'fictional-unit-event',
+      title: '虚构测试事件',
+      subtitle: '用于验证 TMS 认识论引擎的隔离虚构图谱',
+      dateDisplay: '虚构纪年 1042 年',
+      startYear: 1042,
       era: 'imperial',
-      region: '长安',
-      category: 'political_coup',
-      summary: '这是一份用于严格测试论据与结论强关联传播机制的标准合成史料事件。',
+      region: '虚构北境档案城',
+      category: 'archaeological_dating',
+      summary: '这是一份用于严格测试论据与结论强关联传播机制的标准虚构测试样本。',
       coreQuestion: '核心论据被推翻时，下游推论与结论是否必然级联重算？',
-      tags: ['测试'],
+      tags: ['虚构测试'],
       lastUpdated: '2026-01-01',
     },
     sources: [
@@ -136,8 +136,8 @@ function makeBaseEvent(overrides?: Partial<EventData>): EventData {
     timeline: [
       {
         id: 'tl-1',
-        dateDisplay: '626 年 7 月',
-        sortKey: '0626-07-01',
+        dateDisplay: '虚构纪年 1042 年 9 月',
+        sortKey: '1042-09-01',
         title: '关键节点发生',
         summary: '由核心论据一与二共同支撑的时间轴节点。',
         phase: '核心阶段',
@@ -242,8 +242,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
         timeline: [
           {
             id: 'tl-1',
-            dateDisplay: '626',
-            sortKey: '0626',
+            dateDisplay: '1042',
+            sortKey: '1042',
             title: '节点',
             summary: '摘要说明。',
             phase: '阶段',
@@ -347,8 +347,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '时间节点',
           summary: '时间节点摘要。',
           phase: '阶段',
@@ -437,8 +437,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
           timeline: [
             {
               id: 'tl-1',
-              dateDisplay: '626',
-              sortKey: '0626',
+              dateDisplay: '1042',
+              sortKey: '1042',
               title: '节点',
               summary: '节点摘要。',
               phase: '阶段',
@@ -554,8 +554,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '节点',
           summary: '摘要说明。',
           phase: '阶段',
@@ -612,8 +612,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '事件',
           summary: '事件摘要。',
           phase: '阶段',
@@ -694,8 +694,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '节点',
           summary: '时间节点摘要。',
           phase: '阶段',
@@ -805,8 +805,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '79-10-17',
-          sortKey: '0079-10-17',
+          dateDisplay: '1042-09-12',
+          sortKey: '1042-09-12',
           title: '铭文题记',
           summary: '铭文留存时间点。',
           phase: '前夕',
@@ -929,8 +929,8 @@ describe('@factwiki/engine — TMS propagation math & worked verifications', () 
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '节点',
           summary: '时间轴摘要。',
           phase: '阶段',
@@ -1150,8 +1150,8 @@ describe('@factwiki/engine — Graph invariants & rejection tests', () => {
       timeline: [
         {
           id: 'tl-1',
-          dateDisplay: '626',
-          sortKey: '0626',
+          dateDisplay: '1042',
+          sortKey: '1042',
           title: '节点',
           summary: '摘要说明。',
           phase: '阶段',
@@ -1220,8 +1220,8 @@ describe('@factwiki/engine — Graph invariants & rejection tests', () => {
         timeline: [
           {
             id: 'tl-1',
-            dateDisplay: '626',
-            sortKey: '0626',
+            dateDisplay: '1042',
+            sortKey: '1042',
             title: '节点',
             summary: '节点摘要。',
             phase: '阶段',

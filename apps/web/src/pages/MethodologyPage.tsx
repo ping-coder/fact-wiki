@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertOctagon,
   BookOpen,
@@ -207,6 +207,10 @@ const PLAYGROUND_STATUSES: EvidenceStatus[] = [
 
 export function MethodologyPage() {
   const [overrides, setOverrides] = useState<OverrideMap>({});
+
+  useEffect(() => {
+    document.title = '方法论与演算 · 史鉴 FactWiki';
+  }, []);
 
   const report = useMemo(
     () => simulateOverrides(PLAYGROUND_EVENT, overrides),

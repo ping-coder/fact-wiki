@@ -16,6 +16,7 @@
     "build": "pnpm run build:data && pnpm run build:web",
     "dev": "pnpm --filter @factwiki/web run dev",
     "test": "pnpm --filter @factwiki/schema --filter @factwiki/engine --filter @factwiki/cli run test",
+    "verify:dist": "FACTWIKI_REQUIRE_DIST=1 pnpm --filter @factwiki/cli exec vitest run tests/empty-corpus-gate.test.ts",
     "test:e2e": "pnpm --filter @factwiki/e2e run test:e2e",
     "typecheck": "pnpm -r --if-present run typecheck"
   },

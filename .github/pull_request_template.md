@@ -14,8 +14,8 @@
 
 ## 受影响的事件与论据（若涉及 `data/events/`）
 
-- 事件 ID：`<!-- 例如 vesuvius-pompeii-79ce -->`
-- 变更的 Source / Evidence / Claim ID：`<!-- 例如 ev-regio-v-charcoal-graffito -->`
+- 事件 ID：`<!-- 例如 sample-event-id -->`
+- 变更的 Source / Evidence / Claim ID：`<!-- 例如 ev-primary-record-01 -->`
 - 史料出处与 `falsificationCriteria` 说明：
   <!-- 请说明新增或修改依据如何满足可核查、可证伪原则；严禁虚构出处。 -->
 

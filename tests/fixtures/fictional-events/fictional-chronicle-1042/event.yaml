@@ -1,0 +1,18 @@
+# FICTIONAL TEST FIXTURE ONLY — strictly isolated from production data/events/ and apps/web/dist/
+id: fictional-chronicle-1042
+title: 阿斯托利亚古钟铭文断代考（虚构测试样本）
+subtitle: 用于单元测试与 CLI 集成验证的完全虚构多源论证图谱
+englishTitle: Fictional Bell Inscription Chronology (Test Fixture 1042)
+dateDisplay: 虚构纪年 1042 年秋
+startYear: 1042
+era: imperial
+eraLabel: 虚构测试纪元
+region: 虚构北境 · 阿斯托利亚城
+category: archaeological_dating
+summary: 本条目为严格隔离的虚构测试样本，仅用于验证 FactWiki Schema、确定性 TMS 引擎、CLI 编译与波及差异计算，绝不进入生产公开库。
+coreQuestion: 虚构古钟铭文是否确系 1042 年原生铸造？
+methodologyNote: 虚构样本覆盖 requires / supports / contradicts / qualifies 四类有向边与多跳传导。
+tags:
+  - 虚构测试样本
+  - 引擎验证
+lastUpdated: "2026-01-01"
