@@ -12,27 +12,28 @@ const LIVE_URL = process.env.FACTWIKI_E2E_URL;
 const BASE_PATH = process.env.FACTWIKI_E2E_BASE ?? '/';
 const SCREENSHOT_DIR = process.env.FACTWIKI_SCREENSHOT_DIR;
 
-const RETIRED_SLUGS = [
-  'xuanwu-gate-626',
-  'changping-battle-260bce',
-  'cuban-missile-crisis-1962',
-  'vesuvius-pompeii-79ce',
+const MISSING_EVENT_SLUGS = [
+  'nonexistent-archive-entry',
+  'missing-chronicle-0000',
+  'unlisted-sample-slug',
 ] as const;
 
-const FORBIDDEN_RUNTIME_PATTERNS: Array<{ label: string; regex: RegExp }> = [
-  { label: 'xuanwu-slug', regex: /xuanwu-gate-626/i },
-  { label: 'xuanwu-zh', regex: /玄武门/ },
-  { label: 'xuanwu-en', regex: /xuanwu\s+gate/i },
-  { label: 'changping-slug', regex: /changping-battle-260bce/i },
-  { label: 'changping-zh', regex: /长平之战|坑杀四十万/ },
-  { label: 'changping-en', regex: /battle\s+of\s+changping/i },
-  { label: 'cuban-slug', regex: /cuban-missile-crisis-1962/i },
-  { label: 'cuban-zh', regex: /古巴导弹|阿尔希波夫|朱庇特导弹/ },
-  { label: 'cuban-en', regex: /cuban\s+missile\s+crisis|arkhipov/i },
-  { label: 'pompeii-slug', regex: /vesuvius-pompeii-79ce/i },
-  { label: 'pompeii-zh', regex: /庞贝|维苏威|小普林尼|炭笔铭文|炭笔题记/ },
-  { label: 'pompeii-en', regex: /vesuvius|pompeii|pliny\s+the\s+younger/i },
-  { label: 'fictional-fixture', regex: /fictional-chronicle-1042|阿斯托利亚古钟/i },
+/**
+ * Isolated fictional test fixture identifiers & production-only forbidden
+ * preview-mode markers. Broad real historical person/event keywords are
+ * intentionally excluded so signed-off historical entries are never falsely
+ * blocked; release integrity is enforced by `data/published-manifest.json`.
+ */
+const FORBIDDEN_PRODUCTION_PATTERNS: Array<{ label: string; regex: RegExp }> = [
+  {
+    label: 'fictional-fixture',
+    regex:
+      /fictional-chronicle-1042|阿斯托利亚古钟|astoria\s+bell|ev-fictional-foundry-seal|cl-fictional-bell-1042/i,
+  },
+  {
+    label: 'preview-mode-leak',
+    regex: /preview-mode-banner|私有预演模式|未发布草稿，仅限内部审阅/i,
+  },
 ];
 
 let serverHandle: StaticServerHandle | null = null;
@@ -73,7 +74,7 @@ function attachErrorCollector(page: Page): ErrorCollector {
     ) {
       try {
         const body = await res.text();
-        for (const { label, regex } of FORBIDDEN_RUNTIME_PATTERNS) {
+        for (const { label, regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
           const m = body.match(regex);
           if (m) {
             collector.leakedAssets.push(
@@ -113,7 +114,7 @@ function assertNoRuntimeErrors(collector: ErrorCollector, label: string): void {
   ).toEqual([]);
   expect(
     collector.leakedAssets,
-    `[${label}] loaded network assets must have zero retired benchmark leaks`,
+    `[${label}] loaded network assets must have zero fictional or preview leaks`,
   ).toEqual([]);
 }
 
@@ -157,9 +158,7 @@ async function assertNoHeaderOrMetricOverlap(
           const xOverlap = a.left < b.right - 1 && a.right > b.left + 1;
           const yOverlap = a.top < b.bottom - 1 && a.bottom > b.top + 1;
           if (xOverlap && yOverlap) {
-            issues.push(
-              `${groupName}[${i}] overlaps ${groupName}[${j}]`,
-            );
+            issues.push(`${groupName}[${i}] overlaps ${groupName}[${j}]`);
           }
         }
       }
@@ -173,12 +172,12 @@ async function assertNoHeaderOrMetricOverlap(
   expect(overlaps, `[${label}] UI elements must not overlap`).toEqual([]);
 }
 
-async function assertNoBenchmarkTextOnPage(
+async function assertNoForbiddenProductionTextOnPage(
   page: Page,
   label: string,
 ): Promise<void> {
   const bodyText = await page.evaluate(() => document.body.innerText);
-  for (const { label: patternLabel, regex } of FORBIDDEN_RUNTIME_PATTERNS) {
+  for (const { label: patternLabel, regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
     const match = bodyText.match(regex);
     expect(
       match,
@@ -216,13 +215,21 @@ test.afterAll(async () => {
   }
 });
 
-test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
-  test('Home renders clean 0-record empty state, genuine 0 stats, search, OG meta, and light/dark themes across desktop & mobile', async ({
+test.describe('FactWiki Production Archive & Regression QA', () => {
+  test('Home renders clean 0-record empty state, genuine 0 stats, zero preview banner, and light/dark themes across desktop & mobile', async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(appBaseUrl, { waitUntil: 'networkidle' });
+
+    // Production build must NOT render any preview banner
+    await expect(page.getByTestId('preview-mode-banner')).toHaveCount(0);
+    await expect(page.locator('[data-preview-disabled="true"]')).toHaveCount(0);
+    await expect(page.getByTestId('header-repo-link')).toHaveAttribute(
+      'href',
+      'https://github.com/ping-coder/fact-wiki',
+    );
 
     // Verify compiled data/index.json returned over HTTP has 0 events & all 0 stats
     const indexPayload = await page.evaluate(async () => {
@@ -257,7 +264,7 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     // Search input has clean placeholder and works cleanly with 0 records
     const searchInput = page.getByTestId('home-search-input');
     const placeholder = (await searchInput.getAttribute('placeholder')) ?? '';
-    for (const { regex } of FORBIDDEN_RUNTIME_PATTERNS) {
+    for (const { regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
       expect(placeholder).not.toMatch(regex);
     }
     await searchInput.fill('测试检索');
@@ -276,12 +283,12 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     );
     expect(metaValues.length).toBeGreaterThanOrEqual(5);
     for (const content of metaValues) {
-      for (const { regex } of FORBIDDEN_RUNTIME_PATTERNS) {
+      for (const { regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
         expect(content).not.toMatch(regex);
       }
     }
 
-    await assertNoBenchmarkTextOnPage(page, 'Home Desktop Light');
+    await assertNoForbiddenProductionTextOnPage(page, 'Home Desktop Light');
     await assertNoHorizontalOverflow(page, 'Home Desktop Light');
     await assertNoHeaderOrMetricOverlap(page, 'Home Desktop Light');
     await maybeSaveScreenshot(page, 'empty-01-home-desktop-light.png', false);
@@ -317,28 +324,28 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     assertNoRuntimeErrors(errors, 'Home Empty State Desktop & Mobile');
   });
 
-  test('Retired direct links, legacy subpaths, and query params render clean not-found state with 0 HTTP 404s', async ({
+  test('Missing event direct links, subpaths, and query params render clean not-found state with 0 HTTP 404s', async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    const legacyUrls = [
-      ...RETIRED_SLUGS.map((slug) => `${appBaseUrl}#/event/${slug}`),
-      `${appBaseUrl}#/event/${RETIRED_SLUGS[0]}/graph`,
-      `${appBaseUrl}#/events/${RETIRED_SLUGS[3]}`,
-      `${appBaseUrl}#/?event=${RETIRED_SLUGS[1]}`,
-      `${appBaseUrl}?event=${RETIRED_SLUGS[2]}`,
+    const missingUrls = [
+      ...MISSING_EVENT_SLUGS.map((slug) => `${appBaseUrl}#/event/${slug}`),
+      `${appBaseUrl}#/event/${MISSING_EVENT_SLUGS[0]}/graph`,
+      `${appBaseUrl}#/events/${MISSING_EVENT_SLUGS[2]}`,
+      `${appBaseUrl}#/?event=${MISSING_EVENT_SLUGS[1]}`,
+      `${appBaseUrl}?event=${MISSING_EVENT_SLUGS[2]}`,
     ];
 
-    for (const url of legacyUrls) {
+    for (const url of missingUrls) {
       await page.goto(url, { waitUntil: 'networkidle' });
       const notFound = page.getByTestId('event-not-found');
       await expect(notFound).toBeVisible();
       await expect(notFound).toContainText('该史实条目不存在');
       await expect(notFound).toContainText('当前公开库暂无史实条目');
-      await assertNoBenchmarkTextOnPage(page, `Legacy Route ${url}`);
-      await assertNoHorizontalOverflow(page, `Legacy Route ${url}`);
+      await assertNoForbiddenProductionTextOnPage(page, `Missing Route ${url}`);
+      await assertNoHorizontalOverflow(page, `Missing Route ${url}`);
     }
 
     await maybeSaveScreenshot(page, 'empty-05-legacy-route-desktop.png', false);
@@ -347,13 +354,13 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     await page.getByTestId('back-to-home').click();
     await expect(page.getByTestId('empty-archive-state')).toBeVisible();
 
-    // Mobile check on a retired direct link
+    // Mobile check on a missing direct link
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${appBaseUrl}#/event/${RETIRED_SLUGS[0]}`, {
+    await page.goto(`${appBaseUrl}#/event/${MISSING_EVENT_SLUGS[0]}`, {
       waitUntil: 'networkidle',
     });
     await expect(page.getByTestId('event-not-found')).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'Legacy Route Mobile 390');
+    await assertNoHorizontalOverflow(page, 'Missing Route Mobile 390');
     await maybeSaveScreenshot(page, 'empty-06-legacy-route-mobile.png', false);
 
     // Unknown route redirects cleanly to Home empty state
@@ -362,7 +369,7 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     });
     await expect(page.getByTestId('empty-archive-state')).toBeVisible();
 
-    assertNoRuntimeErrors(errors, 'Legacy Direct Links');
+    assertNoRuntimeErrors(errors, 'Missing Direct Links');
   });
 
   test('Pre-seeded legacy client cache/storage keys are purged on startup while preserving theme and sibling-repo keys', async ({
@@ -371,7 +378,6 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    // Load once to establish origin, then inject pre-migration legacy keys & caches
     await page.goto(appBaseUrl, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       localStorage.removeItem('factwiki-storage-version');
@@ -393,7 +399,6 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
       }
     });
 
-    // Reload to trigger startup versioned migration
     await page.reload({ waitUntil: 'networkidle' });
 
     const state = await page.evaluate(async () => {
@@ -436,6 +441,12 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     await page.goto(`${appBaseUrl}#/methodology`, { waitUntil: 'networkidle' });
 
     await expect(page.getByTestId('methodology-page')).toBeVisible();
+    await expect(page.getByTestId('preview-mode-banner')).toHaveCount(0);
+    await expect(page.getByTestId('methodology-repo-link')).toHaveAttribute(
+      'href',
+      'https://github.com/ping-coder/fact-wiki',
+    );
+
     const pgConclusion = page.getByTestId('playground-conclusion');
     await expect(pgConclusion).toBeVisible();
 
@@ -449,11 +460,10 @@ test.describe('FactWiki Empty Public Corpus & Regression QA', () => {
     await expect(pgConclusion).toContainText('去反驳复权');
 
     await page.getByRole('button', { name: '重置' }).click();
-    await assertNoBenchmarkTextOnPage(page, 'Methodology Desktop');
+    await assertNoForbiddenProductionTextOnPage(page, 'Methodology Desktop');
     await assertNoHorizontalOverflow(page, 'Methodology Desktop');
     await maybeSaveScreenshot(page, 'empty-07-methodology-desktop.png', false);
 
-    // Mobile check
     await page.setViewportSize({ width: 390, height: 844 });
     await assertNoHorizontalOverflow(page, 'Methodology Mobile 390');
     await maybeSaveScreenshot(page, 'empty-08-methodology-mobile.png', false);

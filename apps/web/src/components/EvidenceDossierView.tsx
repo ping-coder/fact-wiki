@@ -22,6 +22,7 @@ import {
   getChallengeIssueUrl,
 } from '../lib/labels';
 import { EvidenceStatusBadge, SourceTierBadge } from './StatusBadge';
+import { PublicRepoAction } from '@preview-controls';
 
 interface EvidenceDossierViewProps {
   compiled: CompiledEvent;
@@ -389,15 +390,15 @@ export function EvidenceDossierView({
                           {formatPct(evalEv?.effectiveConfidence ?? ev.baseConfidence)}
                         </strong>
                       </span>
-                      <a
+                      <PublicRepoAction
                         href={getChallengeIssueUrl(compiled.event.title, ev.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        actionKind="challenge"
+                        testId={`link-challenge-${ev.id}`}
                         className="text-[#1D4ED8] dark:text-[#60A5FA] hover:underline inline-flex items-center gap-1"
                       >
                         <span>质疑此论据</span>
                         <ExternalLink className="w-3 h-3" />
-                      </a>
+                      </PublicRepoAction>
                     </div>
                   </div>
                 </article>

@@ -17,6 +17,22 @@ export const EVENT_YAML_FILES = [
 
 export type EventYamlFileName = (typeof EVENT_YAML_FILES)[number];
 
+/**
+ * Ascending lexicographical order of the 7 canonical event YAML files used for
+ * deterministic `contentSha256` digest calculation across public and private repos.
+ */
+export const SORTED_EVENT_YAML_FILES = [
+  'arguments.yaml',
+  'claims.yaml',
+  'event.yaml',
+  'evidence.yaml',
+  'perspectives.yaml',
+  'sources.yaml',
+  'timeline.yaml',
+] as const satisfies readonly EventYamlFileName[];
+
+export const PUBLISHED_MANIFEST_SCHEMA_VERSION = '1.0.0' as const;
+
 export const TMS_CONSTANTS = {
   SCHEMA_VERSION: '1.0.0',
   REPO_URL: 'https://github.com/ping-coder/fact-wiki',

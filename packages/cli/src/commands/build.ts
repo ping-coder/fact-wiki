@@ -22,6 +22,7 @@ export interface BuildOptions {
   outDir: string;
   generatedAt?: string;
   allowEmpty?: boolean;
+  manifestPath?: string;
 }
 
 export interface BuildCommandResult {
@@ -41,6 +42,7 @@ export function runBuild(options: BuildOptions): BuildCommandResult {
   const validation = runValidate({
     dataDir: options.dataDir,
     allowEmpty: options.allowEmpty ?? true,
+    manifestPath: options.manifestPath,
   });
   if (!validation.valid) {
     return {

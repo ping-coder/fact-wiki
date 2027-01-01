@@ -34,6 +34,7 @@ import {
   RelationBadge,
   SourceTierBadge,
 } from './StatusBadge';
+import { PublicRepoAction } from '@preview-controls';
 
 interface NodeInspectorDrawerProps {
   compiled: CompiledEvent;
@@ -391,15 +392,15 @@ function EvidenceInspectorBody({
 
       {/* GitHub Challenge CTA */}
       <div className="pt-2 border-t border-[var(--fw-border)]">
-        <a
+        <PublicRepoAction
           href={getChallengeIssueUrl(compiled.event.title, evidence.title)}
-          target="_blank"
-          rel="noopener noreferrer"
+          actionKind="challenge"
+          testId="inspector-link-challenge"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline"
         >
           <span>掌握更可靠的新史料？在 GitHub 提交对此条论据的正式质疑</span>
           <ExternalLink className="w-3 h-3" />
-        </a>
+        </PublicRepoAction>
       </div>
     </>
   );

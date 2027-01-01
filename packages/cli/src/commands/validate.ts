@@ -5,10 +5,15 @@ import {
   type EventLoadFailure,
   type LoadedEventRecord,
 } from '../loader.js';
+import {
+  validatePublishedManifest,
+  type ManifestValidationResult,
+} from '../manifest.js';
 
 export interface ValidateOptions {
   dataDir: string;
   allowEmpty?: boolean;
+  manifestPath?: string;
 }
 
 export interface ValidateCommandResult {
@@ -17,6 +22,7 @@ export interface ValidateCommandResult {
   loaded: LoadedEventRecord[];
   loadFailures: EventLoadFailure[];
   results: ValidationResult[];
+  manifestValidation: ManifestValidationResult | null;
   totalCheckedEvidence: number;
   totalVerifiedRefutationPairs: number;
   summaryLines: string[];
@@ -90,12 +96,35 @@ export function runValidate(options: ValidateOptions): ValidateCommandResult {
     }
   }
 
+  let manifestValidation: ManifestValidationResult | null = null;
+  if (options.manifestPath) {
+    manifestValidation = validatePublishedManifest({
+      dataDir: options.dataDir,
+      manifestPath: options.manifestPath,
+    });
+    if (manifestValidation.valid) {
+      summaryLines.push(
+        `✅ [MANIFEST] ${manifestValidation.manifestPath} — ` +
+          `${manifestValidation.manifest?.events.length ?? 0} signed-off event(s) verified (7-YAML + SHA-256 100% match).`,
+      );
+    } else {
+      hasErrors = true;
+      summaryLines.push(
+        `❌ [MANIFEST] ${manifestValidation.manifestPath} (${manifestValidation.errors.length} error(s)):`,
+      );
+      for (const issue of manifestValidation.errors) {
+        summaryLines.push(`   - [${issue.code}] ${issue.message}`);
+      }
+    }
+  }
+
   return {
     valid: !hasErrors,
     dataDir: options.dataDir,
     loaded,
     loadFailures: failures,
     results,
+    manifestValidation,
     totalCheckedEvidence,
     totalVerifiedRefutationPairs,
     summaryLines,

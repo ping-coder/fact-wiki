@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
 import path from 'node:path';
 import { runBuild } from './commands/build.js';
 import { runDiff } from './commands/diff.js';
@@ -9,16 +10,31 @@ function printUsage(): void {
   console.log(`FactWiki CLI — Epistemic Truth Maintenance & Corpus Compiler
 
 Usage:
-  factwiki validate [--data-dir <dir>] [--allow-empty] [--require-non-empty]
-  factwiki build [--data-dir <dir>] [--out-dir <dir>]
-  factwiki diff [<base-dir-or-ref>] [<head-dir-or-ref>] [--output <file>] [--json]
+  factwiki validate [--data-dir <dir>] [--manifest <path>] [--allow-empty] [--require-non-empty]
+  factwiki build [--data-dir <dir>] [--out-dir <dir>] [--manifest <path>]
+  factwiki diff [<base-dir-or-ref>] [<head-dir-or-ref>] [--base <dir-or-ref>] [--head <dir-or-ref>] [--output <file>] [--json]
 
 Defaults:
   --data-dir  <repoRoot>/data/events
   --out-dir   <repoRoot>/apps/web/public/data
+  --manifest  (optional; omitted for private staging directories)
   diff base   origin/main (fallback: HEAD)
   diff head   <repoRoot>/data/events
 `);
+}
+
+function resolveCliPath(rawPath: string, preferExisting = true): string {
+  if (path.isAbsolute(rawPath)) {
+    return rawPath;
+  }
+  const fromCwd = path.resolve(process.cwd(), rawPath);
+  if (preferExisting && !fs.existsSync(fromCwd) && process.env.INIT_CWD) {
+    const fromInitCwd = path.resolve(process.env.INIT_CWD, rawPath);
+    if (fs.existsSync(fromInitCwd)) {
+      return fromInitCwd;
+    }
+  }
+  return fromCwd;
 }
 
 function parseArgs(rawArgv: string[]): {
@@ -79,30 +95,51 @@ function main(): void {
   const defaultOutDir = path.join(repoRoot, 'apps', 'web', 'public', 'data');
 
   const dataDirFlag = flags['data-dir'];
+  if (dataDirFlag === true) {
+    console.error('FactWiki CLI Error: --data-dir requires a directory path');
+    process.exit(1);
+  }
   const dataDir =
     typeof dataDirFlag === 'string'
-      ? path.resolve(process.cwd(), dataDirFlag)
+      ? resolveCliPath(dataDirFlag, true)
       : defaultDataDir;
 
   const outDirFlag = flags['out-dir'];
+  if (outDirFlag === true) {
+    console.error('FactWiki CLI Error: --out-dir requires a directory path');
+    process.exit(1);
+  }
   const outDir =
     typeof outDirFlag === 'string'
-      ? path.resolve(process.cwd(), outDirFlag)
+      ? resolveCliPath(outDirFlag, false)
       : defaultOutDir;
+
+  const manifestFlag = flags['manifest'];
+  if (manifestFlag === true) {
+    console.error('FactWiki CLI Error: --manifest requires a file path');
+    process.exit(1);
+  }
+  const manifestPath =
+    typeof manifestFlag === 'string'
+      ? resolveCliPath(manifestFlag, true)
+      : undefined;
 
   try {
     if (command === 'validate') {
       const result = runValidate({
         dataDir,
         allowEmpty: flags['require-non-empty'] === true ? false : true,
+        manifestPath,
       });
       for (const line of result.summaryLines) {
         console.log(line);
       }
       if (!result.valid) {
+        const manifestErrCount = result.manifestValidation?.errors.length ?? 0;
         console.error(
           `\nValidation FAILED (${result.loadFailures.length} schema failure(s), ` +
-            `${result.results.reduce((s, r) => s + r.errors.length, 0)} graph/impact error(s)).`,
+            `${result.results.reduce((s, r) => s + r.errors.length, 0)} graph/impact error(s), ` +
+            `${manifestErrCount} manifest error(s)).`,
         );
         process.exit(1);
       }
@@ -115,7 +152,7 @@ function main(): void {
     }
 
     if (command === 'build') {
-      const result = runBuild({ dataDir, outDir });
+      const result = runBuild({ dataDir, outDir, manifestPath });
       for (const line of result.validation.summaryLines) {
         console.log(line);
       }
@@ -131,8 +168,20 @@ function main(): void {
     }
 
     if (command === 'diff') {
-      const base = positional[0] ?? 'origin/main';
-      const head = positional[1] ?? defaultDataDir;
+      const baseFlag = flags['base'];
+      const headFlag = flags['head'];
+      if (baseFlag === true || headFlag === true) {
+        console.error(
+          'FactWiki CLI Error: --base and --head each require a directory path or git ref',
+        );
+        process.exit(1);
+      }
+      const base =
+        (typeof baseFlag === 'string' ? baseFlag : positional[0]) ??
+        'origin/main';
+      const head =
+        (typeof headFlag === 'string' ? headFlag : positional[1]) ??
+        defaultDataDir;
       const outputFlag = flags['output'];
       const result = runDiff({
         base,

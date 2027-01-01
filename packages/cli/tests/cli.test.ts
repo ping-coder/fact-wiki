@@ -8,8 +8,18 @@ import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import {
   CompiledEventSchema,
   CompiledSiteIndexSchema,
+  EventDiffReportSchema,
+  PUBLISHED_MANIFEST_SCHEMA_VERSION,
 } from '@factwiki/schema';
-import { runBuild, runDiff, runValidate } from '../src/index.js';
+import {
+  computeEventContentSha256,
+  loadPublishedManifest,
+  runBuild,
+  runDiff,
+  runValidate,
+  validatePublishedManifest,
+  verifyCompiledDataAgainstManifest,
+} from '../src/index.js';
 
 const CLI_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLI_ENTRY = path.join(CLI_DIR, 'src', 'cli.ts');
@@ -364,5 +374,126 @@ describe('@factwiki/cli — validate, build, diff (isolated fictional fixtures)'
     );
     expect(cliStdout).toContain('`ev-fictional-foundry-seal`');
     expect(cliStdout).toContain('`cl-fictional-bell-1042`');
+
+    // Verify `factwiki diff --json` outputs clean parseable JSON both positionally and via --base/--head
+    const jsonStdout = execFileSync(
+      tsxBin,
+      [CLI_ENTRY, 'diff', 'HEAD~1', 'HEAD', '--json'],
+      { cwd: repo, encoding: 'utf8' },
+    );
+    const parsedReports = (JSON.parse(jsonStdout) as unknown[]).map((r) =>
+      EventDiffReportSchema.parse(r),
+    );
+    expect(parsedReports).toHaveLength(1);
+    expect(parsedReports[0]?.conclusionChanges[0]?.statusChange).toBe(
+      'collapsed',
+    );
+
+    const namedFlagJson = execFileSync(
+      tsxBin,
+      [CLI_ENTRY, 'diff', '--base', 'HEAD~1', '--head', 'HEAD', '--json'],
+      { cwd: repo, encoding: 'utf8' },
+    );
+    expect(JSON.parse(namedFlagJson)).toEqual(parsedReports);
+  });
+
+  it('supports optional --manifest validation in CLI and exports filesystem manifest/hash helpers', () => {
+    const tmp = makeTempDir('factwiki-manifest-cli-');
+    const dataDir = path.join(tmp, 'events');
+    const outDir = path.join(tmp, 'out');
+    const manifestPath = path.join(tmp, 'published-manifest.json');
+    const eventDir = writeFictionalFixtureEvent(dataDir, 'synthetic-demo-1921');
+
+    // Also update category to one of the 6 newly added categories
+    const meta = parseYaml(
+      fs.readFileSync(path.join(eventDir, 'event.yaml'), 'utf8'),
+    ) as Record<string, unknown>;
+    meta['category'] = 'legal_constitutional';
+    fs.writeFileSync(
+      path.join(eventDir, 'event.yaml'),
+      stringifyYaml(meta),
+      'utf8',
+    );
+
+    const sha256 = computeEventContentSha256(eventDir);
+    expect(sha256).toMatch(/^[0-9a-f]{64}$/);
+
+    // Without --manifest, validate works cleanly on private staging directories
+    const stagingVal = runValidate({ dataDir });
+    expect(stagingVal.valid).toBe(true);
+    expect(stagingVal.manifestValidation).toBeNull();
+
+    // Write valid manifest and verify load + validate + CLI invocation
+    fs.writeFileSync(
+      manifestPath,
+      JSON.stringify(
+        {
+          schemaVersion: PUBLISHED_MANIFEST_SCHEMA_VERSION,
+          events: [
+            {
+              eventId: 'synthetic-demo-1921',
+              batchId: 'batch-test-01',
+              approvedAt: '2026-01-01T00:00:00.000Z',
+              contentSha256: sha256,
+              revision: 1,
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+      'utf8',
+    );
+
+    const loadedManifest = loadPublishedManifest(manifestPath);
+    expect(loadedManifest.events).toHaveLength(1);
+
+    const manifestCheck = validatePublishedManifest({ dataDir, manifestPath });
+    expect(manifestCheck.valid).toBe(true);
+    expect(manifestCheck.computedHashes['synthetic-demo-1921']).toBe(sha256);
+
+    const tsxBin = path.join(CLI_DIR, 'node_modules', '.bin', 'tsx');
+    const valStdout = execFileSync(
+      tsxBin,
+      [
+        CLI_ENTRY,
+        'validate',
+        '--data-dir',
+        dataDir,
+        '--manifest',
+        manifestPath,
+      ],
+      { cwd: tmp, encoding: 'utf8' },
+    );
+    expect(valStdout).toContain('Validation PASSED');
+
+    const buildRes = runBuild({ dataDir, outDir, manifestPath });
+    expect(buildRes.success).toBe(true);
+    const compiledCheck = verifyCompiledDataAgainstManifest({
+      dataOutDir: outDir,
+      manifestPath,
+    });
+    expect(compiledCheck.valid).toBe(true);
+
+    // Tamper with a single YAML file -> CLI --manifest must exit non-zero
+    fs.appendFileSync(path.join(eventDir, 'timeline.yaml'), '\n# tamper\n');
+    let failedExit = 0;
+    try {
+      execFileSync(
+        tsxBin,
+        [
+          CLI_ENTRY,
+          'validate',
+          '--data-dir',
+          dataDir,
+          '--manifest',
+          manifestPath,
+        ],
+        { cwd: tmp, encoding: 'utf8', stdio: 'pipe' },
+      );
+    } catch (err) {
+      failedExit = (err as { status?: number }).status ?? 1;
+    }
+    expect(failedExit).toBe(1);
   });
 });

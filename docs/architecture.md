@@ -45,7 +45,7 @@ data/events/<event-id>/*.yaml     (GitHub SSOT — PR-reviewable historical corp
 
 | Script | Command | Purpose |
 |---|---|---|
-| `pnpm run validate` | `pnpm --filter @factwiki/cli run validate` | Validate all YAML files, DAG invariants, and Strict Refutation Impact |
+| `pnpm run validate` | `tsx packages/cli/src/cli.ts validate --manifest data/published-manifest.json` | Validate all YAML files, DAG invariants, Strict Refutation Impact, and strict release manifest alignment |
 | `pnpm run build:data` | `pnpm --filter @factwiki/cli run build:data` | Compile `apps/web/public/data/index.json` and `events/<id>.json` |
 | `pnpm run diff:data` | `pnpm --filter @factwiki/cli run diff` | Compute Epistemic Blast-Radius Diff between two refs/directories |
 | `pnpm run build:web` | `pnpm --filter @factwiki/web run build` | Build static frontend to `apps/web/dist` (honors `FACTWIKI_BASE`) |
@@ -77,7 +77,7 @@ endYear: 1042                        # optional integer >= startYear
 era: imperial                        # ancient | classical | imperial | early_modern | modern | contemporary
 eraLabel: 示范纪元                   # optional Chinese display badge
 region: 示例区域
-category: archaeological_dating      # political_coup | military_campaign | diplomatic_crisis | archaeological_dating | institutional_change | social_history
+category: archaeological_dating      # political_coup | military_campaign | diplomatic_crisis | archaeological_dating | institutional_change | social_history | party_history | revolutionary_movement | ideological_cultural | economic_policy | legal_constitutional | biographical_milestone
 summary: 2–4 句史学导言……
 coreQuestion: 本事件最核心的可证伪史学争点……
 methodologyNote: 史料批判方法说明……  # optional
@@ -505,3 +505,14 @@ export function formatDiffMarkdown(reports: EventDiffReport[]): string;
 - `apps/web/vite.config.ts` reads `base: normalizeBase(process.env.FACTWIKI_BASE)` (default `'/'`; GitHub Pages sets `FACTWIKI_BASE=/fact-wiki/`).
 - The web app fetches data using `${import.meta.env.BASE_URL}data/index.json` and `${import.meta.env.BASE_URL}data/events/${id}.json`, guaranteeing identical behavior at `/` and `/fact-wiki/`.
 - Client-side routes use **HashRouter** (`#/`, `#/event/:id`, `#/methodology`), eliminating 404s on deep-link page reloads on GitHub Pages with zero server rewrites.
+
+### Published Release Manifest (`data/published-manifest.json`) & Anti-Bypass Gate
+
+- Public releases are gated by `data/published-manifest.json` (`{ "schemaVersion": "1.0.0", "events": [...] }`), validated strictly by `PublishedManifestSchema` (`.strict()`, unique `eventId`, 64-char lowercase hex `contentSha256`, ISO-8601 `approvedAt`, optional positive integer `revision`; zero private draft/review/path fields permitted).
+- `contentSha256` is computed deterministically over the 7 canonical YAML files in ascending filename order (`SORTED_EVENT_YAML_FILES`), normalizing `\r\n` and `\r` to `\n`, framed with explicit byte-length file boundaries (`computeEventBundleContentSha256` in `@factwiki/schema`, `computeEventContentSha256` in `@factwiki/cli`), while rejecting any extra non-7-YAML or sidecar files in the event directory.
+- `factwiki validate --data-dir <dir>` validates staging directories without requiring a manifest; passing `--manifest <path>` enforces strict 1-to-1 alignment between `data/events/`, `published-manifest.json`, and `contentSha256`. `verify:dist` verifies that compiled `index.json` and `events/*.json` match the manifest 1-to-1 with zero fictional-fixture or preview leakage.
+
+### Local Private Preview Mode (`VITE_FACTWIKI_PREVIEW=1`)
+
+- Setting `VITE_FACTWIKI_PREVIEW=1` (with optional `VITE_FACTWIKI_PREVIEW_LABEL`, defaulting to `私有预演模式 · 未发布草稿，仅限内部审阅`) builds `@factwiki/web` with a sticky top preview banner and neutralizes all external write/jump links targeting `ping-coder/fact-wiki` into non-destructive disabled preview controls.
+- When `VITE_FACTWIKI_PREVIEW` is unset (default production / GitHub Pages build), Vite aliases `@preview-controls` to the production no-op module so zero preview markup or copy is bundled into `apps/web/dist/`.

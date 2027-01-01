@@ -46,6 +46,7 @@ jobs:
           pnpm run validate
           pnpm run build:data
           FACTWIKI_BASE=/fact-wiki/ pnpm --filter @factwiki/web build
+          pnpm run verify:dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

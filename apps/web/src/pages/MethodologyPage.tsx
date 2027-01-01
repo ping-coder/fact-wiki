@@ -26,6 +26,7 @@ import {
   ConfidenceMeter,
   RelationBadge,
 } from '../components/StatusBadge';
+import { PublicRepoAction } from '@preview-controls';
 
 /**
  * Self-contained miniature historical syllogism powered by the REAL
@@ -579,15 +580,15 @@ export function MethodologyPage() {
               目录，任何学者与读者皆可通过 Pull Request 补充一手史料或推翻既有论据。
             </p>
           </div>
-          <a
+          <PublicRepoAction
             href={TMS_CONSTANTS.REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            actionKind="repo"
+            testId="methodology-repo-link"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C1917] dark:bg-[#F5F0E6] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold shrink-0"
           >
             <span>访问 GitHub 仓库</span>
             <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          </PublicRepoAction>
         </div>
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">

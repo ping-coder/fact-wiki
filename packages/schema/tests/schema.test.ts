@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,14 +10,23 @@ import {
   ClaimsFileSchema,
   CompiledEventSchema,
   CompiledSiteIndexSchema,
+  EVENT_YAML_FILES,
+  EventCategorySchema,
   EventDataSchema,
   EventMetaSchema,
   EvidenceFileSchema,
   EvidenceItemSchema,
+  PUBLISHED_MANIFEST_SCHEMA_VERSION,
   PerspectivesFileSchema,
+  PublishedManifestEntrySchema,
+  PublishedManifestSchema,
+  SORTED_EVENT_YAML_FILES,
   SourcesFileSchema,
   TMS_CONSTANTS,
   TimelineFileSchema,
+  computeEventBundleContentSha256,
+  normalizeLineEndings,
+  serializeCanonicalEventYamlFiles,
 } from '../src/index.js';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -454,5 +464,197 @@ describe('@factwiki/schema', () => {
     expect(TMS_CONSTANTS.REQUIRES_INTACT_FLOOR).toBeGreaterThanOrEqual(
       TMS_CONSTANTS.COLLAPSE_ADDITIONAL_DECAY,
     );
+  });
+
+  it('supports all 12 EventCategory enum values and rejects unknown categories', () => {
+    const expectedCategories = [
+      'political_coup',
+      'military_campaign',
+      'diplomatic_crisis',
+      'archaeological_dating',
+      'institutional_change',
+      'social_history',
+      'party_history',
+      'revolutionary_movement',
+      'ideological_cultural',
+      'economic_policy',
+      'legal_constitutional',
+      'biographical_milestone',
+    ] as const;
+
+    expect(EventCategorySchema.options).toEqual(expectedCategories);
+    expect(EventCategorySchema.options).toHaveLength(12);
+
+    const baseEvent = EventMetaSchema.parse(readFixtureYaml('event.yaml'));
+    for (const category of expectedCategories) {
+      const parsed = EventMetaSchema.parse({ ...baseEvent, category });
+      expect(parsed.category).toBe(category);
+    }
+
+    expect(() =>
+      EventMetaSchema.parse({ ...baseEvent, category: 'unknown_category' }),
+    ).toThrow();
+  });
+
+  it('strictly validates PublishedManifestSchema and rejects duplicates, bad hashes, or private fields', () => {
+    const validSha = 'a'.repeat(64);
+    const validEmpty = PublishedManifestSchema.parse({
+      schemaVersion: PUBLISHED_MANIFEST_SCHEMA_VERSION,
+      events: [],
+    });
+    expect(validEmpty.events).toEqual([]);
+
+    const validPopulated = PublishedManifestSchema.parse({
+      schemaVersion: '1.0.0',
+      events: [
+        {
+          eventId: 'sample-event-1921',
+          batchId: 'batch-2026-01',
+          approvedAt: '2026-01-01T08:30:00+08:00',
+          contentSha256: validSha,
+          revision: 1,
+        },
+        {
+          eventId: 'sample-event-1949',
+          batchId: 'batch-2026-02',
+          approvedAt: '2026-02-01T00:00:00.000Z',
+          contentSha256: '0123456789abcdef'.repeat(4),
+        },
+      ],
+    });
+    expect(validPopulated.events).toHaveLength(2);
+
+    // Reject extra private fields on entry or root
+    expect(() =>
+      PublishedManifestEntrySchema.parse({
+        eventId: 'sample-event-1921',
+        batchId: 'batch-1',
+        approvedAt: '2026-01-01T00:00:00Z',
+        contentSha256: validSha,
+        reviewNotes: 'private reviewer comment',
+      }),
+    ).toThrow();
+
+    expect(() =>
+      PublishedManifestSchema.parse({
+        schemaVersion: '1.0.0',
+        events: [],
+        privateStagingDir: '/tmp/private-drafts',
+      }),
+    ).toThrow();
+
+    // Reject duplicate eventId
+    expect(() =>
+      PublishedManifestSchema.parse({
+        schemaVersion: '1.0.0',
+        events: [
+          {
+            eventId: 'dup-event',
+            batchId: 'batch-1',
+            approvedAt: '2026-01-01T00:00:00Z',
+            contentSha256: validSha,
+          },
+          {
+            eventId: 'dup-event',
+            batchId: 'batch-2',
+            approvedAt: '2026-01-02T00:00:00Z',
+            contentSha256: 'b'.repeat(64),
+          },
+        ],
+      }),
+    ).toThrow();
+
+    // Reject uppercase/short SHA-256, non-ISO timestamp, non-positive revision, bad slug
+    expect(() =>
+      PublishedManifestEntrySchema.parse({
+        eventId: 'sample-event',
+        batchId: 'batch-1',
+        approvedAt: '2026-01-01T00:00:00Z',
+        contentSha256: 'A'.repeat(64),
+      }),
+    ).toThrow();
+
+    expect(() =>
+      PublishedManifestEntrySchema.parse({
+        eventId: 'sample-event',
+        batchId: 'batch-1',
+        approvedAt: '2026-01-01',
+        contentSha256: validSha,
+      }),
+    ).toThrow();
+
+    expect(() =>
+      PublishedManifestEntrySchema.parse({
+        eventId: 'sample-event',
+        batchId: 'batch-1',
+        approvedAt: '2026-01-01T00:00:00Z',
+        contentSha256: validSha,
+        revision: 0,
+      }),
+    ).toThrow();
+
+    expect(() =>
+      PublishedManifestEntrySchema.parse({
+        eventId: 'Invalid_Slug',
+        batchId: 'batch-1',
+        approvedAt: '2026-01-01T00:00:00Z',
+        contentSha256: validSha,
+      }),
+    ).toThrow();
+  });
+
+  it('computes deterministic LF-normalized SHA-256 matching node:crypto across canonical 7 YAML files', () => {
+    expect([...SORTED_EVENT_YAML_FILES]).toEqual([...EVENT_YAML_FILES].sort());
+    expect(SORTED_EVENT_YAML_FILES).toEqual([
+      'arguments.yaml',
+      'claims.yaml',
+      'event.yaml',
+      'evidence.yaml',
+      'perspectives.yaml',
+      'sources.yaml',
+      'timeline.yaml',
+    ]);
+
+    const rawLf: Record<string, string> = {};
+    const rawCrlf: Record<string, string> = {};
+    const rawCr: Record<string, string> = {};
+
+    for (const fileName of EVENT_YAML_FILES) {
+      const content = fs.readFileSync(
+        path.join(FICTIONAL_FIXTURE_DIR, fileName),
+        'utf8',
+      );
+      const lf = normalizeLineEndings(content);
+      rawLf[fileName] = lf;
+      rawCrlf[fileName] = lf.replace(/\n/g, '\r\n');
+      rawCr[fileName] = lf.replace(/\n/g, '\r');
+    }
+
+    const hashLf = computeEventBundleContentSha256(rawLf);
+    const hashCrlf = computeEventBundleContentSha256(rawCrlf);
+    const hashCr = computeEventBundleContentSha256(rawCr);
+
+    expect(hashLf).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashCrlf).toBe(hashLf);
+    expect(hashCr).toBe(hashLf);
+
+    // Cross-check pure implementation against node:crypto SHA-256
+    const canonicalPayload = serializeCanonicalEventYamlFiles(rawLf);
+    const nodeHash = createHash('sha256')
+      .update(canonicalPayload, 'utf8')
+      .digest('hex');
+    expect(hashLf).toBe(nodeHash);
+
+    // Single-character mutation changes hash
+    const mutated = { ...rawLf, 'event.yaml': `${rawLf['event.yaml']} ` };
+    expect(computeEventBundleContentSha256(mutated)).not.toBe(hashLf);
+
+    // Missing or extra files are rejected
+    const missingOne = { ...rawLf };
+    delete missingOne['timeline.yaml'];
+    expect(() => computeEventBundleContentSha256(missingOne)).toThrow(/timeline\.yaml/);
+
+    const withExtra = { ...rawLf, 'private-notes.yaml': 'secret: true\n' };
+    expect(() => computeEventBundleContentSha256(withExtra)).toThrow(/private-notes\.yaml/);
   });
 });

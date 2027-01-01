@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Flame, Layers, MapPin, ShieldAlert } from 'lucide-react';
 import type { ClaimStatus, CompiledEventSummary } from '@factwiki/schema';
 import {
-  CATEGORY_LABELS,
+  CATEGORY_META,
   CLAIM_STATUS_META,
   ERA_LABELS,
   formatPct,
@@ -32,8 +32,10 @@ export function EventCard({ event }: { event: CompiledEventSummary }) {
             <span className="px-2 py-0.5 rounded bg-[var(--fw-surface-alt)] border border-[var(--fw-border)] text-[var(--fw-ink-secondary)] font-medium">
               {event.eraLabel ?? ERA_LABELS[event.era]}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[var(--fw-surface-alt)]/60 text-[var(--fw-ink-muted)]">
-              {CATEGORY_LABELS[event.category]}
+            <span
+              className={`px-2 py-0.5 rounded border font-medium ${CATEGORY_META[event.category].bgClass} ${CATEGORY_META[event.category].textClass} ${CATEGORY_META[event.category].borderClass}`}
+            >
+              {CATEGORY_META[event.category].label}
             </span>
           </div>
           <span className="font-mono-tabular text-[11px] text-[var(--fw-ink-muted)] inline-flex items-center gap-1">
