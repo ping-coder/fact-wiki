@@ -23,6 +23,17 @@ export {
   type ManifestValidationResult,
 } from './manifest.js';
 export {
+  validateCorpusMetadata,
+  type CorpusMetaIssue,
+  type CorpusMetaIssueCode,
+  type CorpusMetaValidationResult,
+} from './corpusMeta.js';
+export {
+  computeEventHotness,
+  type HotnessComputationInput,
+  type HotnessComputationResult,
+} from './hotness.js';
+export {
   runValidate,
   type ValidateCommandResult,
   type ValidateOptions,

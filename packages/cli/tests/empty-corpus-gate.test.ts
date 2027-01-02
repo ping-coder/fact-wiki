@@ -21,12 +21,15 @@ import {
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = findRepoRoot(THIS_DIR);
+const PROD_DATA_ROOT = path.join(REPO_ROOT, 'data');
 const PROD_DATA_DIR = path.join(REPO_ROOT, 'data', 'events');
 const PROD_MANIFEST_PATH = path.join(
   REPO_ROOT,
   'data',
   'published-manifest.json',
 );
+const PROD_FIGURES_PATH = path.join(REPO_ROOT, 'data', 'figures.yaml');
+const PROD_CURATION_PATH = path.join(REPO_ROOT, 'data', 'curation.yaml');
 const PUBLIC_DATA_DIR = path.join(REPO_ROOT, 'apps', 'web', 'public', 'data');
 const WEB_DIST_DIR = path.join(REPO_ROOT, 'apps', 'web', 'dist');
 const FICTIONAL_FIXTURES_DIR = path.join(
@@ -84,6 +87,7 @@ const FICTIONAL_LEAK_PATTERNS: Array<{ label: string; regex: RegExp }> = [
 const PRODUCTION_PREVIEW_LEAK_PATTERNS: Array<{ label: string; regex: RegExp }> =
   [
     { label: 'preview-banner-testid', regex: /preview-mode-banner/i },
+    { label: 'preview-draft-badge-testid', regex: /preview-draft-badge/i },
     { label: 'preview-default-zh', regex: /私有预演模式/ },
     { label: 'preview-draft-zh', regex: /未发布草稿，仅限内部审阅/ },
   ];
@@ -206,6 +210,19 @@ describe('Published-Manifest & Anti-Fictional-Leakage Release Gate', () => {
     expect(fs.existsSync(PROD_DATA_DIR)).toBe(true);
     expect(fs.existsSync(PROD_MANIFEST_PATH)).toBe(true);
 
+    // SDD §1.6: data/ top-level whitelist (only events, published-manifest.json, figures.yaml, curation.yaml)
+    const allowedDataTopLevel = new Set([
+      'events',
+      'published-manifest.json',
+      'figures.yaml',
+      'curation.yaml',
+    ]);
+    const strayDataEntries = fs
+      .readdirSync(PROD_DATA_ROOT, { withFileTypes: true })
+      .filter((e) => !e.name.startsWith('.') && !allowedDataTopLevel.has(e.name))
+      .map((e) => e.name);
+    expect(strayDataEntries).toEqual([]);
+
     const manifest = loadPublishedManifest(PROD_MANIFEST_PATH);
     expect(PublishedManifestSchema.parse(manifest)).toEqual(manifest);
 
@@ -259,6 +276,8 @@ describe('Published-Manifest & Anti-Fictional-Leakage Release Gate', () => {
     const targets = [
       PROD_DATA_DIR,
       PROD_MANIFEST_PATH,
+      PROD_FIGURES_PATH,
+      PROD_CURATION_PATH,
       path.join(REPO_ROOT, 'apps', 'web', 'index.html'),
       path.join(REPO_ROOT, 'apps', 'web', 'public'),
       path.join(REPO_ROOT, 'apps', 'web', 'src'),
@@ -298,6 +317,10 @@ describe('Published-Manifest & Anti-Fictional-Leakage Release Gate', () => {
         fs.existsSync(path.join(WEB_DIST_DIR, 'data', 'index.json')),
         'apps/web/dist/data/index.json must exist when FACTWIKI_REQUIRE_DIST=1',
       ).toBe(true);
+      expect(
+        fs.existsSync(path.join(WEB_DIST_DIR, 'data', 'chronicle.json')),
+        'apps/web/dist/data/chronicle.json must exist when FACTWIKI_REQUIRE_DIST=1',
+      ).toBe(true);
     }
 
     if (fs.existsSync(PUBLIC_DATA_DIR)) {
@@ -335,16 +358,139 @@ describe('Published-Manifest & Anti-Fictional-Leakage Release Gate', () => {
 });
 
 describe('Anti-Bypass Manifest & Leak Gate Scenarios (isolated temp fixtures)', () => {
-  it('passes on an empty archive with empty manifest', () => {
+  it('passes on an empty archive with empty manifest even when orphan figures.yaml exists, producing zero figures and empty chronicle', () => {
     const tmp = makeTempDir('factwiki-gate-empty-');
     const dataDir = path.join(tmp, 'events');
+    const outDir = path.join(tmp, 'out');
     const manifestPath = path.join(tmp, 'published-manifest.json');
+    const figuresPath = path.join(tmp, 'figures.yaml');
     fs.mkdirSync(dataDir, { recursive: true });
     writeManifest(manifestPath, []);
+    fs.writeFileSync(
+      figuresPath,
+      stringifyYaml({
+        schemaVersion: '1.0.0',
+        figures: [{ id: 'orphan-fig', name: '孤立人物', birthYear: 1893 }],
+      }),
+      'utf8',
+    );
 
-    const val = runValidate({ dataDir, manifestPath });
+    const val = runValidate({ dataDir, manifestPath, figuresPath });
     expect(val.valid).toBe(true);
     expect(val.manifestValidation?.valid).toBe(true);
+    expect(
+      val.corpusMetaValidation.warnings.some(
+        (w) => w.code === 'ORPHAN_FIGURE_REGISTRY_ENTRY',
+      ),
+    ).toBe(true);
+
+    const built = runBuild({ dataDir, outDir, manifestPath, figuresPath });
+    expect(built.success).toBe(true);
+    expect(built.index?.stats.totalFigures).toBe(0);
+    expect(built.index?.figures).toEqual([]);
+    expect(built.index?.yearRange).toBeNull();
+    expect(built.index?.yearStats).toEqual([]);
+    expect(built.chronicle?.entries).toEqual([]);
+
+    const compiled = verifyCompiledDataAgainstManifest({
+      dataOutDir: outDir,
+      manifestPath,
+    });
+    expect(compiled.errors).toEqual([]);
+    expect(compiled.valid).toBe(true);
+  });
+
+  it('rejects stray top-level JSON, missing/mismatched chronicle.json, leaked isPreviewDraft, and orphan figures in verifyCompiledDataAgainstManifest', () => {
+    const tmp = makeTempDir('factwiki-gate-compiled-hardening-');
+    const dataDir = path.join(tmp, 'events');
+    const outDir = path.join(tmp, 'out');
+    const manifestPath = path.join(tmp, 'published-manifest.json');
+    const evDir = copySyntheticEvent(dataDir, 'synthetic-hardened-1042');
+    const sha = computeEventContentSha256(evDir);
+    writeManifest(manifestPath, [
+      {
+        eventId: 'synthetic-hardened-1042',
+        batchId: 'batch-h1',
+        approvedAt: '2027-01-01T00:00:00.000Z',
+        contentSha256: sha,
+        revision: 1,
+      },
+    ]);
+
+    const built = runBuild({ dataDir, outDir, manifestPath });
+    expect(built.success).toBe(true);
+    expect(
+      verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath })
+        .valid,
+    ).toBe(true);
+
+    // 1. Stray top-level JSON rejected
+    const strayPath = path.join(outDir, 'rogue-top.json');
+    fs.writeFileSync(strayPath, '{}', 'utf8');
+    let res = verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath });
+    expect(res.valid).toBe(false);
+    expect(res.errors.join('\n')).toContain('rogue-top.json');
+    fs.unlinkSync(strayPath);
+
+    // 2. Missing chronicle.json rejected
+    const chroniclePath = path.join(outDir, 'chronicle.json');
+    const origChronicle = fs.readFileSync(chroniclePath, 'utf8');
+    fs.unlinkSync(chroniclePath);
+    res = verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath });
+    expect(res.valid).toBe(false);
+    expect(res.errors.join('\n')).toContain('chronicle.json');
+
+    // 3. Mismatched chronicle entries rejected
+    fs.writeFileSync(
+      chroniclePath,
+      JSON.stringify({
+        schemaVersion: '1.0.0',
+        generatedAt: '2027-01-01T00:00:00.000Z',
+        entries: [],
+      }),
+      'utf8',
+    );
+    res = verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath });
+    expect(res.valid).toBe(false);
+    expect(res.errors.join('\n')).toContain('do not match');
+    fs.writeFileSync(chroniclePath, origChronicle, 'utf8');
+
+    // 4. Leaked isPreviewDraft=true in index.json rejected
+    const indexPath = path.join(outDir, 'index.json');
+    const origIndex = fs.readFileSync(indexPath, 'utf8');
+    const parsedIndex = JSON.parse(origIndex);
+    parsedIndex.events[0].isPreviewDraft = true;
+    fs.writeFileSync(indexPath, JSON.stringify(parsedIndex), 'utf8');
+    res = verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath });
+    expect(res.valid).toBe(false);
+    expect(res.errors.join('\n')).toContain('isPreviewDraft=true');
+
+    // 5. Leaked orphan figure in index.json rejected
+    const parsedOrphan = JSON.parse(origIndex);
+    parsedOrphan.stats.totalFigures = 1;
+    parsedOrphan.figures = [
+      {
+        id: 'leaked-orphan',
+        name: '孤立泄漏',
+        aliases: [],
+        era: 'modern',
+        domains: [],
+        isRegistered: true,
+        featured: false,
+        protagonistEventCount: 1,
+        keyParticipantEventCount: 0,
+        mentionedEventCount: 0,
+        totalEventCount: 1,
+        startYear: 1900,
+        endYear: 1900,
+        sampleEventIds: ['synthetic-hardened-1042'],
+      },
+    ];
+    fs.writeFileSync(indexPath, JSON.stringify(parsedOrphan), 'utf8');
+    res = verifyCompiledDataAgainstManifest({ dataOutDir: outDir, manifestPath });
+    expect(res.valid).toBe(false);
+    expect(res.errors.join('\n')).toContain('orphan');
+    fs.writeFileSync(indexPath, origIndex, 'utf8');
   });
 
   it('passes on a validly signed-off synthetic event and matching compiled JSON artifacts', () => {

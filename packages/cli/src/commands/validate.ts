@@ -9,11 +9,17 @@ import {
   validatePublishedManifest,
   type ManifestValidationResult,
 } from '../manifest.js';
+import {
+  validateCorpusMetadata,
+  type CorpusMetaValidationResult,
+} from '../corpusMeta.js';
 
 export interface ValidateOptions {
   dataDir: string;
   allowEmpty?: boolean;
   manifestPath?: string;
+  figuresPath?: string;
+  curationPath?: string;
 }
 
 export interface ValidateCommandResult {
@@ -23,6 +29,7 @@ export interface ValidateCommandResult {
   loadFailures: EventLoadFailure[];
   results: ValidationResult[];
   manifestValidation: ManifestValidationResult | null;
+  corpusMetaValidation: CorpusMetaValidationResult;
   totalCheckedEvidence: number;
   totalVerifiedRefutationPairs: number;
   summaryLines: string[];
@@ -118,6 +125,43 @@ export function runValidate(options: ValidateOptions): ValidateCommandResult {
     }
   }
 
+  const corpusMetaValidation = validateCorpusMetadata({
+    dataDir: options.dataDir,
+    loaded,
+    figuresPath: options.figuresPath,
+    curationPath: options.curationPath,
+  });
+
+  if (!corpusMetaValidation.valid) {
+    hasErrors = true;
+    summaryLines.push(
+      `❌ [CORPUS META] (${corpusMetaValidation.errors.length} error(s)):`,
+    );
+    for (const issue of corpusMetaValidation.errors) {
+      summaryLines.push(`   - [${issue.code}] ${issue.message}`);
+    }
+  } else if (
+    corpusMetaValidation.figuresPath ||
+    corpusMetaValidation.curationPath
+  ) {
+    const parts: string[] = [];
+    if (corpusMetaValidation.figuresRegistry) {
+      parts.push(
+        `figures.yaml (${corpusMetaValidation.figuresRegistry.figures.length} entries)`,
+      );
+    }
+    if (corpusMetaValidation.curationConfig) {
+      parts.push(
+        `curation.yaml (${corpusMetaValidation.curationConfig.featuredEventIds.length} featured)`,
+      );
+    }
+    summaryLines.push(`✅ [CORPUS META] ${parts.join(', ')} verified.`);
+  }
+
+  for (const warn of corpusMetaValidation.warnings) {
+    summaryLines.push(`⚠️ [CORPUS META] [${warn.code}] ${warn.message}`);
+  }
+
   return {
     valid: !hasErrors,
     dataDir: options.dataDir,
@@ -125,6 +169,7 @@ export function runValidate(options: ValidateOptions): ValidateCommandResult {
     loadFailures: failures,
     results,
     manifestValidation,
+    corpusMetaValidation,
     totalCheckedEvidence,
     totalVerifiedRefutationPairs,
     summaryLines,

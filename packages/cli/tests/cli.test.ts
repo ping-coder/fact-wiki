@@ -6,10 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import {
+  CompiledChronicleSchema,
   CompiledEventSchema,
   CompiledSiteIndexSchema,
   EventDiffReportSchema,
   PUBLISHED_MANIFEST_SCHEMA_VERSION,
+  SITE_INDEX_SCHEMA_VERSION,
+  sortEventSummaries,
 } from '@factwiki/schema';
 import {
   computeEventContentSha256,
@@ -495,5 +498,344 @@ describe('@factwiki/cli — validate, build, diff (isolated fictional fixtures)'
       failedExit = (err as { status?: number }).status ?? 1;
     }
     expect(failedExit).toBe(1);
+  });
+
+  it('reproduces the exact SDD §2.2 Wave 1 hotness table deterministically for the 4 production events', () => {
+    const tmp = makeTempDir('factwiki-wave1-hotness-');
+    const prodEventsDir = path.resolve(CLI_DIR, '../../data/events');
+    const prodManifestPath = path.resolve(
+      CLI_DIR,
+      '../../data/published-manifest.json',
+    );
+    const outDir1 = path.join(tmp, 'out1');
+    const outDir2 = path.join(tmp, 'out2');
+
+    const fixedTime = '2027-01-02T04:00:00.000Z';
+    const b1 = runBuild({
+      dataDir: prodEventsDir,
+      outDir: outDir1,
+      manifestPath: prodManifestPath,
+      generatedAt: fixedTime,
+    });
+    const b2 = runBuild({
+      dataDir: prodEventsDir,
+      outDir: outDir2,
+      manifestPath: prodManifestPath,
+      generatedAt: fixedTime,
+    });
+
+    expect(b1.success).toBe(true);
+    expect(b2.success).toBe(true);
+
+    // Byte-for-byte determinism with fixed generatedAt
+    expect(fs.readFileSync(path.join(outDir1, 'index.json'), 'utf8')).toBe(
+      fs.readFileSync(path.join(outDir2, 'index.json'), 'utf8'),
+    );
+    expect(fs.readFileSync(path.join(outDir1, 'chronicle.json'), 'utf8')).toBe(
+      fs.readFileSync(path.join(outDir2, 'chronicle.json'), 'utf8'),
+    );
+
+    expect(b1.index!.schemaVersion).toBe(SITE_INDEX_SCHEMA_VERSION);
+    expect(b1.chronicle!.entries).toHaveLength(35);
+
+    const hotRanked = sortEventSummaries(b1.index!.events, 'hot');
+    expect(hotRanked.map((e) => e.id)).toEqual([
+      'mao-hunan-famine-gelaohui-1906-1910',
+      'mao-sishu-education-rebellion-1902-1906',
+      'mao-birth-shaoshan-family-1893',
+      'mao-father-conflict-family-labour-1906-1909',
+    ]);
+
+    // Verify exact SDD §2.2 worked table scores, breakdowns, and hotReasons
+    const [r1, r2, r3, r4] = hotRanked;
+    expect(r1!.hotnessScore).toBe(67.71);
+    expect(r1!.hotnessBreakdown).toEqual({
+      controversy: 49.43,
+      drama: 64.42,
+      depth: 80.43,
+      freshness: 99.99,
+    });
+    expect(r1!.hotReasonKind).toBe('drama');
+    expect(r1!.hotReason).toBe('致命基石 · 推翻 -71.2%');
+
+    expect(r2!.hotnessScore).toBe(63.49);
+    expect(r2!.hotnessBreakdown).toEqual({
+      controversy: 55.28,
+      drama: 47.44,
+      depth: 74.55,
+      freshness: 99.97,
+    });
+    expect(r2!.hotReasonKind).toBe('controversy');
+    expect(r2!.hotReason).toBe('高争议 · 4 学派对垒');
+
+    expect(r3!.hotnessScore).toBe(62.72);
+    expect(r3!.hotnessBreakdown).toEqual({
+      controversy: 49.96,
+      drama: 50.21,
+      depth: 75.89,
+      freshness: 99.97,
+    });
+    expect(r3!.hotReasonKind).toBe('controversy');
+    expect(r3!.hotReason).toBe('高争议 · 7 项存疑命题');
+
+    expect(r4!.hotnessScore).toBe(60.27);
+    expect(r4!.hotnessBreakdown).toEqual({
+      controversy: 43.17,
+      drama: 50.85,
+      depth: 74.55,
+      freshness: 99.97,
+    });
+    expect(r4!.hotReasonKind).toBe('drama');
+    expect(r4!.hotReason).toBe('致命基石 · 推翻 -49.5%');
+
+    expect(b1.index!.yearRange).toEqual({ minYear: 1893, maxYear: 1910 });
+  });
+
+  it('validates figures.yaml, curation.yaml, cross-event conflicts, unregistered synthesis, orphan omission, and --preview-manifest', () => {
+    const tmp = makeTempDir('factwiki-corpus-meta-');
+    const dataDir = path.join(tmp, 'events');
+    const outDir = path.join(tmp, 'out');
+    const figuresPath = path.join(tmp, 'figures.yaml');
+    const curationPath = path.join(tmp, 'curation.yaml');
+    const previewManifestPath = path.join(tmp, 'preview-manifest.json');
+
+    const ev1Dir = writeFictionalFixtureEvent(dataDir, 'synthetic-alpha-1906');
+    const ev2Dir = writeFictionalFixtureEvent(dataDir, 'synthetic-beta-1906');
+
+    const patchEventYaml = (
+      dir: string,
+      patch: Record<string, unknown>,
+    ): void => {
+      const y = parseYaml(
+        fs.readFileSync(path.join(dir, 'event.yaml'), 'utf8'),
+      ) as Record<string, unknown>;
+      Object.assign(y, patch);
+      fs.writeFileSync(path.join(dir, 'event.yaml'), stringifyYaml(y), 'utf8');
+    };
+
+    patchEventYaml(ev1Dir, {
+      startYear: 1906,
+      endYear: 1908,
+      figures: [
+        { id: 'fig-lead', name: '传主甲', role: 'protagonist', roleLabel: '主角' },
+        { id: 'fig-unreg', name: '未登记人物', role: 'key_participant' },
+      ],
+    });
+    patchEventYaml(ev2Dir, {
+      startYear: 1906,
+      endYear: 1906,
+      figures: [{ id: 'fig-lead', name: '传主甲', role: 'protagonist' }],
+    });
+
+    // Write valid figures.yaml with 1 registered active figure + 1 orphan figure
+    fs.writeFileSync(
+      figuresPath,
+      stringifyYaml({
+        schemaVersion: '1.0.0',
+        figures: [
+          {
+            id: 'fig-lead',
+            name: '传主甲',
+            aliases: ['字甲'],
+            birthYear: 1880,
+            deathYear: 1950,
+            era: 'modern',
+            domains: ['思想文化'],
+            briefBio: '测试人物小传。',
+          },
+          {
+            id: 'fig-orphan',
+            name: '孤立人物',
+            birthYear: 1870,
+          },
+        ],
+      }),
+      'utf8',
+    );
+
+    // Write valid curation.yaml pinning ev2
+    fs.writeFileSync(
+      curationPath,
+      stringifyYaml({
+        schemaVersion: '1.0.0',
+        featuredEventIds: ['synthetic-beta-1906'],
+        featuredFigureIds: ['fig-lead'],
+      }),
+      'utf8',
+    );
+
+    // Preview manifest has ONLY ev1 matching SHA; ev2 is an unpublished preview draft
+    const sha1 = computeEventContentSha256(ev1Dir);
+    fs.writeFileSync(
+      previewManifestPath,
+      JSON.stringify(
+        {
+          schemaVersion: PUBLISHED_MANIFEST_SCHEMA_VERSION,
+          events: [
+            {
+              eventId: 'synthetic-alpha-1906',
+              batchId: 'batch-prev',
+              approvedAt: '2027-01-01T00:00:00.000Z',
+              contentSha256: sha1,
+              revision: 1,
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+      'utf8',
+    );
+
+    // Auto-discovery picks up sibling figures.yaml & curation.yaml
+    const built = runBuild({
+      dataDir,
+      outDir,
+      previewManifestPath,
+      generatedAt: '2027-01-02T00:00:00.000Z',
+    });
+    expect(built.success).toBe(true);
+    expect(
+      built.validation.corpusMetaValidation.warnings.some(
+        (w) => w.code === 'FIGURE_UNREGISTERED' && w.figureId === 'fig-unreg',
+      ),
+    ).toBe(true);
+    expect(
+      built.validation.corpusMetaValidation.warnings.some(
+        (w) =>
+          w.code === 'ORPHAN_FIGURE_REGISTRY_ENTRY' &&
+          w.figureId === 'fig-orphan',
+      ),
+    ).toBe(true);
+
+    // Orphan figure must NOT appear in index.json; unregistered figure IS synthesized
+    const parsedIndex = CompiledSiteIndexSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(outDir, 'index.json'), 'utf8')),
+    );
+    expect(parsedIndex.stats.totalFigures).toBe(2);
+    expect(parsedIndex.figures.map((f) => f.id)).toEqual([
+      'fig-lead',
+      'fig-unreg',
+    ]);
+    expect(parsedIndex.figures[0]?.isRegistered).toBe(true);
+    expect(parsedIndex.figures[0]?.featured).toBe(true);
+    expect(parsedIndex.figures[1]?.isRegistered).toBe(false);
+
+    // Check preview draft flags & featured reason
+    const ev1Summary = parsedIndex.events.find(
+      (e) => e.id === 'synthetic-alpha-1906',
+    )!;
+    const ev2Summary = parsedIndex.events.find(
+      (e) => e.id === 'synthetic-beta-1906',
+    )!;
+    expect(ev1Summary.isPreviewDraft).toBe(false);
+    expect(ev1Summary.publishedAt).toBe('2027-01-01T00:00:00.000Z');
+    expect(ev2Summary.isPreviewDraft).toBe(true);
+    expect(ev2Summary.publishedAt).toBeUndefined();
+    expect(ev2Summary.featured).toBe(true);
+    expect(ev2Summary.hotReasonKind).toBe('featured');
+    expect(ev2Summary.hotReason).toBe('编辑精选');
+
+    // Chronicle inherits figureIds when omitted
+    const parsedChronicle = CompiledChronicleSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(outDir, 'chronicle.json'), 'utf8')),
+    );
+    expect(parsedChronicle.entries.every((e) => e.figuresInherited)).toBe(true);
+
+    // Future date clamps ageDays to 0 (freshness = 100)
+    const futureBuild = runBuild({
+      dataDir,
+      outDir,
+      previewManifestPath,
+      generatedAt: '2026-01-01T00:00:00.000Z',
+    });
+    expect(
+      futureBuild.index!.events.find((e) => e.id === 'synthetic-alpha-1906')!
+        .hotnessBreakdown.freshness,
+    ).toBe(100);
+
+    // Explicit missing --figures / --curation fails
+    const missingExplicit = runValidate({
+      dataDir,
+      figuresPath: path.join(tmp, 'nope-figures.yaml'),
+      curationPath: path.join(tmp, 'nope-curation.yaml'),
+    });
+    expect(missingExplicit.valid).toBe(false);
+    expect(
+      missingExplicit.corpusMetaValidation.errors.map((e) => e.code),
+    ).toEqual(
+      expect.arrayContaining([
+        'FIGURES_FILE_NOT_FOUND',
+        'CURATION_FILE_NOT_FOUND',
+      ]),
+    );
+
+    // FIGURE_NAME_CONFLICT (event vs figures.yaml & event vs event)
+    patchEventYaml(ev2Dir, {
+      figures: [{ id: 'fig-lead', name: '传主冲突名', role: 'protagonist' }],
+    });
+    const conflictVal = runValidate({ dataDir, figuresPath, curationPath });
+    expect(conflictVal.valid).toBe(false);
+    expect(
+      conflictVal.corpusMetaValidation.errors.some(
+        (e) => e.code === 'FIGURE_NAME_CONFLICT',
+      ),
+    ).toBe(true);
+
+    // Fix name conflict, test TIMELINE_UNKNOWN_FIGURE_REF and TIMELINE_UNPARSEABLE_YEAR
+    patchEventYaml(ev2Dir, {
+      figures: [{ id: 'fig-lead', name: '传主甲', role: 'protagonist' }],
+    });
+    const tlYaml = parseYaml(
+      fs.readFileSync(path.join(ev2Dir, 'timeline.yaml'), 'utf8'),
+    ) as { timeline: Array<Record<string, unknown>> };
+    tlYaml.timeline[0]!['figureIds'] = ['fig-not-in-event'];
+    tlYaml.timeline[0]!['sortKey'] = 'undated-node';
+    fs.writeFileSync(
+      path.join(ev2Dir, 'timeline.yaml'),
+      stringifyYaml(tlYaml),
+      'utf8',
+    );
+    const tlBadVal = runValidate({ dataDir, figuresPath, curationPath });
+    expect(tlBadVal.valid).toBe(false);
+    expect(
+      tlBadVal.corpusMetaValidation.errors.map((e) => e.code),
+    ).toEqual(
+      expect.arrayContaining([
+        'TIMELINE_UNKNOWN_FIGURE_REF',
+        'TIMELINE_UNPARSEABLE_YEAR',
+      ]),
+    );
+
+    // CURATION_UNKNOWN_EVENT_REF & CURATION_UNKNOWN_FIGURE_REF (orphan figure)
+    fs.writeFileSync(
+      curationPath,
+      stringifyYaml({
+        schemaVersion: '1.0.0',
+        featuredEventIds: ['missing-event-id'],
+        featuredFigureIds: ['fig-orphan'],
+      }),
+      'utf8',
+    );
+    const curBadVal = runValidate({ dataDir, figuresPath, curationPath });
+    expect(curBadVal.valid).toBe(false);
+    expect(
+      curBadVal.corpusMetaValidation.errors.map((e) => e.code),
+    ).toEqual(
+      expect.arrayContaining([
+        'CURATION_UNKNOWN_EVENT_REF',
+        'CURATION_UNKNOWN_FIGURE_REF',
+      ]),
+    );
+
+    // --manifest and --preview-manifest mutually exclusive
+    expect(() =>
+      runBuild({
+        dataDir,
+        outDir,
+        manifestPath: previewManifestPath,
+        previewManifestPath,
+      }),
+    ).toThrow(/mutually exclusive|both/i);
   });
 });

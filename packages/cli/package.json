@@ -10,7 +10,7 @@
   },
   "scripts": {
     "validate": "tsx src/cli.ts validate",
-    "build:data": "tsx src/cli.ts build",
+    "build:data": "tsx src/cli.ts build --manifest data/published-manifest.json",
     "diff": "tsx src/cli.ts diff",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

@@ -10,28 +10,42 @@ function printUsage(): void {
   console.log(`FactWiki CLI — Epistemic Truth Maintenance & Corpus Compiler
 
 Usage:
-  factwiki validate [--data-dir <dir>] [--manifest <path>] [--allow-empty] [--require-non-empty]
-  factwiki build [--data-dir <dir>] [--out-dir <dir>] [--manifest <path>]
+  factwiki validate [--data-dir <dir>] [--manifest <path>] [--figures <path>] [--curation <path>] [--allow-empty] [--require-non-empty]
+  factwiki build [--data-dir <dir>] [--out-dir <dir>] [--manifest <path> | --preview-manifest <path>] [--figures <path>] [--curation <path>] [--generated-at <iso>]
   factwiki diff [<base-dir-or-ref>] [<head-dir-or-ref>] [--base <dir-or-ref>] [--head <dir-or-ref>] [--output <file>] [--json]
 
 Defaults:
   --data-dir  <repoRoot>/data/events
   --out-dir   <repoRoot>/apps/web/public/data
   --manifest  (optional; omitted for private staging directories)
+  --figures   (optional; auto-discovers <dataDir>/../figures.yaml if present)
+  --curation  (optional; auto-discovers <dataDir>/../curation.yaml if present)
   diff base   origin/main (fallback: HEAD)
   diff head   <repoRoot>/data/events
 `);
 }
 
-function resolveCliPath(rawPath: string, preferExisting = true): string {
+function resolveCliPath(
+  rawPath: string,
+  preferExisting = true,
+  repoRoot?: string,
+): string {
   if (path.isAbsolute(rawPath)) {
     return rawPath;
   }
   const fromCwd = path.resolve(process.cwd(), rawPath);
-  if (preferExisting && !fs.existsSync(fromCwd) && process.env.INIT_CWD) {
-    const fromInitCwd = path.resolve(process.env.INIT_CWD, rawPath);
-    if (fs.existsSync(fromInitCwd)) {
-      return fromInitCwd;
+  if (preferExisting && !fs.existsSync(fromCwd)) {
+    if (process.env.INIT_CWD) {
+      const fromInitCwd = path.resolve(process.env.INIT_CWD, rawPath);
+      if (fs.existsSync(fromInitCwd)) {
+        return fromInitCwd;
+      }
+    }
+    if (repoRoot) {
+      const fromRepoRoot = path.resolve(repoRoot, rawPath);
+      if (fs.existsSync(fromRepoRoot)) {
+        return fromRepoRoot;
+      }
     }
   }
   return fromCwd;
@@ -101,7 +115,7 @@ function main(): void {
   }
   const dataDir =
     typeof dataDirFlag === 'string'
-      ? resolveCliPath(dataDirFlag, true)
+      ? resolveCliPath(dataDirFlag, true, repoRoot)
       : defaultDataDir;
 
   const outDirFlag = flags['out-dir'];
@@ -111,7 +125,7 @@ function main(): void {
   }
   const outDir =
     typeof outDirFlag === 'string'
-      ? resolveCliPath(outDirFlag, false)
+      ? resolveCliPath(outDirFlag, false, repoRoot)
       : defaultOutDir;
 
   const manifestFlag = flags['manifest'];
@@ -121,8 +135,50 @@ function main(): void {
   }
   const manifestPath =
     typeof manifestFlag === 'string'
-      ? resolveCliPath(manifestFlag, true)
+      ? resolveCliPath(manifestFlag, true, repoRoot)
       : undefined;
+
+  const previewManifestFlag = flags['preview-manifest'];
+  if (previewManifestFlag === true) {
+    console.error(
+      'FactWiki CLI Error: --preview-manifest requires a file path',
+    );
+    process.exit(1);
+  }
+  const previewManifestPath =
+    typeof previewManifestFlag === 'string'
+      ? resolveCliPath(previewManifestFlag, true, repoRoot)
+      : undefined;
+
+  const figuresFlag = flags['figures'];
+  if (figuresFlag === true) {
+    console.error('FactWiki CLI Error: --figures requires a file path');
+    process.exit(1);
+  }
+  const figuresPath =
+    typeof figuresFlag === 'string'
+      ? resolveCliPath(figuresFlag, true, repoRoot)
+      : undefined;
+
+  const curationFlag = flags['curation'];
+  if (curationFlag === true) {
+    console.error('FactWiki CLI Error: --curation requires a file path');
+    process.exit(1);
+  }
+  const curationPath =
+    typeof curationFlag === 'string'
+      ? resolveCliPath(curationFlag, true, repoRoot)
+      : undefined;
+
+  const generatedAtFlag = flags['generated-at'];
+  if (generatedAtFlag === true) {
+    console.error(
+      'FactWiki CLI Error: --generated-at requires an ISO-8601 timestamp',
+    );
+    process.exit(1);
+  }
+  const generatedAt =
+    typeof generatedAtFlag === 'string' ? generatedAtFlag : undefined;
 
   try {
     if (command === 'validate') {
@@ -130,16 +186,20 @@ function main(): void {
         dataDir,
         allowEmpty: flags['require-non-empty'] === true ? false : true,
         manifestPath,
+        figuresPath,
+        curationPath,
       });
       for (const line of result.summaryLines) {
         console.log(line);
       }
       if (!result.valid) {
         const manifestErrCount = result.manifestValidation?.errors.length ?? 0;
+        const metaErrCount = result.corpusMetaValidation.errors.length;
         console.error(
           `\nValidation FAILED (${result.loadFailures.length} schema failure(s), ` +
             `${result.results.reduce((s, r) => s + r.errors.length, 0)} graph/impact error(s), ` +
-            `${manifestErrCount} manifest error(s)).`,
+            `${manifestErrCount} manifest error(s), ` +
+            `${metaErrCount} corpus-meta error(s)).`,
         );
         process.exit(1);
       }
@@ -152,7 +212,21 @@ function main(): void {
     }
 
     if (command === 'build') {
-      const result = runBuild({ dataDir, outDir, manifestPath });
+      if (manifestPath && previewManifestPath) {
+        console.error(
+          'FactWiki CLI Error: --manifest and --preview-manifest are mutually exclusive',
+        );
+        process.exit(1);
+      }
+      const result = runBuild({
+        dataDir,
+        outDir,
+        manifestPath,
+        previewManifestPath,
+        figuresPath,
+        curationPath,
+        generatedAt,
+      });
       for (const line of result.validation.summaryLines) {
         console.log(line);
       }
@@ -162,7 +236,8 @@ function main(): void {
       }
       console.log(
         `\nBuild SUCCEEDED: compiled ${result.events.length} event(s) into ${outDir} ` +
-          `(${result.writtenFiles.length} JSON files, ${result.index.stats.totalKeystones} keystone evidence item(s)).`,
+          `(${result.writtenFiles.length} JSON files, ${result.index.stats.totalKeystones} keystone evidence item(s), ` +
+          `${result.index.stats.totalFigures} figure(s), ${result.chronicle?.entries.length ?? 0} chronicle entry(ies)).`,
       );
       process.exit(0);
     }
