@@ -1,0 +1,282 @@
+sources:
+  - id: src-mh06-zhang-memorial-1907
+    title: 湖广总督张之洞等奏报浏阳醴陵二县办理清乡完竣折
+    author: 张之洞、岑春蓂
+    year: "1907"
+    tier: primary
+    archiveOrCitation: 光绪三十三年四月十三日（1907年5月24日）奏，五月初二日奉朱批；维基文库转录本（页面未注明底本，疑据《辛亥革命前十年间民变档案史料》一类现代排印汇编转录，原始馆藏一史馆档号待核；另可参《申报》1907年6月24日“浏醴一邑编查保甲办理清乡业已据报完竣”作独立旁证）。
+    reliability: 0.79
+    biasNote: 清廷督抚于镇压萍浏醴起义后的报捷善后奏折，称起义者为“会匪”，突出官军与团绅“清乡”功绩及抚恤措施；对捕杀总数与株连平民情状偏向轻描淡写，且将正法监禁细目归入“另折奏报”。因系底本不明的维基文库转录本，存在“测阳”（浏阳）、“姜守且”（姜守旦）、“共薯八十八小团”等录字误植，故可靠性适当下调。
+    url: https://zh.wikisource.org/wiki/%E6%B9%96%E5%BB%A3%E7%B8%BD%E7%9D%A3%E5%BC%B5%E4%B9%8B%E6%B4%9E%E7%AD%89%E5%A5%8F%E5%A0%B1%E7%80%8F%E9%99%BD%E9%86%B4%E9%99%B5%E4%BA%8C%E7%B8%A3%E8%BE%A6%E7%90%86%E6%B8%85%E9%84%89%E5%AE%8C%E7%AB%A3%E6%91%BA
+    excerpt: 陸續共獲匪目匪黨五百餘名，均解交瀏、醴、平〔萍〕三縣，會同委員審明，分別正法監禁。經臣等另折奏報。
+
+  - id: src-mh06-dezong-shilu-1906
+    title: 大清德宗景皇帝实录（光绪三十二年湘灾与萍浏醴起义诸卷）
+    author: 清实录馆官修
+    year: "1922"
+    tier: contemporary
+    archiveOrCitation: 《进实录表》署宣统十三年十二月（1922年进呈）；所引为卷558（光绪三十二年四月丁巳、壬戌）、卷559（闰四月丙子、丙戌、丁亥）、卷560（五月庚子、庚戌、甲寅）、卷565（十月戊子、己丑）、卷566（十一月丙申、丁未）、卷567（十一月丁巳），记事涵盖1906年5月至1907年1月（维基文库整理本，待与中华书局影印本逐字校勘）。
+    reliability: 0.84
+    biasNote: 清亡后据军机处电寄、摺包、现月档辑录成书，于1922年进呈，按史鉴规范列为同时代官修记述（contemporary），干支纪日高度可靠；但完全站在清廷维稳立场，定性会党为“逆匪／会匪”，且系事后编纂节录，非督抚原电全本，网络转录本偶有造字缺损（如卷560“抢案〔叠〕出”作缺损字）。
+    url: https://zh.wikisource.org/wiki/%E5%BE%B7%E5%AE%97%E6%99%AF%E7%9A%87%E5%B8%9D%E5%AF%A6%E9%8C%84/%E5%8D%B7565
+    excerpt: 该匪已在萍乡上栗市聚集抢劫。结党至三千余人。势甚浩大。……著端方、张之洞、岑春蓂、迅派得力营队。飞驰会剿。
+
+  - id: src-mh06-xuantong-flood-1909
+    title: 大清宣统政纪（宣统元年水灾及二年春禁米诸卷）
+    author: 逊清实录馆臣纂修（七十卷本）
+    year: "1909—1910（民国年间追纂）"
+    tier: contemporary
+    archiveOrCitation: 七十卷本（维基文库整理本；卷次与1934年辽海书社影印四十三卷本不同；通行影印本为中华书局《清实录》附录本，底本北京大学藏本）。卷14（宣统元年五月丙子，1909-07-15）、卷16（六月乙未，1909-08-03）、卷20（八月甲辰，1909-10-11）、卷31（宣统二年二月丙子，1910-03-12）。
+    reliability: 0.84
+    biasNote: 清亡后逊清史臣据军机处电寄、摺包、现月档追纂的实录体官书，非宣统朝当时成书；按规范仍列 contemporary。保留了朝廷劝谕湘省毋阻粮出境以救鄂灾（卷20），以及岑春蓂奏请对洋商购运米石照约禁运、鄂省采运限数（卷31）的官方文书脉络，按谕旨发出日编排、纪日准确；但受限于官书节录体例，未完整收录地方绅商争执细节，网络点校本偶见标点或个别字误。
+    url: https://zh.wikisource.org/wiki/%E5%AE%A3%E7%B5%B1%E6%94%BF%E7%B4%80/%E5%8D%B716
+    excerpt: 澧州安乡等州县灾情。较上年为重。常德岳州所属各厅县。同时被灾。秋收无望。必须筹放赈济等语。
+
+  - id: src-mh06-xuantong-riot-1910
+    title: 大清宣统政纪·卷三十三至三十四（长沙抢米风潮爆发与易抚）
+    author: 逊清实录馆臣纂修（七十卷本）
+    year: "1910（民国年间追纂）"
+    tier: contemporary
+    archiveOrCitation: 七十卷本（维基文库整理本；卷次与1934年辽海书社影印四十三卷本不同；通行影印本为中华书局《清实录》附录本，底本北京大学藏本）。卷33（宣统二年三月庚戌、辛亥、壬子、戊午，1910-04-15至04-23）、卷34（四月庚辰、壬午，1910-05-15至05-17）。
+    reliability: 0.85
+    biasNote: 清亡后逊清史臣据军机处电寄、摺包、现月档追纂的实录体官书，非宣统朝当时成书；按规范仍列 contemporary。逐日节录清廷对岑春蓂、瑞澂、杨文鼎、张人骏、陈夔龙的往来电旨与奏报摘要，但将参与民众统称为“痞徒”“乱民”。死伤数字方面，官方电奏“击毙数名”偏低；《时报》稿载相验数为死十人、伤二十八人；“数十”一档见于《申报》4月30日京报访函（“顿毙数十命”）及5月12日《湘难竹枝词》自注（“院坪枪毙饥民不下数十人”，属文苑传闻）。
+    url: https://zh.wikisource.org/wiki/%E5%AE%A3%E7%B5%B1%E6%94%BF%E7%B4%80/%E5%8D%B733
+    excerpt: 湖南省城米价陡涨。有痞徒煽惑贫民。聚衆滋扰殴伤官长。打毁衙署。并烧毁教堂。……岑春蓂办事失当。昨已有旨交部议处。著先行开缺。听候查办。湖南巡抚著杨文鼎暂行署理。
+
+  - id: src-mh06-xuantong-punish-1910
+    title: 大清宣统政纪·卷三十五（清廷惩办湘省官绅与申饬咨议局）
+    author: 逊清实录馆臣纂修（七十卷本）
+    year: "1910（民国年间追纂）"
+    tier: contemporary
+    archiveOrCitation: 七十卷本（维基文库整理本；卷次与1934年辽海书社影印四十三卷本不同；通行影印本为中华书局《清实录》附录本，底本北京大学藏本）。卷35（宣统二年四月壬辰、己亥、庚子，1910-05-27至06-04），含瑞澂特参绅士折、瑞澂杨文鼎会参文武官折及申饬湖南咨议局议长谭延闿电旨。
+    reliability: 0.85
+    biasNote: 清亡后逊清史臣据军机处电寄、摺包、现月档追纂的实录体官书，非宣统朝当时成书；按规范仍列 contemporary。完整记录清廷采纳瑞澂查办意见对岑春蓂、庄赓良、赖承裕及王先谦、孔宪教、叶德辉、杨巩的处分，以及对谭延闿的抗议驳斥；需注意瑞澂查办带有中央与督抚维护官权、压制地方绅权与咨议局扩权的政治倾向（当时谭延闿即指其“分罪士绅为岑抚曲脱”）。
+    url: https://zh.wikisource.org/wiki/%E5%AE%A3%E7%B5%B1%E6%94%BF%E7%B4%80/%E5%8D%B735
+    excerpt: 湘绅王先谦、首先梗议。……叶德辉当米贵时。积谷万余石。不肯减价售出。实属为富不仁等语。……寻吏部议上。得旨、开缺湖南巡抚岑春蓂、开缺湖南布政使庄赓良、均著照部议革职。
+
+  - id: src-mh06-xuantong-aftermath-1910
+    title: 大清宣统政纪·卷三十六至三十九（赔款借债、清乡平粜、常德水灾与财政积亏）
+    author: 逊清实录馆臣纂修（七十卷本）
+    year: "1910（民国年间追纂）"
+    tier: contemporary
+    archiveOrCitation: 七十卷本（维基文库整理本；卷次与1934年辽海书社影印四十三卷本不同；通行影印本为中华书局《清实录》附录本，底本北京大学藏本）。卷36（宣统二年五月，含瑞澂杨文鼎电奏常德滨河水灾赏帑银二万两，及五月壬戌 1910-06-26 赔款借款电奏）、卷38（七月乙巳 1910-08-08 瑞澂清乡折；七月丙辰 1910-08-19 杨文鼎奏平粜与常德大水）、卷39（七月丁卯 1910-08-30 湘省财政积亏与宣统三年预算奏）。
+    reliability: 0.83
+    biasNote: 清亡后逊清史臣追纂的实录体官书，非宣统朝当时成书；按规范仍列 contemporary。收录杨文鼎等关于电请向大清银行息借银120万两筹赔、湘潭株州分扎清乡与平粜、五月常德水灾及湘省历年财政积亏近300万两的奏报；惟地方督抚奏报财亏（卷39系宣统三年预算与宪政筹备折，未论米价与平粜）带有争取缓办宪政与减免协饷的动机。
+    url: https://zh.wikisource.org/wiki/%E5%AE%A3%E7%B5%B1%E6%94%BF%E7%B4%80/%E5%8D%B739
+    excerpt: 查湘省历年积亏几三百万两。由光绪三十一年起。赈粜米捐衡宝配销拨为赎路之费。岁入骤短银四五十万两。……今米捐改拨铜圆停铸少银四十余万两。
+
+  - id: src-mh06-shenbao-1906
+    title: 《申报》1906—1907年湘灾、易俗河案与萍浏醴起义报道汇编
+    author: 申报馆
+    year: "1906"
+    tier: contemporary
+    archiveOrCitation: 上海《申报》1906年5月15日（光绪三十二年四月廿二日）、6月6日、8日、12日、24日（湘潭易俗河抢米与会匪案）、12月16日、12月20日（十一月初五日）、12月24日（十一月初九日）、1907年1月12日（十一月廿八日）、2月20日（录调补贵州巡抚、湖南巡抚庞鸿书会同湖广总督张之洞《汇保湘省拿办会匪出力文武员弁分别异常寻常请奖折》，光绪三十二年所奏）、6月24日（浏醴清乡完竣旁证）；据维基文库 OCR 整理本（来源 shenbao-txt，未经逐字对照原件全校，具体版次待复核影印本）。
+    reliability: 0.78
+    biasNote: 当期商业大报之即时电讯与访函，反映1906年湘潭水灾、易俗河抢米与会匪案、鄂军赴湘、湘潭获散放飘布者及刘道一正法等社会现场信息；但报道立基于士绅与商界视角，对起义人数与传闻难以逐一核实，且维基文库 OCR 文本存在少量缺辨字。
+    url: https://zh.wikisource.org/wiki/%E7%94%B3%E5%A0%B1/1906/05/15
+    excerpt: 湖南此次大水自來所無灾蔓四府……長沙下游之迥水灣一處自發水後至十一日止救生船撈起浮屍已有九百六十一具……湘潭水災撫憲已給發洋銀五百元米二十石同知劉豫侯馳往振濟。
+
+  - id: src-mh06-shenbao-1910-mar
+    title: 《申报》1910年3月28日湘潭米荒与“排家坐食”报道
+    author: 申报馆
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: 上海《申报》1910年3月28日（宣统二年二月十八日）第一张后幅第三版《湘省米荒补救办法》；据影印原图核对并对照维基文库 OCR 整理本（OCR 标题“救”误作“教”）。
+    reliability: 0.78
+    biasNote: 刊发于长沙抢米风潮爆发前约两周的地方通讯，记录湘潭贫民向富户“排家坐食”及县署弹压、议设平粜局之情状，极具县域背景价值；但仍属士绅与商报视角，且仅及湘潭县域，未指涉韶山冲具体乡庄或农户，不得直接充当毛家个案之强证。该报对1910年湘省米荒的报道亦带有立宪派舆论倾向（李细珠2010）。
+    url: https://zh.wikisource.org/wiki/%E7%94%B3%E5%A0%B1/1910/03/28
+    excerpt: 湘潭縣近因米荒貧民聚衆率帶男婦大小分向各富戶排家坐食……比經禀報縣尊一面派差彈壓……聞已議就縣城及各鄉團分設平糶局。
+
+  - id: src-mh06-shenbao-1910-apr
+    title: 《申报》1910年4月长沙抢米风潮连续报道
+    author: 申报馆
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: 上海《申报》1910年4月17日、20日、21日、22日、23日、24日、25日、26日（第一张第五版）、27日（第一张第三、四版）、29日（第一张第四版）、30日（第一张第四版）；据维基文库 OCR 整理本并参核部分影印版次（4月21日 IA 编号 shenbao-1910.04-102 原图未逐图核；4月24日“碧湘街”OCR 作“磐湘街”）。
+    reliability: 0.8
+    biasNote: 同时代最具时效性的连续报道，保留了岑春蓂通电、庄赓良“署院庄”示谕、商务总会广告、米价每石十千上谕专电及《字林西报》转译电讯；但因事发初期湘鄂电线中断，夹杂大量误传（如误报岑春蓂遇难、汪凤瀛死亡、任修本溺毙）及派系访函。另须注意该报借风潮鼓吹速开国会，官绅是非评价带有立宪派取向（李细珠2010），必须与官书及其他来源交叉对读。
+    url: https://zh.wikisource.org/wiki/%E7%94%B3%E5%A0%B1/1910/04/26
+    excerpt: 初五日署院莊示諭……照得今日受傷斃命人民每名發給卹銀二百兩其受傷之人每名發給醫藥銀四十兩……商務總會示云今日變故忽起實因榖貴米荒亦因處置失〔宜〕彈壓竟至開槍。
+
+  - id: src-mh06-shenbao-1910-may
+    title: 《申报》1910年5月湘省善后与湘潭乡情报道
+    author: 申报馆
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: 上海《申报》1910年5月1日（宣统二年三月廿二日）、5月3日（“关于湘乱善后之近报”，含长江五省提督程从周（曾统带炮队赴省镇摄）与汉阳镇张镇军会晤时所述一妇人投水与死伤、及杨文鼎抵湘消息）、5月5日（三月廿六日）、5月10日（长沙访函，湘潭揭帖与四乡抢米）、5月12日（四月初四日，第一张后幅第二版）；据维基文库 OCR 整理本并参核5月10日、12日影印原图。注：5月10日与5月12日同出“长沙访函”汇编，系先后续报，非互相独立来源。
+    reliability: 0.78
+    biasNote: 补充了长沙风潮平息后的大规模缉捕、外舰集结湘江、长江五省提督程从周与汉阳镇张镇军会晤时所述起因及湘潭四乡抢米与巡防队下乡正法的基层记载；该报借风潮鼓吹速开国会，官绅是非评价带有立宪派取向（李细珠2010）。湘潭报道仍属地方通讯转述，未交代具体乡名或涉案农户，且 OCR 本含少量疑字（如5月3日“投水自滋”）。
+    url: https://zh.wikisource.org/wiki/%E7%94%B3%E5%A0%B1/1910/05/12
+    excerpt: 湘潭縣前有匪徒徧出揭帖約期起事届期幸屬安靜惟四鄉搶米時有所聞經巡防隊赴鄉拿獲搶犯一名解縣正法而搶米之風卽已稍息。
+
+  - id: src-mh06-shenbao-1910-huashi
+    title: 《申报》1910年6—7月湘潭县花石会众起事连续报道
+    author: 申报馆
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: 上海《申报》1910年6月6日第一张第四版专电、6月13日第一张第三版《湘潭又有匪徒起事》、6月26日第一张后幅第二版《湘潭匪乱之供状》（同日另载《黄自元愿以一人受祸》，涉及湘绅电请易抚署名与王先谦否认“梗议”）、7月8日后幅第二版；已逐字对照影印原图核对并参核维基文库转录本。注：6月26日文末“三月初三夜”系原报排印误，当作五月初三。
+    reliability: 0.76
+    biasNote: 记载宣统二年四月二十二至二十四日（1910-05-30至06-01）湘潭距城一百二十里之花石神拳会众起事的稀缺同时代报道，为评估斯诺“P'ang the Millstone-maker”案之候选比定提供重要线索；惟属官府缉捕与商业报刊访函视角，且后续未见首领就擒或庞／彭姓记载，与斯诺文本存在六处关键不合，不可径作定案。
+    url: https://zh.wikisource.org/wiki/%E7%94%B3%E5%A0%B1/1910/06/06
+    excerpt: 湘潭縣花石土匪滋事與常備軍接仗官軍退敗今日加派巡防隊由省往援。
+
+  - id: src-mh06-dongfang-zazhi-1910
+    title: 《东方杂志》第七年第四、五期（1910年长沙抢米风潮记述与会奏折）
+    author: 商务印书馆（东方杂志社）
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: 上海：商务印书馆，1910年（IA 标识 dongfangzazhi-1910.06.02、dongfangzazhi-1910.07.01）。第七年第四期（宣统二年四月廿五日，1910-06-02）“记载第一·中国大事记”三月初四日条（第52—53页）；第七年第五期（宣统二年五月廿五日，1910-07-01）《湖南省城乱事余记》（转《时报》湘中来稿，第15—23页，结论第21—23页，第23页起另附“又一稿”），及同期“文件”栏所录《署湖广总督瑞澂暂署湖南巡抚杨文鼎会奏遵查湘省痞徒扰乱地方文武各官办理不善情形分别参办折》（第66—70页）。
+    reliability: 0.81
+    biasNote: 清末最具影响力的当期综合期刊，非后出回忆；既收官方参办会奏折，又转刊《时报》湘中来稿，对约章二十一日宣禁期、米价实数、应急平粜降价过程及长善两县相验死伤数保留了重要细节。需注意《时报》稿带有立宪派评论与批判地方官之色彩，部分传闻（如“百钱吃茶”）明确以“相传”出之。
+    excerpt: 仍遵照新定約章以出示後二十一日。即二月二十八日爲實行禁止之期……其緣因說者不一。而以米價驟增。羣向米肆詰問……強搶米肆之說爲近是。
+
+  - id: src-mh06-frus-1910
+    title: "Papers Relating to the Foreign Relations of the United States, 1910（第36章：长沙风潮外交档案）"
+    author: United States Department of State（美国国务院）
+    year: "1910"
+    tier: contemporary
+    archiveOrCitation: "FRUS 1910, China, Chapter 36 (\"Riots at Chang-Sha and claims arising therefrom\"), Documents 337–352；含 d337（Fletcher 1910-04-15 电）、d344（China Tribune 4月22日电及附件5 Japan Daily Mail 4月30日转述杨文鼎通电）、d346（Calhoun 附信及5月27日、31日上谕英译）、d347（Calhoun 1910-06-16 函及转 NCDN \"Analysis of the Riots\"，附件题头作1910-05-05长沙通讯，Calhoun 函称5月13日刊）。"
+    reliability: 0.8
+    biasNote: 外国外交官与外侨视角之同时代外交文献集，可与清廷官书及中文报刊形成独立互证。需注意其中所附 NCDN、Japan Daily Mail（JDM）、China Tribune 均经 FRUS 转载；《北华捷报》（NCH）1910年4—8月原报在 Internet Archive 缺失未目验；JDM 所述杨文鼎通电属二手转述，清廷地方官有将责任推给拳会与外来者的诿过动机。
+    url: https://history.state.gov/historicaldocuments/frus1910/d347
+    excerpt: "It was first the outbreak of a hungry mob, which subsequently became an organized attack upon foreign property."
+
+  - id: src-mh06-snow-red-star-1937
+    title: "Red Star Over China（《红星照耀中国》）"
+    author: "埃德加·斯诺（Edgar Snow）；毛泽东1936年陕北保安口述，吴亮平（后改名吴黎平）翻译"
+    year: "1937"
+    tier: oral
+    archiveOrCitation: "初版 London: Victor Gollancz, 1937（US ed. New York: Random House, 1938）；本条目所引页码均据 The Modern Library 1944年印本（New York: The Modern Library, Copyright 1938, 1944；斯诺1944年序称除少量删节与时态改动外保留原文；IA dli.ernet.237507，元数据误标1938；另参核 in.ernet.dli.2015.52426；注意 Gollancz 1937 与 Random House 1938 分页不同）。Part Four, Ch. 1 \"Childhood\", pp. 121–134（所引 pp. 129–132）；并与1968年纽约 Grove Press 修订增订本及书末 Biographical Notes 对照。"
+    reliability: 0.65
+    url: https://archive.org/details/dli.ernet.237507
+    biasNote: "1936年夏秋毛泽东在陕北保安口述、经译员吴亮平口译及斯诺英文整理而成，距1906—1910年已隔约26年。作为研究毛泽东早年唯一自述极具价值，但兼具多重过滤：一为已居中共领袖地位者的后见之明重构与革命叙事选择；二为方言音译（如“Chang”比定庄赓良、“P'ang”与“Liu Shan”）与记忆时间压缩误差；三为整理编辑重排——斯诺1968年版 Biographical Notes 明言访谈存在大量倒叙与插叙（'many flashbacks and flash-forwards'），其本人对笔记作了广泛重组（'extensive reorganization of my notes'），毛泽东亦曾审改、重排并增删（'corrected, reorganized, and amplified or condensed'）。"
+    excerpt: >-
+      ① "At this time an incident occurred in Hunan which influenced my whole life."（p. 129）
+      ② "The leader of the rebels was called P'ang the Millstone-maker. ... In the eyes of the students, however, he was a hero, for all sympathized with the revolt."（p. 130）
+      ③ "My father was a rice merchant ... One of his [my father's] consignments was seized by the poor villagers and his wrath was boundless. I did not sympathize with him. At the same time I thought the villagers' method was wrong also."（p. 130）
+
+  - id: src-mh06-snow-zh-translations
+    title: 《毛泽东自传》与《西行漫记》早期及通行中译本
+    author: 汪衡（译）、复社（合译）、董乐山（译）
+    year: "1937"
+    tier: oral
+    archiveOrCitation: 汪衡译《毛泽东自传》，上海：文摘社（文摘社小丛书），黎明书局经售，1937年，译自 Asia 月刊1937年连载（周民校；据《申报》1937-11-01 出版广告核实）；复社合译《西行漫记》，上海：复社，1938年；董乐山译《西行漫记》，北京：三联书店，1979年（据伦敦 Gollancz 1937 年版译出，P'ang（彭铁匠）段在 p. 111）。
+    reliability: 0.58
+    biasNote: 均系由斯诺英文文本转译回中文的二次转述，本身不构成独立于1936年口述的新事实来源。需特别注意：汪衡本底本为《亚细亚》（Asia）月刊1937年连载而非单行本，其译名歧异须先核连载原文措辞才能归因于翻译；汪衡本“磨刀石彭”、复社本“彭铁匠／浏山”尚待目验原书。另萧三1949即写作“铁匠”，后为地方纪念叙事沿用；毛原话所操湘语词已不可考，与斯诺英文本之歧异不宜径称“误传”。
+
+  - id: src-mh06-mao-nianpu-1993
+    title: "《毛泽东年谱（1893—1949）》（上卷）"
+    author: "中共中央文献研究室编（逄先知主编）"
+    year: "1993"
+    tier: secondary
+    archiveOrCitation: "北京：人民出版社、中央文献出版社，1993年12月初版；中央文献出版社，2002年修订本；2013年12月修订本（ISBN 978-7-5073-3957-4；另2023年12月出版增补修订的9卷本《毛泽东年谱》，条目文字异同待核）。本条目未目验纸本，具体页码待对照实体印本复核。"
+    reliability: 0.78
+    biasNote: 官方编年体传记，能调阅党史征集与地方走访资料，带有官方传记叙事框架。本条目尚未目验1906—1910年条纸本原文，暂仅用于佐证毛泽东1910年秋入读湘乡东山高等小学堂之系年，不对该书是否记载韶山 P'ang 案、毛家运米被劫或具体行文作未核断言。
+
+  - id: src-mh06-xiaosan-1949
+    title: "《毛泽东同志的青少年时代》"
+    author: "萧三编述"
+    year: "1949"
+    tier: secondary
+    archiveOrCitation: "萧三编述，人民出版社出版、华东人民出版社重印，1951年11月上海重印第9版（1949年8月上海重印1版；1949年初版出版者待核书目，暂不采用），书号京0068(18—5)；〈作者的话〉落款1949年3月；初稿连载于晋察冀《时代青年》，另有《人民日报》1947年1月连载本；参 IA dbzjue168_hotmail_1949（不挂公开外链），本条目涉及章页待核实体印本。"
+    reliability: 0.56
+    biasNote: 早期党史与革命宣传系传记，大量转述斯诺记录并具鲜明革命颂扬与阶级启蒙视角；其中称长沙风潮为“影响了他一生的事件”，将一连串后续事件称作“非常深的印象”，称 P'ang 案首领为“铁匠”，述及“吃大户”形态但未见毛父谷米被劫。
+
+  - id: src-mh06-li-rui-1957
+    title: "《毛泽东同志的初期革命活动》（1980年修订本更名《毛泽东的早期革命活动》）"
+    author: "李锐"
+    year: "1957"
+    tier: secondary
+    archiveOrCitation: "北京：中国青年出版社，1957年初版（1980年湖南人民出版社修订本更名《毛泽东的早期革命活动》；英译本 M. E. Sharpe, 1977）；本条目未目验具体章节页码，仅用于定位1950年代党史早期传记谱系，详文待核。"
+    reliability: 0.72
+    biasNote: 奠基性党史早期毛泽东传记，1957年初版具强烈革命史与阶级启蒙叙事框架；施拉姆1966称李锐为“官方传记作者”，并批评该书至少在1910年抢米事件（第7—8页）上仅据斯诺并作改写（施拉姆原文待核）。本条目尚未目验该书对1910年长沙风潮及韶山插曲的具体页码与逐字行文。
+
+  - id: src-mh06-short-1999
+    title: "Mao: A Life（《毛泽东传》）"
+    author: "Philip Short（菲利普·肖特）"
+    year: "1999"
+    tier: secondary
+    archiveOrCitation: "London: Hodder & Stoughton, 1999, ISBN 0-340-60624-X; 2000年版 ISBN 0-340-75198-3; US ed. Henry Holt, 2000（同文）。Ch. 1，页码待核纸本（Holt 本尾注页码标记与索引 'Liushan 35-6' 指向约 pp. 35–36）。"
+    reliability: 0.74
+    biasNote: 当代西方记者与传记作者之二手综合传记。对花石案与 P'ang 案的比定用语为 'apparently'，并基于毛泽东叙述口吻作反事实推论；正文将斯诺情节（地主讼案、哥老会、Liushan 筑寨）与 NCH（1910-06-17、07-01）黄巾报道合写于花石名下，本身属二手整合叙事（与对 Pantsov 的批评同一口径）。对毛“影响一生”之语仅作转述而未加质疑或背书。
+
+  - id: src-mh06-pantsov-2012
+    title: "Mao: The Real Story（《毛泽东：真实的故事》）"
+    author: "Alexander V. Pantsov with Steven I. Levine（亚历山大·潘佐夫、史蒂文·莱文）"
+    year: "2012"
+    tier: secondary
+    archiveOrCitation: "New York: Simon & Schuster, 2012, ISBN 978-1-4516-5447-9；Part One, Ch. 1，具体页码待核纸本（注16引 Snow p. 132，按 Gollancz 1937 分页〔见其注7〕，非 ML 1944 分页）。"
+    reliability: 0.75
+    biasNote: 西方现代学术传记，以利用俄国档案著称，但在早年韶山段落仍依赖斯诺口述。该书明确采信毛自述（称农民反抗 'influenced him throughout his life'），但同时将韶山哥老会、“吃大户”与长沙暴动并叙于1906年冬萍乡语境，与《宣统政纪》卷33所载1910年4月风潮不合，属二手误整合。
+
+  - id: src-mh06-chang-halliday-2005
+    title: "Mao: The Unknown Story（《毛泽东：鲜为人知的故事》）"
+    author: "Jung Chang & Jon Halliday（张戎、乔·哈利戴）"
+    year: "2005"
+    tier: secondary
+    archiveOrCitation: "London: Jonathan Cape, 2005, ISBN 978-0-224-07126-0; US ed. Alfred A. Knopf, 2005, ISBN 0-679-42271-4（分页不同）；本条引 Knopf 2005 p. 8 及章注（查无 P'ang 引1994年10月21日访谈；否认农民社会关怀引 *Mao 1990, p. 636 等）。"
+    reliability: 0.55
+    biasNote: 具强烈论战性与全面否定倾向的修正派写作，在学术界引发广泛争议；其两项否定依据须分项看待：称详查未见 P'ang 踪迹的章注依据为未公开的1994年10月21日地方党史研究者访谈（'interview with local Party historians, 21 Oct. 1994'），外部研究者难以独立复核；否认毛从农民出身获得社会关怀则另起一段，据已刊文献（1915年4月5日杨昌济日记 *Mao 1990, p. 636 及1917—1919年等毛泽东早期已刊文字），属可复核语料但解读具选择性。
+
+  - id: src-mh06-esherick-1976
+    title: "Reform and Revolution in China: The 1911 Revolution in Hunan and Hubei（《改良与革命：辛亥革命在两湖》）"
+    author: Joseph W. Esherick（周锡瑞）
+    year: "1976"
+    tier: secondary
+    archiveOrCitation: "Berkeley & Los Angeles: University of California Press, 1976（关于 'Mrs. Huang' 与 'eleven' 死伤数之英文确切页码待核）；中译本（杨慎之译）：南京：江苏人民出版社，2007年（ISBN 978-7-214-04624-6，同 ISBN 另有2018年新版），第四章‘1910年长沙抢米风潮’‘风潮的余波’两节（版次与页码待对照实体书复核）。"
+    reliability: 0.82
+    biasNote: 国际近代中国史经典区域社会史专著，综合档案、报刊与外交报告分析清末新政如何加重底层税负并重塑城市士绅权力；作为二手综合研究，其结构主义解释侧重阶级与新政成本视角。引述毛“influenced my whole life”仅系转述，用以说明风潮的社会震动，未加质疑亦未表态采信。
+
+  - id: src-mh06-rosenbaum-1975
+    title: "Gentry Power and the Changsha Rice Riot of 1910"
+    author: Arthur Lewis Rosenbaum（阿瑟·罗森鲍姆）
+    year: "1975"
+    tier: secondary
+    archiveOrCitation: "The Journal of Asian Studies, Vol. 34, No. 3, May 1975, pp. 689–715（本条目仅核题录与摘要，全文未核）。"
+    reliability: 0.81
+    biasNote: 国际中国近代史权威期刊专题论文，聚焦1910年长沙抢米风潮中的绅权运作、风潮规模（4月12—16日、逾两万人、抢米店百余家）与外县会党企图；本条目仅在已核实摘要原句范围内引用，全文论证细节待核。
+
+  - id: src-mh06-li-xizhu-2009
+    title: 清末民变与清政府社会控制机制的效能——以长沙抢米风潮中的官绅矛盾为视点
+    author: 李细珠
+    year: "2009"
+    tier: secondary
+    archiveOrCitation: 《历史研究》2009年第4期，第68—84页（本条目仅核题录与摘要，全文未核）。
+    reliability: 0.81
+    biasNote: 中国近代史权威期刊论文，从国家—社会关系切入剖析长沙抢米风潮中的官绅矛盾与清廷社会控制机制失灵；属现代二手学术解释，本条目仅在已核实摘要范围内引用（新绅失望与预备立宪进程缓慢相关），全文未核。
+
+  - id: src-mh06-li-xizhu-2010
+    title: 旁观者观察清末民变的视点与反应——《申报》有关长沙抢米风潮的舆论取向
+    author: 李细珠
+    year: "2010"
+    tier: secondary
+    archiveOrCitation: 《社会科学研究》2010年第3期，第153—161页（本条目仅核题录与摘要，全文未核）。
+    reliability: 0.78
+    biasNote: 现代二手期刊论文，分析《申报》报道长沙抢米风潮的舆论立场（摘要指出其极力为宪政作舆论鼓吹、归结以速开国会）；本条目仅在已核实摘要范围内引用，用于校准《申报》报道之立宪派偏见。
+
+  - id: src-mh06-yang-pengcheng-2002
+    title: 长沙抢米风潮中的官、绅、民
+    author: 杨鹏程
+    year: "2002"
+    tier: secondary
+    archiveOrCitation: 《近代史研究》2002年第3期，第100—120页（本条目仅核题录与摘要，全文未核）。
+    reliability: 0.78
+    biasNote: 中国近代史核心期刊专题论文，考察风潮中官、绅、民三方互动（摘要指出“少数不良分子在劣绅的怂恿操纵下趁火打劫”）；属二手学术解释，本条目仅在已核实摘要原句范围内引用，全文未核。
+
+  - id: src-mh06-yang-pengcheng-2008
+    title: 湖南谘议局与长沙抢米风潮
+    author: 杨鹏程
+    year: "2008"
+    tier: secondary
+    archiveOrCitation: 《社会科学战线》2008年第5期，第107—113页（本条目仅核题录与摘要，全文未核）。
+    reliability: 0.76
+    biasNote: 现代二手期刊论文，聚焦湖南谘议局在风潮中的角色与“王先谦等劣绅与巡抚乘机拆台”之互动；本条目仅在已核实摘要原句范围内引用，全文未核。
+
+  - id: src-mh06-rao-huaimin-1990
+    title: 会党与长沙抢米风潮
+    author: 饶怀民
+    year: "1990"
+    tier: secondary
+    archiveOrCitation: 《湖湘论坛》1990年第4期，第81—84页（本条目仅核题录与摘要，全文未核）。
+    reliability: 0.72
+    biasNote: 专题期刊论文，摘要在“群众自发的反帝反封建斗争”框架下强调会党参与（1990年时挑战“单纯饥民暴动、与会党毫无关系”之通说）；不宜归入社会史学派内或无时间限定地称作少数说；本条目仅在已核实摘要范围内引用，全文未核。
