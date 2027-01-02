@@ -1,14 +1,18 @@
 import {
   TMS_CONSTANTS,
+  type ArchiveSortMode,
   type ArgumentRelation,
   type ClaimStatus,
   type EventCategory,
   type EventEra,
   type EvidenceCategory,
   type EvidenceStatus,
+  type FigureRole,
+  type HotReasonKind,
   type PerspectiveStatus,
   type SourceTier,
   type StatusChangeKind,
+  type TimelineScope,
 } from '@factwiki/schema';
 
 export const CLAIM_STATUS_META: Record<
@@ -212,6 +216,133 @@ export const ERA_LABELS: Record<EventEra, string> = {
   modern: '近现代',
   contemporary: '当代史',
 };
+
+export const ERA_ORDER: EventEra[] = [
+  'ancient',
+  'classical',
+  'imperial',
+  'early_modern',
+  'modern',
+  'contemporary',
+];
+
+export const FIGURE_ROLE_META: Record<
+  FigureRole,
+  {
+    label: string;
+    shortLabel: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+  }
+> = {
+  protagonist: {
+    label: '传主 / 主角',
+    shortLabel: '主角',
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/28',
+    textClass: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/40',
+  },
+  key_participant: {
+    label: '关键当事方',
+    shortLabel: '当事方',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#93C5FD]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+  mentioned: {
+    label: '关联 / 史源人物',
+    shortLabel: '关联',
+    bgClass: 'bg-[var(--fw-surface-alt)]',
+    textClass: 'text-[var(--fw-ink-secondary)]',
+    borderClass: 'border-[var(--fw-border)]',
+  },
+};
+
+export const TIMELINE_SCOPE_META: Record<
+  TimelineScope,
+  {
+    label: string;
+    shortLabel: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+  }
+> = {
+  core: {
+    label: '主体史实',
+    shortLabel: '主体',
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/22',
+    textClass: 'text-[#1E5631] dark:text-[#86EFAC]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+  context: {
+    label: '背景与衔接',
+    shortLabel: '背景对照',
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  historiography: {
+    label: '史料形成与遗产',
+    shortLabel: '史料生成',
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#93C5FD]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+};
+
+export const HOT_REASON_META: Record<
+  HotReasonKind,
+  { bgClass: string; textClass: string; borderClass: string }
+> = {
+  featured: {
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/28',
+    textClass: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/40',
+  },
+  drama: {
+    bgClass: 'bg-[#FEF2F2] dark:bg-[#991B1B]/25',
+    textClass: 'text-[#991B1B] dark:text-[#FCA5A5]',
+    borderClass: 'border-[#F5C2C2] dark:border-[#F87171]/35',
+  },
+  controversy: {
+    bgClass: 'bg-[#FFFBEB] dark:bg-[#B45309]/22',
+    textClass: 'text-[#B45309] dark:text-[#FBBF24]',
+    borderClass: 'border-[#F4D58D] dark:border-[#FBBF24]/35',
+  },
+  depth: {
+    bgClass: 'bg-[#EFF6FF] dark:bg-[#1D4ED8]/22',
+    textClass: 'text-[#1D4ED8] dark:text-[#93C5FD]',
+    borderClass: 'border-[#BFDBFE] dark:border-[#60A5FA]/35',
+  },
+  freshness: {
+    bgClass: 'bg-[#F0F7F2] dark:bg-[#1E5631]/22',
+    textClass: 'text-[#1E5631] dark:text-[#86EFAC]',
+    borderClass: 'border-[#B8DCC3] dark:border-[#4ADE80]/35',
+  },
+};
+
+export const ARCHIVE_SORT_LABELS: Record<ArchiveSortMode, string> = {
+  chronological: '按时间先后',
+  latest: '最新上架',
+  hot: '最热考辨',
+  controversy: '争议度最高',
+  evidence: '论据最厚重',
+};
+
+export function isRecentPublished(
+  publishedAt: string | undefined,
+  referenceGeneratedAt: string | undefined,
+  windowDays = 14,
+): boolean {
+  if (!publishedAt || !referenceGeneratedAt) return false;
+  const pubMs = Date.parse(publishedAt);
+  const refMs = Date.parse(referenceGeneratedAt);
+  if (!Number.isFinite(pubMs) || !Number.isFinite(refMs)) return false;
+  const diffDays = (refMs - pubMs) / 86_400_000;
+  return diffDays >= -1 && diffDays <= windowDays;
+}
 
 export const CATEGORY_META: Record<
   EventCategory,

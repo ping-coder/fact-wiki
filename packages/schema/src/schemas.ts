@@ -1,4 +1,10 @@
 import { z } from 'zod';
+import {
+  CHRONICLE_SCHEMA_VERSION,
+  CURATION_CONFIG_SCHEMA_VERSION,
+  FIGURES_REGISTRY_SCHEMA_VERSION,
+  SITE_INDEX_SCHEMA_VERSION,
+} from './constants.js';
 
 // ============================================================================
 // Primitive & Enum Schemas
@@ -108,6 +114,35 @@ export const PerspectiveStatusSchema = z.enum([
   'undermined',
 ]);
 
+export const NonZeroIntYearSchema = z
+  .number()
+  .int()
+  .refine(
+    (y) => y !== 0,
+    'Historical year cannot be 0 (use -1 for 1 BCE, 1 for 1 CE)',
+  );
+
+export const FigureRoleSchema = z.enum([
+  'protagonist',
+  'key_participant',
+  'mentioned',
+]);
+
+export const TimelineScopeSchema = z.enum([
+  'core',
+  'context',
+  'historiography',
+]);
+
+export const EventFigureRefSchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().trim().min(1).max(80),
+    role: FigureRoleSchema,
+    roleLabel: z.string().trim().min(1).max(60).optional(),
+  })
+  .strict();
+
 // ============================================================================
 // Authoring YAML Schemas (data/events/<event-id>/*.yaml)
 // ============================================================================
@@ -129,16 +164,33 @@ export const EventMetaSchema = z
     coreQuestion: z.string().trim().min(5),
     methodologyNote: z.string().trim().min(5).optional(),
     tags: z.array(z.string().trim().min(1)).min(1),
+    figures: z.array(EventFigureRefSchema).max(60).optional(),
     lastUpdated: IsoDateSchema,
   })
   .strict()
-  .refine(
-    (data) => data.endYear === undefined || data.endYear >= data.startYear,
-    {
-      message: 'endYear must be greater than or equal to startYear',
-      path: ['endYear'],
-    },
-  );
+  .superRefine((data, ctx) => {
+    if (data.endYear !== undefined && data.endYear < data.startYear) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'endYear must be greater than or equal to startYear',
+        path: ['endYear'],
+      });
+    }
+    if (data.figures) {
+      const seen = new Set<string>();
+      data.figures.forEach((fig, idx) => {
+        if (seen.has(fig.id)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['figures', idx, 'id'],
+            message: `Duplicate figure id in event.yaml: "${fig.id}"`,
+          });
+        } else {
+          seen.add(fig.id);
+        }
+      });
+    }
+  });
 
 export const SourceSchema = z
   .object({
@@ -259,10 +311,29 @@ export const TimelineEntrySchema = z
     title: z.string().trim().min(1),
     summary: z.string().trim().min(5),
     phase: z.string().trim().min(1),
+    scope: TimelineScopeSchema.optional(),
+    year: NonZeroIntYearSchema.optional(),
+    figureIds: z.array(IdSchema).max(30).optional(),
     evidenceIds: z.array(IdSchema).min(1),
     claimIds: z.array(IdSchema).default([]),
   })
-  .strict();
+  .strict()
+  .superRefine((entry, ctx) => {
+    if (entry.figureIds) {
+      const seen = new Set<string>();
+      entry.figureIds.forEach((fid, idx) => {
+        if (seen.has(fid)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['figureIds', idx],
+            message: `Duplicate figureId in timeline entry "${entry.id}": "${fid}"`,
+          });
+        } else {
+          seen.add(fid);
+        }
+      });
+    }
+  });
 
 export const TimelineFileSchema = z
   .object({
@@ -303,6 +374,107 @@ export const EventDataSchema = z
     perspectives: z.array(PerspectiveSchema).min(1),
   })
   .strict();
+
+// ============================================================================
+// Site-Level Optional Metadata Schemas (data/figures.yaml & data/curation.yaml)
+// ============================================================================
+
+export const FigureLifeStageSchema = z
+  .object({
+    label: z.string().trim().min(1).max(40),
+    startYear: NonZeroIntYearSchema,
+    endYear: NonZeroIntYearSchema.optional(),
+  })
+  .strict()
+  .refine((s) => s.endYear === undefined || s.endYear >= s.startYear, {
+    message: 'lifeStage endYear must be >= startYear',
+    path: ['endYear'],
+  });
+
+export const FigureRegistryEntrySchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().trim().min(1).max(80),
+    aliases: z.array(z.string().trim().min(1).max(60)).max(20).optional(),
+    birthYear: NonZeroIntYearSchema.optional(),
+    deathYear: NonZeroIntYearSchema.optional(),
+    birthDisplay: z.string().trim().min(1).max(40).optional(),
+    deathDisplay: z.string().trim().min(1).max(40).optional(),
+    era: EventEraSchema.optional(),
+    eraLabel: z.string().trim().min(1).max(40).optional(),
+    domains: z.array(z.string().trim().min(1).max(24)).max(8).optional(),
+    briefBio: z.string().trim().min(1).max(300).optional(),
+    lifeStages: z.array(FigureLifeStageSchema).max(20).optional(),
+  })
+  .strict()
+  .superRefine((fig, ctx) => {
+    if (
+      fig.birthYear !== undefined &&
+      fig.deathYear !== undefined &&
+      fig.deathYear < fig.birthYear
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['deathYear'],
+        message: 'deathYear must be >= birthYear',
+      });
+    }
+    if (fig.aliases && new Set(fig.aliases).size !== fig.aliases.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['aliases'],
+        message: 'aliases must not contain duplicates',
+      });
+    }
+  });
+
+export const FiguresRegistryFileSchema = z
+  .object({
+    schemaVersion: z.literal(FIGURES_REGISTRY_SCHEMA_VERSION),
+    figures: z.array(FigureRegistryEntrySchema),
+  })
+  .strict()
+  .superRefine((reg, ctx) => {
+    const seen = new Set<string>();
+    reg.figures.forEach((f, idx) => {
+      if (seen.has(f.id)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['figures', idx, 'id'],
+          message: `Duplicate figure id in figures.yaml: "${f.id}"`,
+        });
+      } else {
+        seen.add(f.id);
+      }
+    });
+  });
+
+export const CurationConfigFileSchema = z
+  .object({
+    schemaVersion: z.literal(CURATION_CONFIG_SCHEMA_VERSION),
+    featuredEventIds: z.array(IdSchema).max(12).default([]),
+    featuredFigureIds: z.array(IdSchema).max(12).optional(),
+  })
+  .strict()
+  .superRefine((cfg, ctx) => {
+    if (new Set(cfg.featuredEventIds).size !== cfg.featuredEventIds.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['featuredEventIds'],
+        message: 'featuredEventIds must not contain duplicate event IDs',
+      });
+    }
+    if (
+      cfg.featuredFigureIds &&
+      new Set(cfg.featuredFigureIds).size !== cfg.featuredFigureIds.length
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['featuredFigureIds'],
+        message: 'featuredFigureIds must not contain duplicate figure IDs',
+      });
+    }
+  });
 
 // ============================================================================
 // Runtime TMS Evaluation & What-If Sandbox Schemas
@@ -645,6 +817,34 @@ export const TopKeystoneSummarySchema = z
   })
   .strict();
 
+export const YearRangeSchema = z
+  .object({
+    minYear: z.number().int(),
+    maxYear: z.number().int(),
+  })
+  .strict()
+  .refine((r) => r.maxYear >= r.minYear, {
+    message: 'maxYear must be >= minYear',
+    path: ['maxYear'],
+  });
+
+export const HotReasonKindSchema = z.enum([
+  'featured',
+  'controversy',
+  'drama',
+  'depth',
+  'freshness',
+]);
+
+export const HotnessBreakdownSchema = z
+  .object({
+    controversy: z.number().min(0).max(100),
+    drama: z.number().min(0).max(100),
+    depth: z.number().min(0).max(100),
+    freshness: z.number().min(0).max(100),
+  })
+  .strict();
+
 export const CompiledEventSummarySchema = z
   .object({
     id: IdSchema,
@@ -662,6 +862,17 @@ export const CompiledEventSummarySchema = z
     coreQuestion: z.string().min(1),
     tags: z.array(z.string().min(1)),
     lastUpdated: IsoDateSchema,
+    publishedAt: z.string().datetime({ offset: true }).optional(),
+    revision: z.number().int().min(1).optional(),
+    isPreviewDraft: z.boolean(),
+    featured: z.boolean(),
+    featuredRank: z.number().int().min(0).optional(),
+    hotnessScore: z.number().min(0).max(100),
+    hotnessBreakdown: HotnessBreakdownSchema,
+    hotReasonKind: HotReasonKindSchema,
+    hotReason: z.string().min(1).max(60),
+    figures: z.array(EventFigureRefSchema),
+    coreYears: z.array(z.number().int()).min(1),
     counts: z
       .object({
         sources: z.number().int().min(0),
@@ -670,12 +881,56 @@ export const CompiledEventSummarySchema = z
         conclusions: z.number().int().min(0),
         arguments: z.number().int().min(0),
         keystones: z.number().int().min(0),
+        perspectives: z.number().int().min(0),
+        timeline: z.number().int().min(0),
+        contradicts: z.number().int().min(0),
       })
       .strict(),
     statusBreakdown: ClaimStatusCountsSchema,
     avgConclusionConfidence: z.number().min(0).max(100),
     conclusionHighlights: z.array(ConclusionHighlightSchema),
     topKeystone: TopKeystoneSummarySchema.nullable(),
+  })
+  .strict();
+
+export const CompiledFigureSummarySchema = z
+  .object({
+    id: IdSchema,
+    name: z.string().min(1),
+    aliases: z.array(z.string().min(1)),
+    birthYear: NonZeroIntYearSchema.optional(),
+    deathYear: NonZeroIntYearSchema.optional(),
+    birthDisplay: z.string().min(1).optional(),
+    deathDisplay: z.string().min(1).optional(),
+    era: EventEraSchema,
+    eraLabel: z.string().min(1).optional(),
+    domains: z.array(z.string().min(1)),
+    briefBio: z.string().min(1).optional(),
+    lifeStages: z.array(FigureLifeStageSchema).optional(),
+    isRegistered: z.boolean(),
+    featured: z.boolean(),
+    featuredRank: z.number().int().min(0).optional(),
+    protagonistEventCount: z.number().int().min(0),
+    keyParticipantEventCount: z.number().int().min(0),
+    mentionedEventCount: z.number().int().min(0),
+    totalEventCount: z.number().int().min(1),
+    startYear: z.number().int(),
+    endYear: z.number().int(),
+    sampleEventIds: z.array(IdSchema).max(2),
+  })
+  .strict();
+
+export const CompiledYearStatSchema = z
+  .object({
+    year: z.number().int(),
+    era: EventEraSchema,
+    coreEventCount: z.number().int().min(0),
+    spanEventCount: z.number().int().min(0),
+    coreNodeCount: z.number().int().min(0),
+    contextNodeCount: z.number().int().min(0),
+    historiographyNodeCount: z.number().int().min(0),
+    categories: z.array(EventCategorySchema),
+    figureIds: z.array(IdSchema),
   })
   .strict();
 
@@ -688,16 +943,49 @@ export const SiteStatsSchema = z
     totalConclusions: z.number().int().min(0),
     totalArguments: z.number().int().min(0),
     totalKeystones: z.number().int().min(0),
+    totalFigures: z.number().int().min(0),
   })
   .strict();
 
 export const CompiledSiteIndexSchema = z
   .object({
-    schemaVersion: z.string().min(1),
+    schemaVersion: z.literal(SITE_INDEX_SCHEMA_VERSION),
     generatedAt: z.string().datetime(),
     repoUrl: z.string().url(),
     stats: SiteStatsSchema,
+    yearRange: YearRangeSchema.nullable(),
     events: z.array(CompiledEventSummarySchema),
+    figures: z.array(CompiledFigureSummarySchema),
+    yearStats: z.array(CompiledYearStatSchema),
+  })
+  .strict();
+
+export const CompiledChronicleEntrySchema = z
+  .object({
+    eventId: IdSchema,
+    eventTitle: z.string().min(1),
+    eventCategory: EventCategorySchema,
+    eventEra: EventEraSchema,
+    entryId: IdSchema,
+    year: z.number().int(),
+    sortKey: z.string().min(1),
+    dateDisplay: z.string().min(1),
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    phase: z.string().min(1),
+    scope: TimelineScopeSchema,
+    evidenceCount: z.number().int().min(1),
+    claimIds: z.array(IdSchema),
+    figureIds: z.array(IdSchema),
+    figuresInherited: z.boolean(),
+  })
+  .strict();
+
+export const CompiledChronicleSchema = z
+  .object({
+    schemaVersion: z.literal(CHRONICLE_SCHEMA_VERSION),
+    generatedAt: z.string().datetime(),
+    entries: z.array(CompiledChronicleEntrySchema),
   })
   .strict();
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Eye, Lock, X } from 'lucide-react';
 import type {
+  PreviewDraftBadgeProps,
   PublicRepoActionKind,
   PublicRepoActionProps,
 } from './PreviewControls.types';
@@ -152,5 +153,21 @@ export function PublicRepoAction({
       <Lock className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
       <span>{copy.shortLabel}</span>
     </button>
+  );
+}
+
+export function PreviewDraftBadge({
+  isDraft,
+  className,
+}: PreviewDraftBadgeProps): React.JSX.Element | null {
+  if (!isDraft) return null;
+  return (
+    <span
+      data-testid="preview-draft-badge"
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFFBEB] dark:bg-[#B45309]/28 text-[#92400E] dark:text-[#FDE68A] border border-[#F59E0B]/55 ${className ?? ''}`}
+    >
+      <Eye className="w-3 h-3 shrink-0" aria-hidden="true" />
+      <span>预演草稿</span>
+    </span>
   );
 }

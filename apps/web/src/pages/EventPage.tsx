@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Calendar,
@@ -10,19 +10,21 @@ import {
   Scale,
   ShieldAlert,
   Tag,
+  Users,
 } from 'lucide-react';
 import { simulateOverrides } from '@factwiki/engine';
-import type {
-  CompiledEvent,
-  EvidenceStatus,
-  OverrideMap,
+import {
+  sortEventFigureRefs,
+  type CompiledEvent,
+  type EvidenceStatus,
+  type OverrideMap,
 } from '@factwiki/schema';
 import {
   EventNotFoundError,
   fetchCompiledEvent,
   toEventData,
 } from '../lib/data';
-import { CATEGORY_META, ERA_LABELS } from '../lib/labels';
+import { CATEGORY_META, ERA_LABELS, FIGURE_ROLE_META } from '../lib/labels';
 import { SandboxBar } from '../components/SandboxBar';
 import { ConclusionsDashboard } from '../components/ConclusionsDashboard';
 import { DagGraphView } from '../components/DagGraphView';
@@ -30,6 +32,7 @@ import { ChronologyView } from '../components/ChronologyView';
 import { PerspectivesView } from '../components/PerspectivesView';
 import { EvidenceDossierView } from '../components/EvidenceDossierView';
 import { NodeInspectorDrawer } from '../components/NodeInspectorDrawer';
+import type { ReturnContext } from '../components/EventCard';
 
 type EventTab =
   | 'conclusions'
@@ -38,14 +41,50 @@ type EventTab =
   | 'perspectives'
   | 'evidence';
 
+const VALID_TABS = new Set<EventTab>([
+  'conclusions',
+  'graph',
+  'timeline',
+  'perspectives',
+  'evidence',
+]);
+
+function resolveEventTab(
+  tabParam: string | null,
+  entryParam: string | null,
+): EventTab {
+  if (tabParam && VALID_TABS.has(tabParam as EventTab)) {
+    return tabParam as EventTab;
+  }
+  if (entryParam && entryParam.trim().length > 0) {
+    return 'timeline';
+  }
+  return 'conclusions';
+}
+
 export function EventPage() {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [compiled, setCompiled] = useState<CompiledEvent | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notFoundEmptyArchive, setNotFoundEmptyArchive] = useState(false);
-  const [activeTab, setActiveTab] = useState<EventTab>('conclusions');
   const [overrides, setOverrides] = useState<OverrideMap>({});
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+
+  const tabParam = searchParams.get('tab');
+  const entryParam = searchParams.get('entry')?.trim() || null;
+  const nodeParam = searchParams.get('node')?.trim() || null;
+
+  const activeTab = resolveEventTab(tabParam, entryParam);
+
+  const returnContext = useMemo<ReturnContext>(() => {
+    const state = location.state as { returnContext?: ReturnContext } | null;
+    if (state?.returnContext?.label && state.returnContext.to) {
+      return state.returnContext;
+    }
+    return { label: '史实档案馆', to: '/archive' };
+  }, [location.state]);
 
   useEffect(() => {
     if (!id) return;
@@ -55,7 +94,6 @@ export function EventPage() {
     setNotFoundEmptyArchive(false);
     setOverrides({});
     setSelectedNodeId(null);
-    setActiveTab('conclusions');
 
     fetchCompiledEvent(id)
       .then((data) => {
@@ -81,14 +119,50 @@ export function EventPage() {
     };
   }, [id]);
 
+  // Sync ?node=<id> deep link cleanly when compiled data loads
+  useEffect(() => {
+    if (!compiled || !nodeParam) return;
+    const exists =
+      compiled.evidence.some((e) => e.id === nodeParam) ||
+      compiled.claims.some((c) => c.id === nodeParam);
+    if (exists) {
+      setSelectedNodeId(nodeParam);
+    }
+  }, [compiled, nodeParam]);
+
+  const handleCloseDrawer = useCallback(() => {
+    setSelectedNodeId(null);
+    if (searchParams.has('node')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('node');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
+
   // Close drawer on Escape key
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedNodeId(null);
+      if (e.key === 'Escape') handleCloseDrawer();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [handleCloseDrawer]);
+
+  const handleSelectTab = useCallback(
+    (nextTab: EventTab) => {
+      const next = new URLSearchParams(searchParams);
+      if (nextTab === 'conclusions') {
+        next.delete('tab');
+      } else {
+        next.set('tab', nextTab);
+      }
+      if (nextTab !== 'timeline') {
+        next.delete('entry');
+      }
+      setSearchParams(next, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
 
   const eventData = useMemo(
     () => (compiled ? toEventData(compiled) : null),
@@ -105,6 +179,11 @@ export function EventPage() {
     if (!eventData) return null;
     return simulateOverrides(eventData, overrides);
   }, [eventData, overrides]);
+
+  const sortedFigures = useMemo(
+    () => sortEventFigureRefs(compiled?.event.figures ?? []),
+    [compiled?.event.figures],
+  );
 
   const handleSetEvidenceStatus = (
     evidenceId: string,
@@ -143,14 +222,22 @@ export function EventPage() {
             {notFoundEmptyArchive ? '该史实条目不存在' : '未能找到该历史事件档案'}
           </h1>
           <p className="text-sm text-[var(--fw-ink-secondary)]">{error}</p>
-          <Link
-            to="/"
-            data-testid="back-to-home"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C1917] dark:bg-[#F5F0E6] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>返回史实档案总览</span>
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              to="/"
+              data-testid="back-to-home"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C1917] dark:bg-[#F5F0E6] text-[#FAF7F2] dark:text-[#121110] text-xs font-semibold"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>返回首页</span>
+            </Link>
+            <Link
+              to="/archive"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--fw-border-strong)] bg-[var(--fw-surface)] text-[var(--fw-ink)] text-xs font-medium hover:bg-[var(--fw-surface-alt)]"
+            >
+              <span>前往史实档案馆</span>
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -195,9 +282,10 @@ export function EventPage() {
       key: 'timeline',
       label: '全景史实时间轴',
       icon: <History className="w-4 h-4" />,
-      badge: hasOverrides && impactReport.affectedTimelineIds.length > 0
-        ? `受损 ${impactReport.affectedTimelineIds.length}`
-        : `${compiled.timeline.length}`,
+      badge:
+        hasOverrides && impactReport.affectedTimelineIds.length > 0
+          ? `受损 ${impactReport.affectedTimelineIds.length}`
+          : `${compiled.timeline.length}`,
       alert: hasOverrides && impactReport.affectedTimelineIds.length > 0,
     },
     {
@@ -219,22 +307,23 @@ export function EventPage() {
       {/* Event Monograph Header */}
       <section className="border-b border-[var(--fw-border)] bg-[var(--fw-surface)]/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
-          {/* Breadcrumb */}
+          {/* Contextual Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--fw-ink-muted)]">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <Link
-                to="/"
-                className="inline-flex items-center gap-1 hover:text-[var(--fw-ink)] transition-colors"
+                to={returnContext.to}
+                data-testid="event-back-link"
+                className="inline-flex items-center gap-1 hover:text-[var(--fw-ink)] transition-colors shrink-0"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>史实档案总览</span>
+                <span>{returnContext.label}</span>
               </Link>
               <span>/</span>
-              <span className="font-mono-tabular text-[var(--fw-ink-secondary)]">
+              <span className="font-mono-tabular text-[var(--fw-ink-secondary)] truncate">
                 {event.id}
               </span>
             </div>
-            <span className="font-mono-tabular">
+            <span className="font-mono-tabular shrink-0">
               档案修订日期：{event.lastUpdated}
             </span>
           </div>
@@ -249,10 +338,14 @@ export function EventPage() {
             >
               {CATEGORY_META[event.category].label}
             </span>
-            <span className="inline-flex items-center gap-1 font-mono-tabular text-[#991B1B] dark:text-[#FCA5A5] font-medium px-2">
+            <Link
+              to={`/archive/chronicle/${event.startYear}`}
+              className="inline-flex items-center gap-1 font-mono-tabular text-[#991B1B] dark:text-[#FCA5A5] font-medium px-2 hover:underline"
+              title="在编年体通鉴中查看起算年份"
+            >
               <Calendar className="w-3.5 h-3.5" />
               <span>{event.dateDisplay}</span>
-            </span>
+            </Link>
             <span className="inline-flex items-center gap-1 text-[var(--fw-ink-muted)]">
               <MapPin className="w-3.5 h-3.5" />
               <span>{event.region}</span>
@@ -276,6 +369,35 @@ export function EventPage() {
               {event.summary}
             </p>
           </div>
+
+          {/* Related Figures Strip (links to Biography View) */}
+          {sortedFigures.length > 0 && (
+            <div
+              data-testid="event-figures-bar"
+              className="flex flex-wrap items-center gap-2 pt-1 text-xs"
+            >
+              <span className="inline-flex items-center gap-1 text-[var(--fw-ink-muted)] font-medium mr-0.5">
+                <Users className="w-3.5 h-3.5" />
+                <span>关联人物：</span>
+              </span>
+              {sortedFigures.map((fig) => {
+                const roleMeta = FIGURE_ROLE_META[fig.role];
+                return (
+                  <Link
+                    key={fig.id}
+                    to={`/archive/figures/${fig.id}?year=${event.startYear}`}
+                    data-testid={`event-figure-link-${fig.id}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-opacity hover:opacity-85 ${roleMeta.bgClass} ${roleMeta.textClass} ${roleMeta.borderClass}`}
+                  >
+                    <span className="font-semibold">{fig.name}</span>
+                    <span className="text-[10px] opacity-80">
+                      · {fig.roleLabel ?? roleMeta.shortLabel}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
 
           {/* Core Question & Methodology Callout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
@@ -344,7 +466,7 @@ export function EventPage() {
                 role="tab"
                 aria-selected={isActive}
                 data-testid={`tab-${tab.key}`}
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => handleSelectTab(tab.key)}
                 className={`inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
                   isActive
                     ? 'border-[#991B1B] dark:border-[#F87171] text-[#991B1B] dark:text-[#FCA5A5] font-semibold'
@@ -380,7 +502,7 @@ export function EventPage() {
               impactReport={impactReport}
               onSelectNode={(nid) => setSelectedNodeId(nid)}
               onSetEvidenceStatus={handleSetEvidenceStatus}
-              onJumpToDag={() => setActiveTab('graph')}
+              onJumpToDag={() => handleSelectTab('graph')}
             />
           )}
 
@@ -400,6 +522,8 @@ export function EventPage() {
               overrides={overrides}
               impactReport={impactReport}
               onSelectNode={(nid) => setSelectedNodeId(nid)}
+              highlightedEntryId={entryParam}
+              locationKey={location.key}
             />
           )}
 
@@ -431,7 +555,7 @@ export function EventPage() {
         selectedNodeId={selectedNodeId}
         overrides={overrides}
         impactReport={impactReport}
-        onClose={() => setSelectedNodeId(null)}
+        onClose={handleCloseDrawer}
         onSelectNode={(nid) => setSelectedNodeId(nid)}
         onSetEvidenceStatus={handleSetEvidenceStatus}
       />

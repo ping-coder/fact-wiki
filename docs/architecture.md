@@ -45,8 +45,8 @@ data/events/<event-id>/*.yaml     (GitHub SSOT — PR-reviewable historical corp
 
 | Script | Command | Purpose |
 |---|---|---|
-| `pnpm run validate` | `tsx packages/cli/src/cli.ts validate --manifest data/published-manifest.json` | Validate all YAML files, DAG invariants, Strict Refutation Impact, and strict release manifest alignment |
-| `pnpm run build:data` | `pnpm --filter @factwiki/cli run build:data` | Compile `apps/web/public/data/index.json` and `events/<id>.json` |
+| `pnpm run validate` | `tsx packages/cli/src/cli.ts validate --manifest data/published-manifest.json` | Validate all YAML files, DAG invariants, Strict Refutation Impact, cross-event figures/curation metadata, and strict release manifest alignment |
+| `pnpm run build:data` | `tsx packages/cli/src/cli.ts build --manifest data/published-manifest.json` | Compile `apps/web/public/data/index.json` (`1.1.0`), `chronicle.json` (`1.0.0`), and `events/<id>.json` (`1.0.0`) |
 | `pnpm run diff:data` | `pnpm --filter @factwiki/cli run diff` | Compute Epistemic Blast-Radius Diff between two refs/directories |
 | `pnpm run build:web` | `pnpm --filter @factwiki/web run build` | Build static frontend to `apps/web/dist` (honors `FACTWIKI_BASE`) |
 | `pnpm run build` | `build:data && build:web` | Full static site build |
@@ -84,8 +84,15 @@ methodologyNote: 史料批判方法说明……  # optional
 tags:
   - 示例标签
   - 史料证伪
+figures:                             # optional (max 60, unique id)
+  - id: sample-figure
+    name: 示例人物
+    role: protagonist                # protagonist | key_participant | mentioned
+    roleLabel: 传主                  # optional role caption
 lastUpdated: "2026-01-01"            # YYYY-MM-DD
 ```
+
+> **Site-Level Optional Metadata (`data/figures.yaml` & `data/curation.yaml`)**: Independent of the per-event 7-YAML whitelist and single-event SHA-256 hash, the repository root `data/` may optionally contain `data/figures.yaml` (`FiguresRegistryFileSchema`, `schemaVersion: "1.0.0"`, storing biographical metadata such as `aliases`, `birthYear`, `deathYear`, `briefBio`, `lifeStages`) and `data/curation.yaml` (`CurationConfigFileSchema`, `schemaVersion: "1.0.0"`, storing `featuredEventIds` and optional `featuredFigureIds`). Both are validated cross-event by `factwiki validate`; unregistered event figures synthesize minimal entries automatically, and orphan registry entries warn and are excluded from `index.json`.
 
 ### 2.2 `sources.yaml` (`SourcesFileSchema`)
 
@@ -174,6 +181,10 @@ timeline:
     title: 示例关键时间节点
     summary: 简明经过
     phase: 核心阶段
+    scope: core                      # optional: core | context | historiography (auto-inferred if omitted)
+    year: 1042                       # optional non-zero integer override when sortKey lacks year prefix
+    figureIds:                       # optional subset of event.yaml figures (inherits event figures if omitted)
+      - sample-figure
     evidenceIds:                     # min 1 valid evidence ID
       - ev-primary-record-01
     claimIds:                        # optional valid claim IDs (defaults to [])
@@ -497,22 +508,29 @@ export function formatDiffMarkdown(reports: EventDiffReport[]): string;
 
 `@factwiki/cli` compiles all validated events in `data/events/*/` into `apps/web/public/data/` (gitignored; built cleanly during local dev and CI/CD):
 
-- `apps/web/public/data/index.json` — conforms strictly to `CompiledSiteIndexSchema`
-- `apps/web/public/data/events/<event-id>.json` — conforms strictly to `CompiledEventSchema`
+- `apps/web/public/data/index.json` — conforms strictly to `CompiledSiteIndexSchema` (`schemaVersion: "1.1.0"`), containing 8-metric `stats` (including `totalFigures`), top-level `yearRange`, `events[]` (with deterministic TMS Epistemic Heat Index `hotnessScore`/`hotnessBreakdown`/`hotReason`, `publishedAt`, `revision`, `isPreviewDraft`, `figures`, `coreYears`), active `figures[]`, and `yearStats[]`
+- `apps/web/public/data/chronicle.json` — lazy-loaded cross-event timeline index conforming strictly to `CompiledChronicleSchema` (`schemaVersion: "1.0.0"`), pre-sorted by `compareChronicleSortKeys` (supporting BCE negative years) with resolved `year`, `scope`, and `figureIds`/`figuresInherited`
+- `apps/web/public/data/events/<event-id>.json` — conforms strictly to `CompiledEventSchema` (`schemaVersion: "1.0.0"`)
 
 ### Base-Path & GitHub Pages Routing Strategy
 
 - `apps/web/vite.config.ts` reads `base: normalizeBase(process.env.FACTWIKI_BASE)` (default `'/'`; GitHub Pages sets `FACTWIKI_BASE=/fact-wiki/`).
-- The web app fetches data using `${import.meta.env.BASE_URL}data/index.json` and `${import.meta.env.BASE_URL}data/events/${id}.json`, guaranteeing identical behavior at `/` and `/fact-wiki/`.
-- Client-side routes use **HashRouter** (`#/`, `#/event/:id`, `#/methodology`), eliminating 404s on deep-link page reloads on GitHub Pages with zero server rewrites.
+- The web app fetches data using `${import.meta.env.BASE_URL}data/index.json`, `${import.meta.env.BASE_URL}data/chronicle.json` (lazy-loaded on biographical detail and chronicle views), and `${import.meta.env.BASE_URL}data/events/${id}.json`, guaranteeing identical behavior at `/` and `/fact-wiki/`.
+- Client-side routes use **HashRouter**:
+  - `#/` — Editorial Home showcase (6-tile live metrics, dual-system quick guide, deduplicated hot/latest showcase)
+  - `#/archive` — Full Archive Catalog (search including figure names/aliases, era/12-category/status filters, 5 sort modes, grid/compact toggle)
+  - `#/archive/figures` & `#/archive/figures/:figureId` — Biographical Guide (《史记》体例: tiered protagonist/related directory, sticky age-annotated left timeline axis, single-year focus & ScrollSpy full-bio modes)
+  - `#/archive/chronicle` & `#/archive/chronicle/:year` — Chronicle Guide (《资治通鉴》体例: normalized non-zero year slugs incl. BCE, era/century/decade heat axis, event-grouped & cross-event chronicle stream views, `historiography`/`context` isolation toggle)
+  - `#/event/:id` — Monograph page supporting deep links `?tab=conclusions|graph|timeline|perspectives|evidence&entry=<tl-id>&node=<node-id>`
+  - `#/methodology` — Formal TMS formula & live playground
 
 ### Published Release Manifest (`data/published-manifest.json`) & Anti-Bypass Gate
 
 - Public releases are gated by `data/published-manifest.json` (`{ "schemaVersion": "1.0.0", "events": [...] }`), validated strictly by `PublishedManifestSchema` (`.strict()`, unique `eventId`, 64-char lowercase hex `contentSha256`, ISO-8601 `approvedAt`, optional positive integer `revision`; zero private draft/review/path fields permitted).
 - `contentSha256` is computed deterministically over the 7 canonical YAML files in ascending filename order (`SORTED_EVENT_YAML_FILES`), normalizing `\r\n` and `\r` to `\n`, framed with explicit byte-length file boundaries (`computeEventBundleContentSha256` in `@factwiki/schema`, `computeEventContentSha256` in `@factwiki/cli`), while rejecting any extra non-7-YAML or sidecar files in the event directory.
-- `factwiki validate --data-dir <dir>` validates staging directories without requiring a manifest; passing `--manifest <path>` enforces strict 1-to-1 alignment between `data/events/`, `published-manifest.json`, and `contentSha256`. `verify:dist` verifies that compiled `index.json` and `events/*.json` match the manifest 1-to-1 with zero fictional-fixture or preview leakage.
+- `factwiki validate --data-dir <dir>` validates staging directories without requiring a manifest (and accepts optional `--figures <path>` / `--curation <path>` or auto-discovers sibling files); passing `--manifest <path>` enforces strict 1-to-1 alignment between `data/events/`, `published-manifest.json`, and `contentSha256`. `factwiki build` additionally supports `--generated-at <iso>` and `--preview-manifest <path>` (mutually exclusive with `--manifest`, marking unpublished or modified drafts with `isPreviewDraft: true`). `verify:dist` verifies that `<dataOutDir>/` contains strictly `index.json`, `chronicle.json`, and `events/*.json`, aligned 1-to-1 with the manifest, zero `isPreviewDraft: true`, zero orphan figures, and zero fictional-fixture or preview leakage.
 
 ### Local Private Preview Mode (`VITE_FACTWIKI_PREVIEW=1`)
 
-- Setting `VITE_FACTWIKI_PREVIEW=1` (with optional `VITE_FACTWIKI_PREVIEW_LABEL`, defaulting to `私有预演模式 · 未发布草稿，仅限内部审阅`) builds `@factwiki/web` with a sticky top preview banner and neutralizes all external write/jump links targeting `ping-coder/fact-wiki` into non-destructive disabled preview controls.
-- When `VITE_FACTWIKI_PREVIEW` is unset (default production / GitHub Pages build), Vite aliases `@preview-controls` to the production no-op module so zero preview markup or copy is bundled into `apps/web/dist/`.
+- Setting `VITE_FACTWIKI_PREVIEW=1` (with optional `VITE_FACTWIKI_PREVIEW_LABEL`, defaulting to `私有预演模式 · 未发布草稿，仅限内部审阅`) builds `@factwiki/web` with a sticky top preview banner, renders `PreviewDraftBadge` on unpublished draft cards, and neutralizes all external write/jump links targeting `ping-coder/fact-wiki` into non-destructive disabled preview controls.
+- When `VITE_FACTWIKI_PREVIEW` is unset (default production / GitHub Pages build), Vite aliases `@preview-controls` to the production no-op module (`PreviewBanner` and `PreviewDraftBadge` both return `null`) so zero preview markup or copy is bundled into `apps/web/dist/`.

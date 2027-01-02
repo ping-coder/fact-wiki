@@ -1,7 +1,15 @@
-import type { CompiledEvent, CompiledSiteIndex, EventData } from '@factwiki/schema';
+import type {
+  CompiledChronicle,
+  CompiledEvent,
+  CompiledSiteIndex,
+  EventData,
+} from '@factwiki/schema';
 import { didMigrateClientCache } from './storageMigration';
 
 let cachedSiteIndex: CompiledSiteIndex | null = null;
+let inflightSiteIndex: Promise<CompiledSiteIndex> | null = null;
+let cachedChronicle: CompiledChronicle | null = null;
+let inflightChronicle: Promise<CompiledChronicle> | null = null;
 const cachedEvents = new Map<string, CompiledEvent>();
 
 export class EventNotFoundError extends Error {
@@ -27,21 +35,58 @@ function getDataBaseUrl(): string {
 
 export function clearDataCache(): void {
   cachedSiteIndex = null;
+  inflightSiteIndex = null;
+  cachedChronicle = null;
+  inflightChronicle = null;
   cachedEvents.clear();
 }
 
 export async function fetchSiteIndex(): Promise<CompiledSiteIndex> {
   if (cachedSiteIndex) return cachedSiteIndex;
+  if (inflightSiteIndex) return inflightSiteIndex;
+
   const url = `${getDataBaseUrl()}index.json`;
-  const res = await fetch(url, {
+  const req = fetch(url, {
     cache: didMigrateClientCache() ? 'reload' : 'no-cache',
-  });
-  if (!res.ok) {
-    throw new Error(`无法加载史实档案索引 (${res.status}): ${url}`);
-  }
-  const data = (await res.json()) as CompiledSiteIndex;
-  cachedSiteIndex = data;
-  return data;
+  })
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`无法加载史实档案索引 (${res.status}): ${url}`);
+      }
+      const data = (await res.json()) as CompiledSiteIndex;
+      cachedSiteIndex = data;
+      return data;
+    })
+    .finally(() => {
+      inflightSiteIndex = null;
+    });
+
+  inflightSiteIndex = req;
+  return req;
+}
+
+export async function fetchChronicle(): Promise<CompiledChronicle> {
+  if (cachedChronicle) return cachedChronicle;
+  if (inflightChronicle) return inflightChronicle;
+
+  const url = `${getDataBaseUrl()}chronicle.json`;
+  const req = fetch(url, {
+    cache: didMigrateClientCache() ? 'reload' : 'no-cache',
+  })
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`无法加载跨事件编年索引 (${res.status}): ${url}`);
+      }
+      const data = (await res.json()) as CompiledChronicle;
+      cachedChronicle = data;
+      return data;
+    })
+    .finally(() => {
+      inflightChronicle = null;
+    });
+
+  inflightChronicle = req;
+  return req;
 }
 
 export async function fetchCompiledEvent(eventId: string): Promise<CompiledEvent> {

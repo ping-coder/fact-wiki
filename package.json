@@ -10,7 +10,7 @@
   },
   "scripts": {
     "validate": "tsx packages/cli/src/cli.ts validate --manifest data/published-manifest.json",
-    "build:data": "pnpm --filter @factwiki/cli run build:data",
+    "build:data": "tsx packages/cli/src/cli.ts build --manifest data/published-manifest.json",
     "diff:data": "pnpm --filter @factwiki/cli run diff",
     "build:web": "pnpm --filter @factwiki/web run build",
     "build": "pnpm run build:data && pnpm run build:web",

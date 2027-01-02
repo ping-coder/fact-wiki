@@ -12,11 +12,16 @@ import type {
   ClaimStatusSchema,
   ClaimVulnerabilityEntrySchema,
   ClaimVulnerabilitySchema,
+  CompiledChronicleEntrySchema,
+  CompiledChronicleSchema,
   CompiledEventLayersSchema,
   CompiledEventSchema,
   CompiledEventSummarySchema,
+  CompiledFigureSummarySchema,
   CompiledSiteIndexSchema,
+  CompiledYearStatSchema,
   ConclusionHighlightSchema,
+  CurationConfigFileSchema,
   EdgeContributionSchema,
   EvaluatedClaimSchema,
   EvaluatedEvidenceSchema,
@@ -27,6 +32,7 @@ import type {
   EventDataSchema,
   EventDiffReportSchema,
   EventEraSchema,
+  EventFigureRefSchema,
   EventMetaSchema,
   EvidenceBlastRadiusSchema,
   EvidenceCategorySchema,
@@ -35,7 +41,13 @@ import type {
   EvidenceItemSchema,
   EvidenceOverrideSchema,
   EvidenceStatusSchema,
+  FigureLifeStageSchema,
+  FigureRegistryEntrySchema,
+  FigureRoleSchema,
+  FiguresRegistryFileSchema,
   FragilityMatrixSchema,
+  HotReasonKindSchema,
+  HotnessBreakdownSchema,
   ImpactMetricsSchema,
   ImpactReportSchema,
   ImpactTraceSchema,
@@ -53,11 +65,13 @@ import type {
   StatusChangeKindSchema,
   TimelineEntrySchema,
   TimelineFileSchema,
+  TimelineScopeSchema,
   TopKeystoneSummarySchema,
   ValidationIssueCodeSchema,
   ValidationIssueSchema,
   ValidationIssueSeveritySchema,
   ValidationResultSchema,
+  YearRangeSchema,
 } from './schemas.js';
 
 export type EventEra = z.infer<typeof EventEraSchema>;
@@ -71,6 +85,13 @@ export type ArgumentRelation = z.infer<typeof ArgumentRelationSchema>;
 export type ArgumentCriticality = z.infer<typeof ArgumentCriticalitySchema>;
 export type StatusChangeKind = z.infer<typeof StatusChangeKindSchema>;
 export type PerspectiveStatus = z.infer<typeof PerspectiveStatusSchema>;
+export type FigureRole = z.infer<typeof FigureRoleSchema>;
+export type TimelineScope = z.infer<typeof TimelineScopeSchema>;
+export type EventFigureRef = z.infer<typeof EventFigureRefSchema>;
+export type FigureLifeStage = z.infer<typeof FigureLifeStageSchema>;
+export type FigureRegistryEntry = z.infer<typeof FigureRegistryEntrySchema>;
+export type FiguresRegistryFile = z.infer<typeof FiguresRegistryFileSchema>;
+export type CurationConfigFile = z.infer<typeof CurationConfigFileSchema>;
 
 export type EventMeta = z.infer<typeof EventMetaSchema>;
 export type Source = z.infer<typeof SourceSchema>;
@@ -122,9 +143,18 @@ export type CompiledEventLayers = z.infer<typeof CompiledEventLayersSchema>;
 export type CompiledEvent = z.infer<typeof CompiledEventSchema>;
 export type ConclusionHighlight = z.infer<typeof ConclusionHighlightSchema>;
 export type TopKeystoneSummary = z.infer<typeof TopKeystoneSummarySchema>;
+export type YearRange = z.infer<typeof YearRangeSchema>;
+export type HotReasonKind = z.infer<typeof HotReasonKindSchema>;
+export type HotnessBreakdown = z.infer<typeof HotnessBreakdownSchema>;
 export type CompiledEventSummary = z.infer<typeof CompiledEventSummarySchema>;
+export type CompiledFigureSummary = z.infer<typeof CompiledFigureSummarySchema>;
+export type CompiledYearStat = z.infer<typeof CompiledYearStatSchema>;
 export type SiteStats = z.infer<typeof SiteStatsSchema>;
 export type CompiledSiteIndex = z.infer<typeof CompiledSiteIndexSchema>;
+export type CompiledChronicleEntry = z.infer<
+  typeof CompiledChronicleEntrySchema
+>;
+export type CompiledChronicle = z.infer<typeof CompiledChronicleSchema>;
 export type PublishedManifestEntry = z.infer<
   typeof PublishedManifestEntrySchema
 >;

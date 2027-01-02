@@ -1,9 +1,18 @@
 import type React from 'react';
-import type { PublicRepoActionProps } from './PreviewControls.types';
+import type {
+  PreviewDraftBadgeProps,
+  PublicRepoActionProps,
+} from './PreviewControls.types';
 
 export const IS_PREVIEW_MODE = false;
 
 export function PreviewBanner(): React.JSX.Element | null {
+  return null;
+}
+
+export function PreviewDraftBadge(
+  _props: PreviewDraftBadgeProps,
+): React.JSX.Element | null {
   return null;
 }
 

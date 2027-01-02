@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ZodError } from 'zod';
 import {
+  CompiledChronicleSchema,
   CompiledEventSchema,
   CompiledSiteIndexSchema,
   PublishedManifestSchema,
   SORTED_EVENT_YAML_FILES,
   computeEventBundleContentSha256,
+  type CompiledChronicle,
   type CompiledSiteIndex,
   type EventYamlFileName,
   type PublishedManifest,
@@ -55,6 +57,7 @@ export interface CompiledManifestVerificationResult {
   manifestPath: string;
   manifest: PublishedManifest | null;
   index: CompiledSiteIndex | null;
+  chronicle: CompiledChronicle | null;
   errors: string[];
 }
 
@@ -354,8 +357,9 @@ export function validatePublishedManifest(options: {
 }
 
 /**
- * Verify that compiled static JSON artifacts (`<dataOutDir>/index.json` and
- * `<dataOutDir>/events/*.json`) correspond strictly 1-to-1 with `published-manifest.json`.
+ * Verify that compiled static JSON artifacts (`<dataOutDir>/index.json`,
+ * `<dataOutDir>/chronicle.json`, and `<dataOutDir>/events/*.json`) correspond
+ * strictly 1-to-1 with `published-manifest.json` per SDD §1.6.
  */
 export function verifyCompiledDataAgainstManifest(options: {
   dataOutDir: string;
@@ -376,8 +380,33 @@ export function verifyCompiledDataAgainstManifest(options: {
       manifestPath: resolvedManifestPath,
       manifest: null,
       index: null,
+      chronicle: null,
       errors,
     };
+  }
+
+  // 1. Top-level whitelist under <dataOutDir>/ (index.json, chronicle.json, events/)
+  if (!fs.existsSync(resolvedOutDir) || !fs.statSync(resolvedOutDir).isDirectory()) {
+    errors.push(`Compiled output directory does not exist: ${resolvedOutDir}`);
+    return {
+      valid: false,
+      dataOutDir: resolvedOutDir,
+      manifestPath: resolvedManifestPath,
+      manifest,
+      index: null,
+      chronicle: null,
+      errors,
+    };
+  }
+
+  const allowedTopLevel = new Set(['index.json', 'chronicle.json', 'events']);
+  for (const entry of fs.readdirSync(resolvedOutDir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    if (!allowedTopLevel.has(entry.name)) {
+      errors.push(
+        `Unexpected top-level entry in ${resolvedOutDir}: ${entry.name}`,
+      );
+    }
   }
 
   const indexPath = path.join(resolvedOutDir, 'index.json');
@@ -389,6 +418,7 @@ export function verifyCompiledDataAgainstManifest(options: {
       manifestPath: resolvedManifestPath,
       manifest,
       index: null,
+      chronicle: null,
       errors,
     };
   }
@@ -410,8 +440,28 @@ export function verifyCompiledDataAgainstManifest(options: {
       manifestPath: resolvedManifestPath,
       manifest,
       index: null,
+      chronicle: null,
       errors,
     };
+  }
+
+  // 5. Load and strictly validate chronicle.json
+  const chroniclePath = path.join(resolvedOutDir, 'chronicle.json');
+  let chronicle: CompiledChronicle | null = null;
+  if (!fs.existsSync(chroniclePath)) {
+    errors.push(`Missing compiled chronicle.json at ${chroniclePath}`);
+  } else {
+    try {
+      chronicle = CompiledChronicleSchema.parse(
+        JSON.parse(fs.readFileSync(chroniclePath, 'utf8')),
+      );
+    } catch (err) {
+      errors.push(
+        `Compiled chronicle.json failed validation (${chroniclePath}): ${
+          err instanceof Error ? err.message : String(err)
+        }`,
+      );
+    }
   }
 
   const manifestIds = manifest.events.map((e) => e.eventId).sort(compareIds);
@@ -423,13 +473,64 @@ export function verifyCompiledDataAgainstManifest(options: {
     );
   }
 
+  // 2. No preview draft flags may leak into production compiled index
+  for (const ev of index.events) {
+    if (ev.isPreviewDraft) {
+      errors.push(
+        `Compiled index.json event "${ev.id}" has isPreviewDraft=true (forbidden in production)`,
+      );
+    }
+  }
+
+  // 3. Empty corpus assertions
   if (manifestIds.length === 0) {
     const nonZeroStats = Object.entries(index.stats).filter(([, v]) => v !== 0);
     if (nonZeroStats.length > 0) {
       errors.push(
-        `Empty manifest requires all 7 index.json stats to be 0, found: ${nonZeroStats
+        `Empty manifest requires all index.json stats to be 0, found: ${nonZeroStats
           .map(([k, v]) => `${k}=${v}`)
           .join(', ')}`,
+      );
+    }
+    if (index.yearRange !== null) {
+      errors.push(
+        `Empty manifest requires index.json yearRange to be null`,
+      );
+    }
+    if (index.figures.length > 0) {
+      errors.push(
+        `Empty manifest requires index.json figures to be empty, found ${index.figures.length}`,
+      );
+    }
+    if (index.yearStats.length > 0) {
+      errors.push(
+        `Empty manifest requires index.json yearStats to be empty, found ${index.yearStats.length}`,
+      );
+    }
+    if (chronicle && chronicle.entries.length > 0) {
+      errors.push(
+        `Empty manifest requires chronicle.json entries to be empty, found ${chronicle.entries.length}`,
+      );
+    }
+  }
+
+  // 4. Figure integrity & anti-orphan assertions
+  if (index.stats.totalFigures !== index.figures.length) {
+    errors.push(
+      `index.json stats.totalFigures (${index.stats.totalFigures}) does not match figures.length (${index.figures.length})`,
+    );
+  }
+
+  const referencedFigureIds = new Set<string>();
+  for (const ev of index.events) {
+    for (const fig of ev.figures) {
+      referencedFigureIds.add(fig.id);
+    }
+  }
+  for (const fig of index.figures) {
+    if (fig.totalEventCount < 1 || !referencedFigureIds.has(fig.id)) {
+      errors.push(
+        `Compiled index.json contains orphan or unreferenced figure "${fig.id}"`,
       );
     }
   }
@@ -445,6 +546,21 @@ export function verifyCompiledDataAgainstManifest(options: {
   for (const id of manifestIds) {
     if (!indexIdSet.has(id)) {
       errors.push(`Compiled index.json is missing manifested event "${id}"`);
+    }
+  }
+
+  const chronicleByEventId = new Map<string, CompiledChronicle['entries']>();
+  if (chronicle) {
+    for (const entry of chronicle.entries) {
+      if (!manifestIdSet.has(entry.eventId)) {
+        errors.push(
+          `Compiled chronicle.json contains entry "${entry.entryId}" for unmanifested event "${entry.eventId}"`,
+        );
+        continue;
+      }
+      const list = chronicleByEventId.get(entry.eventId) ?? [];
+      list.push(entry);
+      chronicleByEventId.set(entry.eventId, list);
     }
   }
 
@@ -482,6 +598,38 @@ export function verifyCompiledDataAgainstManifest(options: {
           `Compiled event JSON "${eventJsonPath}" has mismatched event.id "${compiled.event.id}"`,
         );
       }
+
+      if (chronicle) {
+        const eventChronicleEntries = chronicleByEventId.get(id) ?? [];
+        const timelineIds = compiled.timeline
+          .map((t) => t.id)
+          .sort(compareIds);
+        const chronicleIds = eventChronicleEntries
+          .map((t) => t.entryId)
+          .sort(compareIds);
+
+        if (
+          timelineIds.length !== chronicleIds.length ||
+          timelineIds.some((tid, idx) => tid !== chronicleIds[idx])
+        ) {
+          errors.push(
+            `chronicle.json entries for event "${id}" do not match events/${id}.json timeline 1-to-1`,
+          );
+        }
+
+        const eventFigureIdSet = new Set(
+          (compiled.event.figures ?? []).map((f) => f.id),
+        );
+        for (const cEntry of eventChronicleEntries) {
+          for (const fid of cEntry.figureIds) {
+            if (!eventFigureIdSet.has(fid)) {
+              errors.push(
+                `chronicle.json entry "${cEntry.entryId}" in event "${id}" references figureId "${fid}" not declared in event.figures`,
+              );
+            }
+          }
+        }
+      }
     } catch (err) {
       errors.push(
         `Compiled event JSON failed validation (${eventJsonPath}): ${
@@ -497,6 +645,7 @@ export function verifyCompiledDataAgainstManifest(options: {
     manifestPath: resolvedManifestPath,
     manifest,
     index,
+    chronicle,
     errors,
   };
 }
