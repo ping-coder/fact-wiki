@@ -9,6 +9,10 @@ timeline:
       - ev-mf06-01
     claimIds:
       - sc-mf06-labour-duration
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
 
   - id: tl-mf06-02
     dateDisplay: "约1906年（斯诺记13岁左右）"
@@ -24,6 +28,11 @@ timeline:
     claimIds:
       - sc-mf06-pond-confrontation
       - cl-mf06-patriarchal-tension
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
+      - wen-suqin
 
   - id: tl-mf06-03
     dateDisplay: "1907年—1909年夏"
@@ -38,6 +47,10 @@ timeline:
     claimIds:
       - sc-mf06-labour-duration
       - sc-mf06-reform-books-reschooling
+    scope: core
+    figureIds:
+      - mao-zedong
+      - zheng-guanying
 
   - id: tl-mf06-04
     dateDisplay: "1907年末或1908年"
@@ -53,6 +66,12 @@ timeline:
     claimIds:
       - sc-mf06-marriage-ritual-status
       - sc-mf06-marriage-date-cohab-uncertain
+    scope: core
+    figureIds:
+      - mao-zedong
+      - luo-yixiu
+      - mao-yichang
+      - wen-suqin
 
   - id: tl-mf06-05
     dateDisplay: "1909年秋"
@@ -67,6 +86,10 @@ timeline:
     claimIds:
       - sc-mf06-reform-books-reschooling
       - cl-mf06-intellectual-turning-point
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
 
   - id: tl-mf06-06
     dateDisplay: "1910年2月11日（宣统二年正月初二，衔接参考）"
@@ -80,6 +103,10 @@ timeline:
     claimIds:
       - sc-mf06-marriage-ritual-status
       - cl-mf06-arranged-marriage-duality
+    scope: context
+    figureIds:
+      - luo-yixiu
+      - mao-zedong
 
   - id: tl-mf06-07
     dateDisplay: "1910年春—夏（衔接参考）"
@@ -94,6 +121,10 @@ timeline:
     claimIds:
       - sc-mf06-reform-books-reschooling
       - cl-mf06-intellectual-turning-point
+    scope: context
+    figureIds:
+      - mao-zedong
+      - mao-luzhong
 
   - id: tl-mf06-08
     dateDisplay: "1936年夏秋（陕北保安）"
@@ -111,6 +142,10 @@ timeline:
     claimIds:
       - sc-mf06-political-metaphor-retro
       - cl-mf06-oral-boundary
+    scope: historiography
+    figureIds:
+      - mao-zedong
+      - edgar-snow
 
   - id: tl-mf06-09
     dateDisplay: "1941年（民国三十年辛巳）"
@@ -123,3 +158,7 @@ timeline:
     claimIds:
       - sc-mf06-marriage-ritual-status
       - cl-mf06-arranged-marriage-duality
+    scope: historiography
+    figureIds:
+      - mao-zedong
+      - luo-yixiu

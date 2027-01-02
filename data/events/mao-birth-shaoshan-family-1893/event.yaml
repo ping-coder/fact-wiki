@@ -21,4 +21,29 @@ tags:
   - 晚清乡村社会
   - 口述史考辨
   - 阶级定性争议
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
+figures:
+  - id: mao-zedong
+    name: 毛泽东
+    role: protagonist
+    roleLabel: 传主 / 幼年当事人
+  - id: mao-yichang
+    name: 毛贻昌
+    role: key_participant
+    roleLabel: 父亲
+  - id: wen-suqin
+    name: 文素勤（文氏）
+    role: key_participant
+    roleLabel: 母亲
+  - id: mao-enpu
+    name: 毛恩普
+    role: key_participant
+    roleLabel: 祖父
+  - id: mao-zemin
+    name: 毛泽民
+    role: key_participant
+    roleLabel: 大弟（谱行四）/ 1939履历表代填人
+  - id: edgar-snow
+    name: 埃德加·斯诺
+    role: mentioned
+    roleLabel: 1936年口述采访记录者

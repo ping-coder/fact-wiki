@@ -21,4 +21,37 @@ tags:
   - 罗一秀
   - 盛世危言
   - 口述史考辨
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
+figures:
+  - id: mao-zedong
+    name: 毛泽东
+    role: protagonist
+    roleLabel: 传主 / 少年当事人
+  - id: mao-yichang
+    name: 毛贻昌
+    role: key_participant
+    roleLabel: 父亲 / 宗法家长
+  - id: wen-suqin
+    name: 文素勤（文氏）
+    role: key_participant
+    roleLabel: 母亲
+  - id: luo-yixiu
+    name: 罗氏（元配）
+    role: key_participant
+    roleLabel: 包办婚姻元配
+  - id: mao-luzhong
+    name: 毛麓钟
+    role: key_participant
+    roleLabel: 1910春东茅塘塾师，衔接参考
+  - id: zheng-guanying
+    name: 郑观应
+    role: mentioned
+    roleLabel: 《盛世危言》作者
+  - id: feng-guifen
+    name: 冯桂芬
+    role: mentioned
+    roleLabel: 《校邠庐抗议》作者
+  - id: edgar-snow
+    name: 埃德加·斯诺
+    role: mentioned
+    roleLabel: 1936年口述采访记录者

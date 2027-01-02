@@ -20,4 +20,25 @@ tags:
   - 废除科举
   - 旧小说阅读
   - 晚清乡村教育
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
+figures:
+  - id: mao-zedong
+    name: 毛泽东
+    role: protagonist
+    roleLabel: 传主 / 私塾学童
+  - id: mao-yichang
+    name: 毛贻昌
+    role: key_participant
+    roleLabel: 父亲
+  - id: zou-chunpei
+    name: 邹春培
+    role: key_participant
+    roleLabel: 南岸私塾通说塾师
+  - id: mao-luzhong
+    name: 毛麓钟
+    role: key_participant
+    roleLabel: 复学东茅塘塾师，衔接参考
+  - id: edgar-snow
+    name: 埃德加·斯诺
+    role: mentioned
+    roleLabel: 1936年口述采访记录者

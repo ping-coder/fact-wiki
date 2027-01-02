@@ -9,6 +9,8 @@ timeline:
       - ev-mb93-shangwuchang-house
     claimIds:
       - sc-mb93-birth-facts
+    scope: context
+    figureIds: []
 
   - id: tl-mb93-02-grandmother-1884
     dateDisplay: 1884年（清光绪十年四月二十六日）
@@ -20,6 +22,8 @@ timeline:
       - ev-mb93-family-lineage
     claimIds:
       - sc-mb93-birth-facts
+    scope: context
+    figureIds: []
 
   - id: tl-mb93-03-divide-1888
     dateDisplay: 1880年代后期（年份不详；金冲及作17岁当家后）
@@ -33,6 +37,10 @@ timeline:
       - ev-mb93-tangjiatuo-fostering
     claimIds:
       - sc-mb93-early-economic-stage
+    scope: context
+    figureIds:
+      - mao-yichang
+      - mao-enpu
 
   - id: tl-mb93-04-birth-1893
     dateDisplay: 1893年12月26日（光绪十九年十一月十九日辰时）
@@ -48,6 +56,11 @@ timeline:
     claimIds:
       - sc-mb93-birth-facts
       - cl-mb93-birth-and-kin-confirmed
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
+      - wen-suqin
 
   - id: tl-mb93-05-fostering-1895
     dateDisplay: 1893—1902年（拜石在襁褓期；8岁入塾前多在外家）
@@ -61,6 +74,10 @@ timeline:
     claimIds:
       - sc-mb93-fostering-tradition
       - cl-mb93-maternal-childhood-probable
+    scope: core
+    figureIds:
+      - mao-zedong
+      - wen-suqin
 
   - id: tl-mb93-06-zemin-1896
     dateDisplay: 1896年4月3日
@@ -73,6 +90,13 @@ timeline:
       - ev-mb93-rgaspi-1915-wealth
     claimIds:
       - sc-mb93-birth-facts
+    scope: core
+    figureIds:
+      - mao-zemin
+      - mao-yichang
+      - wen-suqin
+      - mao-enpu
+      - mao-zedong
 
   - id: tl-mb93-07-trade-1900
     dateDisplay: 约1899—1901年
@@ -88,6 +112,11 @@ timeline:
     claimIds:
       - sc-mb93-early-economic-stage
       - sc-mb93-mother-buddhism-impact
+    scope: core
+    figureIds:
+      - mao-yichang
+      - mao-zedong
+      - wen-suqin
 
   - id: tl-mb93-08-later-boundary
     dateDisplay: 约1904—1917年（后续对照，不属本时段）
@@ -106,3 +135,9 @@ timeline:
       - sc-mb93-early-rich-peasant
       - cl-mb93-no-backdating-wealth
       - cl-mb93-class-label-anachronistic
+    scope: context
+    figureIds:
+      - mao-yichang
+      - mao-enpu
+      - mao-zedong
+      - wen-suqin

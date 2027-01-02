@@ -3,31 +3,31 @@
   "events": [
     {
       "eventId": "mao-birth-shaoshan-family-1893",
-      "batchId": "batch-2027-001",
-      "approvedAt": "2027-01-02T03:40:33.949Z",
-      "contentSha256": "b1e2b88b58412d937028c5bca3332f9fb43bd20fd6bbad733c2affbae46af6d5",
-      "revision": 1
+      "batchId": "batch-2027-002-wave1-archive-meta",
+      "approvedAt": "2027-01-02T08:47:49.957Z",
+      "contentSha256": "a5792d27a538a52be66a604c0ee86b875daae2cd7623401b944f28c70ed175e1",
+      "revision": 2
     },
     {
       "eventId": "mao-father-conflict-family-labour-1906-1909",
-      "batchId": "batch-2027-001",
-      "approvedAt": "2027-01-02T03:40:33.949Z",
-      "contentSha256": "a44fd878c6091f33dfb7fd263a9c8e76fd0ea11050b7a8d31a3191fc3b50ece5",
-      "revision": 1
+      "batchId": "batch-2027-002-wave1-archive-meta",
+      "approvedAt": "2027-01-02T08:47:49.957Z",
+      "contentSha256": "0ff72efbf1786a292918f1abb5687f1ad86b753710e83fded6e7df6475862bc9",
+      "revision": 2
     },
     {
       "eventId": "mao-hunan-famine-gelaohui-1906-1910",
-      "batchId": "batch-2027-001",
-      "approvedAt": "2027-01-02T03:54:45.348Z",
-      "contentSha256": "6d509bb7103c668cbe4d8037cbed93ae2efb70fa3cfe4c2733d9ed18a6f9de74",
-      "revision": 1
+      "batchId": "batch-2027-002-wave1-archive-meta",
+      "approvedAt": "2027-01-02T08:47:49.957Z",
+      "contentSha256": "aa602445c21a3a0a1ed7be351184b07961a81b3ef49087c9f9648390dafc43e8",
+      "revision": 2
     },
     {
       "eventId": "mao-sishu-education-rebellion-1902-1906",
-      "batchId": "batch-2027-001",
-      "approvedAt": "2027-01-02T03:40:33.949Z",
-      "contentSha256": "a0d0630bbe29b019ebc0941e99d5dcf798dde58d21659c37efad25f80e5492b2",
-      "revision": 1
+      "batchId": "batch-2027-002-wave1-archive-meta",
+      "approvedAt": "2027-01-02T08:47:49.957Z",
+      "contentSha256": "9a3af066d5e5398696843989c15a235c9c94dc9585ed777d75218c08a12d1f27",
+      "revision": 2
     }
   ]
 }

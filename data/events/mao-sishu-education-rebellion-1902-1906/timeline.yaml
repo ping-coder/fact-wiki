@@ -12,6 +12,10 @@ timeline:
     claimIds:
       - sc-ms02-01
       - sc-ms02-02
+    scope: core
+    figureIds:
+      - mao-zedong
+      - zou-chunpei
 
   - id: tl-ms02-02
     dateDisplay: "1904年1月（清光绪二十九年十一月）"
@@ -23,6 +27,8 @@ timeline:
       - ev-ms02-14
     claimIds:
       - cl-ms02-04
+    scope: context
+    figureIds: []
 
   - id: tl-ms02-03
     dateDisplay: "约1903—1904年（自述10岁）"
@@ -36,6 +42,11 @@ timeline:
     claimIds:
       - sc-ms02-05
       - cl-ms02-03
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
+      - zou-chunpei
 
   - id: tl-ms02-04
     dateDisplay: "1904年秋—1906年夏"
@@ -52,6 +63,9 @@ timeline:
       - sc-ms02-02
       - sc-ms02-03a
       - sc-ms02-03b
+    scope: core
+    figureIds:
+      - mao-zedong
 
   - id: tl-ms02-05
     dateDisplay: "1905年9月2日（清光绪三十一年八月初四）"
@@ -63,6 +77,8 @@ timeline:
       - ev-ms02-01
     claimIds:
       - cl-ms02-04
+    scope: core
+    figureIds: []
 
   - id: tl-ms02-06
     dateDisplay: "1906年秋—1906年底（另说1907年离塾）"
@@ -80,6 +96,10 @@ timeline:
     claimIds:
       - sc-ms02-01
       - cl-ms02-02
+    scope: core
+    figureIds:
+      - mao-zedong
+      - mao-yichang
 
   - id: tl-ms02-07
     dateDisplay: "1909年秋—1910年（衔接参考）"
@@ -93,6 +113,10 @@ timeline:
     claimIds:
       - sc-ms02-01
       - cl-ms02-01
+    scope: context
+    figureIds:
+      - mao-zedong
+      - mao-luzhong
 
   - id: tl-ms02-08
     dateDisplay: "1936年—1972年（史料形成期）"
@@ -110,6 +134,10 @@ timeline:
     claimIds:
       - cl-ms02-02
       - cl-ms02-04
+    scope: historiography
+    figureIds:
+      - mao-zedong
+      - edgar-snow
 
   - id: tl-ms02-09
     dateDisplay: "2006年5月25日（文保登录）"
@@ -121,3 +149,5 @@ timeline:
       - ev-ms02-02
     claimIds:
       - cl-ms02-04
+    scope: historiography
+    figureIds: []
