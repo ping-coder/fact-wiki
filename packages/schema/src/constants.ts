@@ -33,6 +33,14 @@ export const SORTED_EVENT_YAML_FILES = [
 
 export const PUBLISHED_MANIFEST_SCHEMA_VERSION = '1.0.0' as const;
 
+export const SITE_INDEX_SCHEMA_VERSION = '1.1.0' as const;
+export const CHRONICLE_SCHEMA_VERSION = '1.0.0' as const;
+export const FIGURES_REGISTRY_SCHEMA_VERSION = '1.0.0' as const;
+export const CURATION_CONFIG_SCHEMA_VERSION = '1.0.0' as const;
+
+export const DEFAULT_FIGURES_REL_PATH = 'data/figures.yaml' as const;
+export const DEFAULT_CURATION_REL_PATH = 'data/curation.yaml' as const;
+
 export const TMS_CONSTANTS = {
   SCHEMA_VERSION: '1.0.0',
   REPO_URL: 'https://github.com/ping-coder/fact-wiki',
