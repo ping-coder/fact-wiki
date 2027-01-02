@@ -9,6 +9,9 @@ timeline:
       - ev-mh06-1906-flood
     claimIds:
       - sc-mh06-1906-crisis
+    scope: core
+    figureIds:
+      - pang-hongshu
 
   - id: tl-mh06-02
     dateDisplay: 1906年12月4日（光绪三十二年十月十九日）
@@ -20,6 +23,9 @@ timeline:
       - ev-mh06-pingliuli-uprising
     claimIds:
       - sc-mh06-1906-crisis
+    scope: core
+    figureIds:
+      - cen-chunming
 
   - id: tl-mh06-03
     dateDisplay: 1906年底—1907年5月（光绪三十二年十一月至三十三年四月）
@@ -31,6 +37,10 @@ timeline:
       - ev-mh06-pingliuli-uprising
     claimIds:
       - sc-mh06-1906-crisis
+    scope: core
+    figureIds:
+      - liu-daoyi
+      - cen-chunming
 
   - id: tl-mh06-04
     dateDisplay: 1909年7—10月（宣统元年五至八月）
@@ -42,6 +52,9 @@ timeline:
       - ev-mh06-1909-flood-embargo
     claimIds:
       - sc-mh06-1909-1910-structural
+    scope: core
+    figureIds:
+      - cen-chunming
 
   - id: tl-mh06-05
     dateDisplay: 1910年3月（宣统二年二月）
@@ -55,6 +68,9 @@ timeline:
       - ev-mh06-xiangtan-spillover-1910
     claimIds:
       - sc-mh06-1909-1910-structural
+    scope: core
+    figureIds:
+      - cen-chunming
 
   - id: tl-mh06-06
     dateDisplay: 1910年4月13—15日（宣统二年三月初四至初六）
@@ -72,6 +88,10 @@ timeline:
     claimIds:
       - sc-mh06-changsha-riot-facts
       - sc-mh06-elite-fracture
+    scope: core
+    figureIds:
+      - zhuang-gengliang
+      - cen-chunming
 
   - id: tl-mh06-07
     dateDisplay: 1910年4月17日—5月12日（宣统二年三月初八至四月初四）
@@ -87,6 +107,11 @@ timeline:
     claimIds:
       - sc-mh06-changsha-riot-facts
       - cl-mh06-xiangtan-exposure
+    scope: core
+    figureIds:
+      - cen-chunming
+      - yang-wending
+      - ruicheng
 
   - id: tl-mh06-08
     dateDisplay: 1910年5月27日—6月3日（宣统二年四月十九至二十六日）
@@ -99,6 +124,14 @@ timeline:
     claimIds:
       - sc-mh06-elite-fracture
       - cl-mh06-hunan-macro-crisis
+    scope: core
+    figureIds:
+      - ruicheng
+      - cen-chunming
+      - zhuang-gengliang
+      - wang-xianqian
+      - ye-dehui
+      - tan-yankai
 
   - id: tl-mh06-09
     dateDisplay: 1910年5—8月（兼及花石案与韶山口述插曲系年悬案）
@@ -117,3 +150,9 @@ timeline:
       - cl-mh06-hunan-macro-crisis
       - cl-mh06-pang-case-factual
       - cl-mh06-shaoshan-rice-seized
+    scope: core
+    figureIds:
+      - ruicheng
+      - yang-wending
+      - mao-zedong
+      - mao-yichang

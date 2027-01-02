@@ -24,4 +24,53 @@ tags:
   - 官绅博弈
   - 毛泽东早年
   - 口述史考证
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
+figures:
+  - id: mao-zedong
+    name: 毛泽东
+    role: protagonist
+    roleLabel: 传主 / 1936年口述回忆者
+  - id: mao-yichang
+    name: 毛贻昌
+    role: key_participant
+    roleLabel: 父亲 / 口述运米当事方
+  - id: cen-chunming
+    name: 岑春蓂
+    role: key_participant
+    roleLabel: 湖南巡抚
+  - id: pang-hongshu
+    name: 庞鸿书
+    role: key_participant
+    roleLabel: 1906年湖南巡抚
+  - id: zhuang-gengliang
+    name: 庄赓良
+    role: key_participant
+    roleLabel: 湖南布政使
+  - id: wang-xianqian
+    name: 王先谦
+    role: key_participant
+    roleLabel: 长沙旧绅
+  - id: ye-dehui
+    name: 叶德辉
+    role: key_participant
+    roleLabel: 长沙旧绅
+  - id: ruicheng
+    name: 瑞澂
+    role: key_participant
+    roleLabel: 湖广总督
+  - id: yang-wending
+    name: 杨文鼎
+    role: key_participant
+    roleLabel: 湖南巡抚（1910年4月暂署，6月实授）
+  - id: tan-yankai
+    name: 谭延闿
+    role: mentioned
+    roleLabel: 湖南咨议局议长
+  - id: liu-daoyi
+    name: 刘道一
+    role: mentioned
+    roleLabel: 萍浏醴案正法革命党人
+  - id: edgar-snow
+    name: 埃德加·斯诺
+    role: mentioned
+    roleLabel: 1936年口述采访记录者

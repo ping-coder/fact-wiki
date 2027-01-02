@@ -1,0 +1,302 @@
+schemaVersion: 1.0.0
+figures:
+  - id: cen-chunming
+    name: 岑春蓂
+    aliases:
+      - 尧阶
+    deathYear: 1944
+    birthDisplay: 生年存异说（1865/1868等）
+    deathDisplay: 1944年（民国三十三年）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 晚清官员
+      - 地方治理
+    briefBio: 字尧阶，广西西林人，岑毓英五子。1906—1910年任湖南巡抚，任内经历萍浏醴起义镇压与1910年长沙抢米风潮，事后先行开缺寻革职。生年诸说不一（《西林岑氏族谱》作1865、《中国历史大辞典·清史卷》作1868、履历档官年推1860）；卒于1944年。
+  - id: edgar-snow
+    name: 埃德加·斯诺
+    aliases:
+      - Edgar Snow
+      - Edgar Parks Snow
+    birthYear: 1905
+    deathYear: 1972
+    birthDisplay: 1905年7月19日（一说17日）
+    deathDisplay: 1972年2月15日
+    era: modern
+    eraLabel: 近现代
+    domains:
+      - 新闻
+      - 中国研究
+    briefBio: 美国记者与作家，1936年夏秋在陕北保安采访毛泽东（吴亮平现场口译），据此撰成《红星照耀中国》（Red Star Over
+      China，1937年初版），是研究毛泽东早年经历最重要的口述史源之一。生于1905年7月19日（一说17日），卒于1972年2月15日。
+  - id: feng-guifen
+    name: 冯桂芬
+    aliases:
+      - 林一
+      - 景亭
+    birthYear: 1809
+    deathYear: 1874
+    birthDisplay: 1809年（嘉庆十四年）
+    deathDisplay: 1874年（同治十三年）
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 思想
+      - 学术
+    briefBio: 字林一，号景亭，江苏吴县人，道光二十年一甲二名进士。晚清早期改良思想代表人物之一，著《校邠庐抗议》《显志堂诗文集》等。生于1809年，卒于1874年。
+  - id: liu-daoyi
+    name: 刘道一
+    aliases:
+      - 炳生
+      - 锄非
+    deathYear: 1906
+    birthDisplay: 生年存异说（1884/1885）
+    deathDisplay: 1906年12月31日（光绪三十二年十一月十六日）
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 革命
+    briefBio: 字号炳生、锄非，湖南衡山人，晚清留日学生、革命党人（后世研究称同盟会员）。1906年萍浏醴起义后在长沙被捕正法（《申报》1907年1月2日专电及1月12日报道确认）。生年一作1884，《清代人物生卒年表》作1885；卒于1906年12月31日。
+  - id: luo-yixiu
+    name: 罗氏（元配）
+    aliases:
+      - 元配罗氏
+      - 罗一秀
+      - 罗一姑
+    birthYear: 1889
+    deathYear: 1910
+    birthDisplay: 1889年10月20日（光绪十五年九月二十六日）
+    deathDisplay: 1910年2月11日（宣统二年正月初二）
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 乡村社会
+    briefBio: 罗合楼长女，毛泽东包办婚姻元配。1941年四修《韶山毛氏族谱》仅记“元配罗氏”，不载“罗一秀”之名；生于光绪十五年九月二十六日（1889年10月20日），卒于宣统二年正月初二（1910年2月11日）。
+  - id: mao-enpu
+    name: 毛恩普
+    aliases:
+      - 寅宾
+      - 翼臣
+    birthYear: 1846
+    deathYear: 1904
+    birthDisplay: 1846年5月22日（道光二十六年四月二十七日）
+    deathDisplay: 1904年11月23日（光绪三十年十月十七日）
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 乡村社会
+    briefBio: 毛泽东祖父，湖南湘潭韶山毛氏，字寅宾、号翼臣。生于道光二十六年四月二十七日（1846年5月22日），卒于光绪三十年十月十七日（1904年11月23日）。
+  - id: mao-luzhong
+    name: 毛麓钟
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 乡土教育
+    briefBio: 韶山秀才，毛泽东东茅塘私塾师（堂伯父，金冲及传作堂叔），1910年春授其经史时论。确切生卒年与字号未见权威记载。
+  - id: mao-yichang
+    name: 毛贻昌
+    aliases:
+      - 毛顺生
+      - 良弼
+    birthYear: 1870
+    deathYear: 1920
+    birthDisplay: 1870年10月15日（同治九年九月二十一日）
+    deathDisplay: 1920年1月23日（农历己未年十二月初三）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 乡村社会
+      - 农商
+    briefBio: 毛泽东之父，湖南湘潭韶山冲人，字顺生、号良弼，清末农商兼营者。生于同治九年九月二十一日（1870年10月15日），卒于农历己未年十二月初三（公历1920年1月23日）。
+  - id: mao-zedong
+    name: 毛泽东
+    aliases:
+      - 咏芝
+      - 润之
+      - 石三伢子
+    birthYear: 1893
+    deathYear: 1976
+    birthDisplay: 1893年12月26日（光绪十九年十一月十九日）
+    deathDisplay: 1976年9月9日
+    era: modern
+    eraLabel: 近现代
+    domains:
+      - 政治
+      - 革命
+      - 思想
+    briefBio: 中国近现代政治家、革命家与思想家，湖南湘潭韶山冲人。族谱记派名泽东、字咏芝（后多作润之）、行三；生于1893年12月26日（光绪十九年十一月十九日辰时），卒于1976年9月9日。
+    lifeStages:
+      - label: 幼年（入塾前）
+        startYear: 1893
+        endYear: 1901
+      - label: 私塾、辍学务农与复学
+        startYear: 1902
+        endYear: 1910
+  - id: mao-zemin
+    name: 毛泽民
+    aliases:
+      - 毛泽铭
+      - 周彬
+      - 咏莲
+    birthYear: 1896
+    deathYear: 1943
+    birthDisplay: 1896年4月3日
+    deathDisplay: 1943年9月27日
+    era: modern
+    eraLabel: 近现代
+    domains:
+      - 革命
+      - 财政金融
+    briefBio: 毛泽东之弟（族谱作毛泽铭，行四；在新疆工作期间化名周彬）。1896年4月3日生于湖南湘潭韶山冲，1939年12月曾代填共产国际《个人履历表》，1943年9月27日在新疆被盛世才杀害。
+  - id: pang-hongshu
+    name: 庞鸿书
+    aliases:
+      - 渠盦
+      - 渠庵
+      - 仲叩
+      - 郦亭
+      - 劬庵
+    birthYear: 1848
+    deathYear: 1915
+    birthDisplay: 1848年（道光二十八年）
+    deathDisplay: 1915年（民国四年）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 晚清官员
+      - 地方治理
+    briefBio: 字渠盦（一作渠庵）、仲叩、劬庵，号郦亭，江苏常熟人，光绪六年进士。1905年起护理、署理湖南巡抚，1906年1月实授（后调贵州巡抚），曾奏报湘省特大水灾并奏请开捐筹赈、会奏保奖湘省办匪员弁。生于1848年，卒于1915年。
+  - id: ruicheng
+    name: 瑞澂
+    aliases:
+      - 莘儒
+      - 恕斋
+    deathYear: 1912
+    birthDisplay: 生年存异说（1864/1863）
+    deathDisplay: 1912年7月（旧说1915）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 晚清官员
+      - 地方治理
+    briefBio: 博尔济吉特氏，字莘儒，室名恕斋，满洲正黄旗人，清末湖广总督。1910年长沙抢米风潮期间派鄂军赴湘弹压，会同杨文鼎参办湘省文武官员，并专折参劾王先谦、叶德辉等湘绅；1911年武昌起义后出逃日本，旋回上海寓居，1912年7月病卒（据当期《申报》；江庆柏《清代人物生卒年表》亦作民国元年）。中研院人名权威作1915，与《清史稿》“居上海四年，病卒”推算相合，均与当期报道不合。生年中研院与江庆柏年表作同治三年（1864），Rhoads《Manchus
+      & Han》作1863，暂不定。
+  - id: tan-yankai
+    name: 谭延闿
+    aliases:
+      - 组庵
+      - 祖庵
+    birthYear: 1880
+    deathYear: 1930
+    birthDisplay: 1880年1月25日（光绪五年十二月十四日）
+    deathDisplay: 1930年9月22日
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 政治
+      - 立宪
+      - 士绅
+    briefBio: 字组庵（亦作祖庵），湖南茶陵人，光绪三十年进士。清末任湖南咨议局议长，1910年长沙抢米风潮后电请覆查惩办士绅一案，遭清廷传旨严行申饬。生于光绪五年十二月十四日（公历1880年1月25日；部分年表按农历年作1879），卒于1930年9月22日。
+  - id: wang-xianqian
+    name: 王先谦
+    aliases:
+      - 益吾
+      - 葵园
+      - 王遯
+    birthYear: 1842
+    deathYear: 1918
+    birthDisplay: 1842年（道光二十二年）
+    deathDisplay: 1918年1月8日（丁巳年农历十一月二十六日）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 经学
+      - 史学
+      - 士绅
+    briefBio: 字益吾，号葵园，辛亥后改名遯，湖南长沙人，同治四年进士，官至国子监祭酒。1910年长沙抢米风潮后被瑞澂参奏降五级调用（本人否认“梗议”及参与拟电）。卒于丁巳年农历十一月二十六日，折合公历1918年1月8日（部分资料按农历年作1917）。
+  - id: wen-suqin
+    name: 文素勤（文氏）
+    aliases:
+      - 文氏
+      - 文七妹
+      - 文其美
+    birthYear: 1867
+    deathYear: 1919
+    birthDisplay: 1867年2月12日（同治六年正月初八）
+    deathDisplay: 1919年10月5日（农历己未年八月十二日）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 乡村社会
+    briefBio: 毛泽东之母，湖南湘乡人，生于同治六年正月初八（1867年2月12日），卒于1919年10月5日。清末民国族谱与墓碑均仅记“文氏”；“文七妹”系1936年斯诺记作
+      Wen Ch'i-mei（中译本音译作“文其美”，系讹传）经后世访谈考定之称谓；“文素勤”始见1939年毛泽民俄藏《个人履历表》。
+  - id: yang-wending
+    name: 杨文鼎
+    aliases:
+      - 俊卿
+      - 晋卿
+    birthYear: 1853
+    birthDisplay: 1853年12月15日（咸丰三年十一月十五日）
+    deathDisplay: 宣统三年（1911年末或1912年初），确切卒日未详
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 晚清官员
+      - 地方治理
+    briefBio: 字俊卿（《清代职官年表》作晋卿），云南蒙自人，光绪五年举人。1910年4月由湖北布政使暂署湖南巡抚，6月实授，处理长沙抢米风潮善后、平粜与赔款筹借；1911年8月与余诚格对调陕西巡抚，未到任，11月30日以衰病奉旨准开缺。据中研院人名权威转录《光绪己卯顺天乡试录》，生于咸丰三年十一月十五日（1853年12月15日）；同库记卒于宣统三年（公历1911年末或1912年初），确切卒日未详。
+  - id: ye-dehui
+    name: 叶德辉
+    aliases:
+      - 焕彬
+      - 郋园
+    birthYear: 1864
+    deathYear: 1927
+    birthDisplay: 1864年（同治三年）
+    deathDisplay: 1927年4月11日
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 藏书目录
+      - 经学
+      - 士绅
+    briefBio: 字焕彬，号郋园，湖南湘潭人（祖籍江苏吴县），光绪十八年进士。清末湖南学者、藏书家与旧绅代表，1910年长沙抢米风潮后被参以“积谷万余石，不肯减价售出”革职交地方官严加管束。1927年4月11日在长沙被处决（当期北京电另作10日）。
+  - id: zheng-guanying
+    name: 郑观应
+    aliases:
+      - 郑官应
+      - 正翔
+      - 陶斋
+    birthYear: 1842
+    deathYear: 1921
+    birthDisplay: 1842年7月24日（道光二十二年六月十七日）
+    deathDisplay: 1921年6月14日（旧说1922）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 思想
+      - 实业
+      - 维新
+    briefBio: 谱名官应，字正翔，号陶斋，广东香山人。晚清维新思想家、实业家，著《盛世危言》（据毛泽东1936年口述，该书对其早年复学愿望产生重要影响）。据1921年《申报》亲属讣告（辛酉年夏历五月初九），卒于1921年6月14日（旧说及部分权威库仍沿作1922）。
+  - id: zhuang-gengliang
+    name: 庄赓良
+    aliases:
+      - 心安
+      - 醒菴
+      - 栩园老人
+    birthYear: 1839
+    deathYear: 1917
+    birthDisplay: 1839年（道光十九年）
+    deathDisplay: 1917年（民国六年）
+    era: modern
+    eraLabel: 清末民初
+    domains:
+      - 晚清官员
+      - 地方治理
+    briefBio: 字心安、醒菴，号栩园老人，江苏阳湖人。清末任湖南布政使，1910年4月长沙抢米风潮中曾权宜以“署院庄”名义出示平粜安抚，事后经吏部议覆革职。生于1839年，卒于1917年。
+  - id: zou-chunpei
+    name: 邹春培
+    era: modern
+    eraLabel: 晚清
+    domains:
+      - 乡土教育
+    briefBio: 韶山南岸私塾塾师。据后世通说为1902年毛泽东入塾启蒙之师（1936年斯诺自述与1949年萧三本均未载塾师姓名）。生卒年不详（未见权威史料记载）。
