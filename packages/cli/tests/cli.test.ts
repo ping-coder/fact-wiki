@@ -13,9 +13,14 @@ import {
   PUBLISHED_MANIFEST_SCHEMA_VERSION,
   SITE_INDEX_SCHEMA_VERSION,
   sortEventSummaries,
+  type CompiledEventSummary,
+  type EvaluationState,
+  type EventData,
+  type TopKeystoneSummary,
 } from '@factwiki/schema';
 import {
   computeEventContentSha256,
+  computeEventHotness,
   loadPublishedManifest,
   runBuild,
   runDiff,
@@ -500,50 +505,336 @@ describe('@factwiki/cli — validate, build, diff (isolated fictional fixtures)'
     expect(failedExit).toBe(1);
   });
 
-  it('reproduces the exact SDD §2.2 Wave 1 hotness table deterministically for the 4 production events', () => {
-    const tmp = makeTempDir('factwiki-wave1-hotness-');
-    const prodEventsDir = path.resolve(CLI_DIR, '../../data/events');
-    const prodManifestPath = path.resolve(
-      CLI_DIR,
-      '../../data/published-manifest.json',
-    );
-    const outDir1 = path.join(tmp, 'out1');
-    const outDir2 = path.join(tmp, 'out2');
+  it('reproduces the exact SDD §2.2 worked hotness table, ranking, and hotReasons from pure in-memory inputs', () => {
+    interface SyntheticHotnessSpec {
+      id: string;
+      startYear: number;
+      endYear: number;
+      approvedAt: string;
+      sourcesCount: number;
+      evidenceCount: number;
+      contestedEvidenceCount: number;
+      claimsCount: number;
+      contestedClaimsCount: number;
+      conclusionCount: number;
+      argumentsCount: number;
+      contradictsCount: number;
+      perspectivesCount: number;
+      topKeystone: TopKeystoneSummary;
+    }
+
+    const buildSyntheticSummary = (
+      spec: SyntheticHotnessSpec,
+      generatedAt: string,
+    ): CompiledEventSummary => {
+      const sources: EventData['sources'] = Array.from(
+        { length: spec.sourcesCount },
+        (_, i) => ({
+          id: `src-${i + 1}`,
+          title: `Synthetic Source ${i + 1}`,
+          author: 'Author',
+          year: String(spec.startYear),
+          tier: 'primary',
+          archiveOrCitation: 'Archive',
+          reliability: 0.9,
+          biasNote: 'None',
+        }),
+      );
+
+      const evidence: EventData['evidence'] = Array.from(
+        { length: spec.evidenceCount },
+        (_, i) => ({
+          id: `ev-${i + 1}`,
+          title: `Synthetic Evidence ${i + 1}`,
+          summary: 'Evidence summary.',
+          detail: 'Evidence detail text.',
+          sourceIds: ['src-1'],
+          status: i < spec.contestedEvidenceCount ? 'contested' : 'verified',
+          baseConfidence: 85,
+          category: 'documentary',
+          falsificationCriteria: 'Falsification criteria.',
+          tags: [],
+        }),
+      );
+
+      const claims: EventData['claims'] = Array.from(
+        { length: spec.claimsCount },
+        (_, i) => ({
+          id: `cl-${i + 1}`,
+          title: `Synthetic Claim ${i + 1}`,
+          statement: 'Claim statement.',
+          detail: 'Claim detail text.',
+          layer: i < spec.conclusionCount ? 'conclusion' : 'sub_claim',
+          priorNote: 'Prior note.',
+          tags: [],
+        }),
+      );
+
+      const args: EventData['arguments'] = Array.from(
+        { length: spec.argumentsCount },
+        (_, i) => ({
+          id: `arg-${i + 1}`,
+          fromId: 'ev-1',
+          toId: 'cl-1',
+          relation: i < spec.contradictsCount ? 'contradicts' : 'supports',
+          weight: 0.7,
+          warrant: 'Warrant.',
+        }),
+      );
+
+      const perspectives: EventData['perspectives'] = Array.from(
+        { length: spec.perspectivesCount },
+        (_, i) => ({
+          id: `persp-${i + 1}`,
+          school: `School ${i + 1}`,
+          summary: 'School summary.',
+          proponents: ['Scholar'],
+          reliesOnEvidenceIds: ['ev-1'],
+          challengedByEvidenceIds: [],
+          supportedClaimIds: ['cl-1'],
+        }),
+      );
+
+      const eventData: EventData = {
+        event: {
+          id: spec.id,
+          title: `Synthetic ${spec.id}`,
+          subtitle: 'Subtitle',
+          dateDisplay: `${spec.startYear}年`,
+          startYear: spec.startYear,
+          endYear: spec.endYear,
+          era: 'modern',
+          region: '测试区',
+          category: 'social_history',
+          summary: 'Synthetic summary text for hotness table verification.',
+          coreQuestion: 'Core question?',
+          tags: ['synthetic'],
+          lastUpdated: '2027-01-02',
+        },
+        sources,
+        evidence,
+        claims,
+        arguments: args,
+        timeline: [],
+        perspectives,
+      };
+
+      const baselineEvidence: EvaluationState['evidence'] = {};
+      for (const ev of evidence) {
+        baselineEvidence[ev.id] = {
+          id: ev.id,
+          originalStatus: ev.status,
+          effectiveStatus: ev.status,
+          originalBaseConfidence: ev.baseConfidence,
+          effectiveBaseConfidence: ev.baseConfidence,
+          effectiveStrength: 0.8,
+          effectiveConfidence: 80,
+          isOverridden: false,
+          isBroken: false,
+        };
+      }
+
+      const baselineClaims: EvaluationState['claims'] = {};
+      for (let i = 0; i < claims.length; i += 1) {
+        const cl = claims[i]!;
+        const status =
+          i < spec.contestedClaimsCount ? 'contested' : 'established';
+        baselineClaims[cl.id] = {
+          id: cl.id,
+          layer: cl.layer,
+          status,
+          effectiveStrength: status === 'contested' ? 0.5 : 0.85,
+          effectiveConfidence: status === 'contested' ? 50 : 85,
+          positiveMass: 1,
+          maxPositiveMass: 1,
+          positiveScore: 0.8,
+          requiresGate: 1,
+          defeaterMass: 0,
+          defeaterFactor: 1,
+          qualifierFactor: 1,
+          brokenRequirementIds: [],
+          brokenPremiseIds: [],
+          incomingContributions: [],
+        };
+      }
+
+      const baseline: EvaluationState = {
+        eventId: spec.id,
+        overrides: {},
+        evidence: baselineEvidence,
+        claims: baselineClaims,
+        perspectives: {},
+        summary: {
+          totalEvidence: evidence.length,
+          refutedEvidenceCount: 0,
+          overriddenEvidenceCount: 0,
+          totalClaims: claims.length,
+          totalConclusions: spec.conclusionCount,
+          conclusionStatusCounts: {
+            established: 0,
+            probable: spec.conclusionCount,
+            contested: 0,
+            weakened: 0,
+            collapsed: 0,
+          },
+          avgConclusionConfidence: 70,
+        },
+      };
+
+      const hotness = computeEventHotness({
+        eventData,
+        baseline,
+        topKeystone: spec.topKeystone,
+        conclusionCount: spec.conclusionCount,
+        generatedAt,
+        publishedAt: spec.approvedAt,
+        isPreviewDraft: false,
+        featured: false,
+      });
+
+      return {
+        id: spec.id,
+        title: eventData.event.title,
+        subtitle: eventData.event.subtitle,
+        dateDisplay: eventData.event.dateDisplay,
+        startYear: spec.startYear,
+        endYear: spec.endYear,
+        era: eventData.event.era,
+        region: eventData.event.region,
+        category: eventData.event.category,
+        summary: eventData.event.summary,
+        coreQuestion: eventData.event.coreQuestion,
+        tags: eventData.event.tags,
+        lastUpdated: eventData.event.lastUpdated,
+        publishedAt: spec.approvedAt,
+        revision: 1,
+        isPreviewDraft: false,
+        featured: false,
+        hotnessScore: hotness.hotnessScore,
+        hotnessBreakdown: hotness.hotnessBreakdown,
+        hotReasonKind: hotness.hotReasonKind,
+        hotReason: hotness.hotReason,
+        figures: [],
+        coreYears: [spec.startYear],
+        counts: {
+          sources: spec.sourcesCount,
+          evidence: spec.evidenceCount,
+          subClaims: spec.claimsCount - spec.conclusionCount,
+          conclusions: spec.conclusionCount,
+          arguments: spec.argumentsCount,
+          keystones: 1,
+          perspectives: spec.perspectivesCount,
+          timeline: 0,
+          contradicts: spec.contradictsCount,
+        },
+        statusBreakdown: baseline.summary.conclusionStatusCounts,
+        avgConclusionConfidence: 70,
+        conclusionHighlights: [],
+        topKeystone: spec.topKeystone,
+      };
+    };
 
     const fixedTime = '2027-01-02T04:00:00.000Z';
-    const b1 = runBuild({
-      dataDir: prodEventsDir,
-      outDir: outDir1,
-      manifestPath: prodManifestPath,
-      generatedAt: fixedTime,
-    });
-    const b2 = runBuild({
-      dataDir: prodEventsDir,
-      outDir: outDir2,
-      manifestPath: prodManifestPath,
-      generatedAt: fixedTime,
-    });
+    const specs: SyntheticHotnessSpec[] = [
+      // Unsorted intentionally to verify sortEventSummaries(..., 'hot') ranking
+      {
+        id: 'sdd-case-birth-1893',
+        startYear: 1893,
+        endYear: 1901,
+        approvedAt: '2027-01-02T03:40:33.949Z',
+        sourcesCount: 17,
+        evidenceCount: 19,
+        contestedEvidenceCount: 5,
+        claimsCount: 12,
+        contestedClaimsCount: 7,
+        conclusionCount: 5,
+        argumentsCount: 36,
+        contradictsCount: 7,
+        perspectivesCount: 3,
+        topKeystone: {
+          evidenceId: 'ev-k-birth',
+          title: 'Keystone Birth',
+          affectedConclusions: 1,
+          collapsedConclusions: 1,
+          maxConfidenceDrop: 56.28,
+        },
+      },
+      {
+        id: 'sdd-case-conflict-1906-1909',
+        startYear: 1906,
+        endYear: 1909,
+        approvedAt: '2027-01-02T03:40:33.949Z',
+        sourcesCount: 20,
+        evidenceCount: 16,
+        contestedEvidenceCount: 2,
+        claimsCount: 10,
+        contestedClaimsCount: 6,
+        conclusionCount: 4,
+        argumentsCount: 33,
+        contradictsCount: 2,
+        perspectivesCount: 4,
+        topKeystone: {
+          evidenceId: 'ev-k-conflict',
+          title: 'Keystone Conflict',
+          affectedConclusions: 2,
+          collapsedConclusions: 1,
+          maxConfidenceDrop: 49.47,
+        },
+      },
+      {
+        id: 'sdd-case-famine-1906-1910',
+        startYear: 1906,
+        endYear: 1910,
+        approvedAt: '2027-01-02T03:54:45.348Z',
+        sourcesCount: 28,
+        evidenceCount: 20,
+        contestedEvidenceCount: 3,
+        claimsCount: 13,
+        contestedClaimsCount: 6,
+        conclusionCount: 5,
+        argumentsCount: 35,
+        contradictsCount: 5,
+        perspectivesCount: 5,
+        topKeystone: {
+          evidenceId: 'ev-k-famine',
+          title: 'Keystone Famine',
+          affectedConclusions: 2,
+          collapsedConclusions: 1,
+          maxConfidenceDrop: 71.23,
+        },
+      },
+      {
+        id: 'sdd-case-sishu-1902-1906',
+        startYear: 1902,
+        endYear: 1906,
+        approvedAt: '2027-01-02T03:40:33.949Z',
+        sourcesCount: 21,
+        evidenceCount: 18,
+        contestedEvidenceCount: 5,
+        claimsCount: 9,
+        contestedClaimsCount: 4,
+        conclusionCount: 4,
+        argumentsCount: 30,
+        contradictsCount: 8,
+        perspectivesCount: 4,
+        topKeystone: {
+          evidenceId: 'ev-k-sishu',
+          title: 'Keystone Sishu',
+          affectedConclusions: 1,
+          collapsedConclusions: 1,
+          maxConfidenceDrop: 49.92,
+        },
+      },
+    ];
 
-    expect(b1.success).toBe(true);
-    expect(b2.success).toBe(true);
+    const summaries = specs.map((s) => buildSyntheticSummary(s, fixedTime));
+    const hotRanked = sortEventSummaries(summaries, 'hot');
 
-    // Byte-for-byte determinism with fixed generatedAt
-    expect(fs.readFileSync(path.join(outDir1, 'index.json'), 'utf8')).toBe(
-      fs.readFileSync(path.join(outDir2, 'index.json'), 'utf8'),
-    );
-    expect(fs.readFileSync(path.join(outDir1, 'chronicle.json'), 'utf8')).toBe(
-      fs.readFileSync(path.join(outDir2, 'chronicle.json'), 'utf8'),
-    );
-
-    expect(b1.index!.schemaVersion).toBe(SITE_INDEX_SCHEMA_VERSION);
-    expect(b1.chronicle!.entries).toHaveLength(35);
-
-    const hotRanked = sortEventSummaries(b1.index!.events, 'hot');
     expect(hotRanked.map((e) => e.id)).toEqual([
-      'mao-hunan-famine-gelaohui-1906-1910',
-      'mao-sishu-education-rebellion-1902-1906',
-      'mao-birth-shaoshan-family-1893',
-      'mao-father-conflict-family-labour-1906-1909',
+      'sdd-case-famine-1906-1910',
+      'sdd-case-sishu-1902-1906',
+      'sdd-case-birth-1893',
+      'sdd-case-conflict-1906-1909',
     ]);
 
     // Verify exact SDD §2.2 worked table scores, breakdowns, and hotReasons
@@ -588,7 +879,181 @@ describe('@factwiki/cli — validate, build, diff (isolated fictional fixtures)'
     expect(r4!.hotReasonKind).toBe('drama');
     expect(r4!.hotReason).toBe('致命基石 · 推翻 -49.5%');
 
+    // Verify 30-day freshness half-life decay on fixed generatedAt
+    const thirtyDaysLater = buildSyntheticSummary(
+      specs[2]!,
+      '2027-02-01T03:54:45.348Z',
+    );
+    expect(thirtyDaysLater.hotnessBreakdown.freshness).toBe(50);
+  });
+
+  it('compiles multi-event synthetic /tmp fixtures deterministically with fixed manifest approvedAt and generatedAt', () => {
+    const tmp = makeTempDir('factwiki-synthetic-build-determinism-');
+    const dataDir = path.join(tmp, 'events');
+    const manifestPath = path.join(tmp, 'published-manifest.json');
+    const outDir1 = path.join(tmp, 'out1');
+    const outDir2 = path.join(tmp, 'out2');
+
+    const evEarlyDir = writeFictionalFixtureEvent(dataDir, 'synth-early-1893');
+    const evLateDir = writeFictionalFixtureEvent(dataDir, 'synth-late-1906');
+
+    const patchYaml = (
+      filePath: string,
+      mutate: (doc: Record<string, unknown>) => void,
+    ): void => {
+      const parsed = parseYaml(
+        fs.readFileSync(filePath, 'utf8'),
+      ) as Record<string, unknown>;
+      mutate(parsed);
+      fs.writeFileSync(filePath, stringifyYaml(parsed), 'utf8');
+    };
+
+    patchYaml(path.join(evEarlyDir, 'event.yaml'), (ev) => {
+      ev['startYear'] = 1893;
+      ev['endYear'] = 1901;
+      ev['dateDisplay'] = '1893–1901 年';
+    });
+    patchYaml(path.join(evEarlyDir, 'timeline.yaml'), (doc) => {
+      doc['timeline'] = [
+        {
+          id: 'tl-early-ctx',
+          dateDisplay: '1878 年',
+          sortKey: '1878-01-01-01',
+          title: '先期背景节点',
+          summary: '用于验证区间外自动推断为 context。',
+          phase: '家世背景',
+          evidenceIds: ['ev-fictional-foundry-seal'],
+          claimIds: ['cl-fictional-bell-1042'],
+        },
+        {
+          id: 'tl-early-core',
+          dateDisplay: '1893 年',
+          sortKey: '1893-12-26-01',
+          title: '区间内核心节点',
+          summary: '用于验证区间内自动推断为 core。',
+          phase: '核心阶段',
+          evidenceIds: ['ev-fictional-foundry-seal'],
+          claimIds: ['cl-fictional-bell-1042'],
+        },
+      ];
+    });
+
+    patchYaml(path.join(evLateDir, 'event.yaml'), (ev) => {
+      ev['startYear'] = 1906;
+      ev['endYear'] = 1910;
+      ev['dateDisplay'] = '1906–1910 年';
+    });
+    patchYaml(path.join(evLateDir, 'timeline.yaml'), (doc) => {
+      doc['timeline'] = [
+        {
+          id: 'tl-late-core',
+          dateDisplay: '1906 年',
+          sortKey: '1906-12-04-01',
+          title: '后期核心节点',
+          summary: '用于验证跨事件编年合并与年份范围统计。',
+          phase: '核心演进',
+          evidenceIds: ['ev-fictional-foundry-seal'],
+          claimIds: ['cl-fictional-bell-1042'],
+        },
+        {
+          id: 'tl-late-hist',
+          dateDisplay: '1936 年',
+          sortKey: '1936-09-01-01',
+          title: '后世史料节点',
+          summary: '用于验证史料阶段自动推断为 historiography。',
+          phase: '史料生成',
+          evidenceIds: ['ev-fictional-copyist-note'],
+          claimIds: ['cl-fictional-bell-1042'],
+        },
+      ];
+    });
+
+    const shaEarly = computeEventContentSha256(evEarlyDir);
+    const shaLate = computeEventContentSha256(evLateDir);
+    fs.writeFileSync(
+      manifestPath,
+      JSON.stringify(
+        {
+          schemaVersion: PUBLISHED_MANIFEST_SCHEMA_VERSION,
+          events: [
+            {
+              eventId: 'synth-early-1893',
+              batchId: 'batch-synth-01',
+              approvedAt: '2027-01-02T03:40:33.949Z',
+              contentSha256: shaEarly,
+              revision: 1,
+            },
+            {
+              eventId: 'synth-late-1906',
+              batchId: 'batch-synth-01',
+              approvedAt: '2027-01-02T03:54:45.348Z',
+              contentSha256: shaLate,
+              revision: 2,
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+      'utf8',
+    );
+
+    const fixedTime = '2027-01-02T04:00:00.000Z';
+    const b1 = runBuild({
+      dataDir,
+      outDir: outDir1,
+      manifestPath,
+      generatedAt: fixedTime,
+    });
+    const b2 = runBuild({
+      dataDir,
+      outDir: outDir2,
+      manifestPath,
+      generatedAt: fixedTime,
+    });
+
+    expect(b1.success).toBe(true);
+    expect(b2.success).toBe(true);
+
+    // Byte-for-byte determinism with fixed generatedAt & fixed manifest approvedAt
+    expect(fs.readFileSync(path.join(outDir1, 'index.json'), 'utf8')).toBe(
+      fs.readFileSync(path.join(outDir2, 'index.json'), 'utf8'),
+    );
+    expect(fs.readFileSync(path.join(outDir1, 'chronicle.json'), 'utf8')).toBe(
+      fs.readFileSync(path.join(outDir2, 'chronicle.json'), 'utf8'),
+    );
+
+    expect(b1.index!.schemaVersion).toBe(SITE_INDEX_SCHEMA_VERSION);
+    expect(b1.index!.events).toHaveLength(2);
     expect(b1.index!.yearRange).toEqual({ minYear: 1893, maxYear: 1910 });
+
+    // Chronicle compiles all 4 synthetic timeline entries in chronological order with expected scopes
+    expect(b1.chronicle!.entries).toHaveLength(4);
+    expect(
+      b1.chronicle!.entries.map((e) => ({ id: e.entryId, scope: e.scope })),
+    ).toEqual([
+      { id: 'tl-early-ctx', scope: 'context' },
+      { id: 'tl-early-core', scope: 'core' },
+      { id: 'tl-late-core', scope: 'core' },
+      { id: 'tl-late-hist', scope: 'historiography' },
+    ]);
+
+    const earlySummary = b1.index!.events.find(
+      (e) => e.id === 'synth-early-1893',
+    )!;
+    const lateSummary = b1.index!.events.find(
+      (e) => e.id === 'synth-late-1906',
+    )!;
+    expect(earlySummary.hotnessBreakdown.freshness).toBe(99.97);
+    expect(lateSummary.hotnessBreakdown.freshness).toBe(99.99);
+    expect(lateSummary.revision).toBe(2);
+
+    const verified = verifyCompiledDataAgainstManifest({
+      dataOutDir: outDir1,
+      manifestPath,
+    });
+    expect(verified.valid).toBe(true);
+    expect(verified.errors).toEqual([]);
   });
 
   it('validates figures.yaml, curation.yaml, cross-event conflicts, unregistered synthesis, orphan omission, and --preview-manifest', () => {
