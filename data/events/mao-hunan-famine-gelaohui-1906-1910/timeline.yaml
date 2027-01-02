@@ -1,0 +1,119 @@
+timeline:
+  - id: tl-mh06-01
+    dateDisplay: 1906年5—7月（光绪三十二年四月至五月）
+    sortKey: "1906-05-13-01"
+    title: 湖南特大水灾、湘潭赈济与易俗河抢米会匪案
+    summary: 5月13日清廷颁帑银十万两赈济湖南水灾，另有两江借拨湘赈银两及庞鸿书7月奏请开捐筹赈；5月15日《申报》称“灾蔓四府”，迥水湾捞尸961具，湘潭获拨洋银500元、米20石；6月11日懿旨总括湘赣水灾与近畿缺雨致粮价骤贵；6月《申报》连续报道湘潭易俗河（距城十五里）抢米与会匪李三十案。
+    phase: 1906年灾荒与会党起义
+    evidenceIds:
+      - ev-mh06-1906-flood
+    claimIds:
+      - sc-mh06-1906-crisis
+
+  - id: tl-mh06-02
+    dateDisplay: 1906年12月4日（光绪三十二年十月十九日）
+    sortKey: "1906-12-04-01"
+    title: 萍浏醴会党起义爆发
+    summary: 江西萍乡与湖南浏阳、醴陵交界爆发武装起义（12月4日及以洪江会、矿工为主力、同盟会参与策动均据后世研究；《申报》12月20日载原约十月十四日起事，12月16日载十月廿一日湘抚致赣抚电称浏阳、醴陵会匪蠢动、廿二日接萍令电称上栗市被匪破入，均为电报日期）。12月10—11日清廷接报上栗市聚众三千余人，急饬湘鄂赣苏四省督抚会剿。
+    phase: 1906年灾荒与会党起义
+    evidenceIds:
+      - ev-mh06-pingliuli-uprising
+    claimIds:
+      - sc-mh06-1906-crisis
+
+  - id: tl-mh06-03
+    dateDisplay: 1906年底—1907年5月（光绪三十二年十一月至三十三年四月）
+    sortKey: "1906-12-31-01"
+    title: 四省会剿、刘道一正法与浏醴清乡完竣
+    summary: 12月中旬前湘潭县已获解自称福寿山匪目所派、来潭散放飘布者邓某等六人（《申报》12月20日续报）；年底留东学生、革命党人刘道一（后世研究称同盟会员）在长沙正法（《申报》1907年1月12日确认）。1907年5月24日张之洞、岑春蓂奏报浏醴清乡完竣，续获五百余名并另折奏报（《申报》1907年6月24日旁证）。
+    phase: 1906年灾荒与会党起义
+    evidenceIds:
+      - ev-mh06-pingliuli-uprising
+    claimIds:
+      - sc-mh06-1906-crisis
+
+  - id: tl-mh06-04
+    dateDisplay: 1909年7—10月（宣统元年五至八月）
+    sortKey: "1909-07-15-01"
+    title: 湘省滨湖水灾与朝廷谕令勿阻粮出境
+    summary: 7月15日清廷就陈夔龙、岑春蓂所报澧州河水暴涨、垸堤冲溃降旨抚恤；8月3日电谕准拨赈款，复据陈、岑会衔电奏安乡、常德、岳州秋收无望。然因湖北同遭重灾，10月11日清廷电谕湖南等省“毋得阻粮出境，以救邻灾”，加剧湘省存粮外流压力。
+    phase: 1909—1910年米荒酝酿
+    evidenceIds:
+      - ev-mh06-1909-flood-embargo
+    claimIds:
+      - sc-mh06-1909-1910-structural
+
+  - id: tl-mh06-05
+    dateDisplay: 1910年3月（宣统二年二月）
+    sortKey: "1910-03-12-01"
+    title: 湘省禁米约章争议、米价上涨与湘潭“排家坐食”
+    summary: 3月12日清廷准岑春蓂所请，对洋商购运津沪米石“照约禁运”、对鄂省限数采运。岑抚于二月初七（《时报》稿作初三）出示禁米，按约章须满二十一日（至二月二十八日）方能停运，期内商贩抢运；《东方杂志》称“民间不谙约章”，《时报》稿与《申报》4/27访函则归咎出示时机。入春长沙米价涨至每石八千余文至十千文；3月28日《申报》并载湘潭贫民向富户“排家坐食”。
+    phase: 1909—1910年米荒酝酿
+    evidenceIds:
+      - ev-mh06-1909-flood-embargo
+      - ev-mh06-changsha-rice-price
+      - ev-mh06-xiangtan-spillover-1910
+    claimIds:
+      - sc-mh06-1909-1910-structural
+
+  - id: tl-mh06-06
+    dateDisplay: 1910年4月13—15日（宣统二年三月初四至初六）
+    sortKey: "1910-04-13-01"
+    title: 长沙抢米风潮爆发、焚署毁洋与庄赓良“署院”
+    summary: 继三月初一碧湘街争价后，饥民在长沙南门外聚众，巡警道赖承裕弹压被殴伤；初四晚至初五日抚署头二门、大堂、二堂及多处洋行、教堂、学堂被焚。死伤数分三档：早期官方口径称“击毙数名”并正法五名（会奏折称“击毙数人”），中间档含《申报》4月24日访函“初四夜格毙二人、初五击毙数人伤数十人”、《时报》稿载长善两县相验“死十人伤二十八人”及程从周谈话“民死六七人”，京报访函称“顿毙数十命”（5月12日竹枝词自注亦作“不下数十人”，属文苑传闻）。布政使庄赓良曾权宜署名“署院庄”出示平粜并许抚恤银两。
+    phase: 长沙抢米风潮高潮
+    evidenceIds:
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-official-gentry-conflict
+      - ev-mh06-official-gentry-contemporary
+      - ev-mh06-riot-immediate-causes
+      - ev-mh06-riot-trigger-casualty-dispute
+      - ev-mh06-riot-organization
+    claimIds:
+      - sc-mh06-changsha-riot-facts
+      - sc-mh06-elite-fracture
+
+  - id: tl-mh06-07
+    dateDisplay: 1910年4月17日—5月12日（宣统二年三月初八至四月初四）
+    sortKey: "1910-04-17-01"
+    title: 岑春蓂开缺、杨文鼎暂署与余波蔓延湘潭
+    summary: 4月17日清廷将岑春蓂先行开缺、命杨文鼎暂署湖南巡抚，瑞澂派鄂军赴湘弹压，中外兵舰十余艘集结湘江。4月下旬《申报》专电、日本总领署电与 FRUS 所附 China Tribune 4月22日电均传湘潭骚乱（4月26日称军队三百名已抵）；5月1日《申报》长沙访函称湘阴、湘潭已派兵驻扎并泛称各乡抢米（未专指湘潭）；5月10日及12日访函（系先后续报）续载湘潭揭帖（经原报判为痞徒造谣、届期安静）与“四乡抢米”及巡防队拿获抢犯正法。
+    phase: 镇压与县域余波
+    evidenceIds:
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-changsha-price-repression
+      - ev-mh06-xiangtan-spillover-1910
+      - ev-mh06-secret-society-incitement
+    claimIds:
+      - sc-mh06-changsha-riot-facts
+      - cl-mh06-xiangtan-exposure
+
+  - id: tl-mh06-08
+    dateDisplay: 1910年5月27日—6月3日（宣统二年四月十九至二十六日）
+    sortKey: "1910-05-27-01"
+    title: 清廷惩办湘省官绅与申饬湖南咨议局
+    summary: 5月27日清廷采纳瑞澂参奏，革职赖承裕并寻将岑春蓂、庄赓良均革职；以“首先梗议”“推戴藩司”“积谷万余石不肯减售”等罪名处分王先谦、孔宪教、叶德辉、杨巩（FRUS d346 上谕英译与卷35一致）。6月3日电旨严行申饬抗议的咨议局议长谭延闿。
+    phase: 官绅清算与善后
+    evidenceIds:
+      - ev-mh06-official-gentry-conflict
+    claimIds:
+      - sc-mh06-elite-fracture
+      - cl-mh06-hunan-macro-crisis
+
+  - id: tl-mh06-09
+    dateDisplay: 1910年5—8月（兼及花石案与韶山口述插曲系年悬案）
+    sortKey: "1910-06-26-01"
+    title: 常德水灾、花石案、赔款电请与韶山口述插曲悬案
+    summary: 宣统二年五月（1910年6—7月）常德、武陵大水，洪江被浸，赈抚经费尚无着落（卷36赏帑二万两、卷38丙辰）。同期《申报》载湘潭花石会众于四月廿二至廿四日（5月30日—6月1日）起事（Short 比定为 P'ang 案但存六处不合）。6月26日瑞澂、杨文鼎电请向大清银行息借银120万两筹赔；8月8日瑞澂折载湘潭株州分扎清乡；8月30日杨文鼎奏陈湘省历年积亏近300万两。同年秋时年16周岁的毛泽东入读湘乡东山高等小学堂；其1936年口述的 P'ang 案与毛家运米被劫仍缺直接同时代档案硬证，“吃大户”之“次年”表述与1910年秋赴东山存在系年冲突。
+    phase: 官绅清算与善后
+    evidenceIds:
+      - ev-mh06-1909-flood-embargo
+      - ev-mh06-changsha-price-repression
+      - ev-mh06-xiangtan-spillover-1910
+      - ev-mh06-pang-millstone-maker
+      - ev-mh06-shaoshan-eat-rice
+      - ev-mh06-mao-oral-chronology-drift
+    claimIds:
+      - cl-mh06-hunan-macro-crisis
+      - cl-mh06-pang-case-factual
+      - cl-mh06-shaoshan-rice-seized

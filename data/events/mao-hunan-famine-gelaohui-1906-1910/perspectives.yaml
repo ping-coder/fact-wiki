@@ -1,0 +1,112 @@
+perspectives:
+  - id: persp-mh06-party-historiography
+    school: 官方党史与阶级启蒙叙事派
+    summary: >-
+      强调1906—1910年湖南灾荒、长沙抢米风潮、韶山哥老会（早期中文传记如萧三1949即称“铁匠”）抗官及家乡“吃大户”之间的历史脉络，采信毛泽东1936年对斯诺的自述——区分长沙抢米风潮“影响了他一生”与随后一连串事件留下“非常深的印象”——将其视作少年毛泽东萌生同情与反抗意识的关键起点。（注：《毛泽东年谱（1893—1949）》上卷原文待核纸本，与同批次兄弟事件一致暂不列其编研群体为代表；萧三1949仅述“吃大户”而未及毛父谷米被劫；李锐1957据施拉姆至少在1910年抢米一节系改写斯诺，原书待核；金冲及主编《毛泽东传（1893—1949）》待后续修订补录。）
+    proponents:
+      - 萧三（1949，《毛泽东同志的青少年时代》）
+      - 李锐（1957，《毛泽东同志的初期革命活动》，据施拉姆至少在1910年抢米一节系改写斯诺，原书待核）
+    reliesOnEvidenceIds:
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-xiangtan-spillover-1910
+      - ev-mh06-mao-oral-changsha
+      - ev-mh06-pang-millstone-maker
+      - ev-mh06-shaoshan-eat-rice
+      - ev-mh06-mao-lifelong-impact
+    challengedByEvidenceIds:
+      - ev-mh06-mao-oral-chronology-drift
+      - ev-mh06-revisionist-denial
+    supportedClaimIds:
+      - cl-mh06-hunan-macro-crisis
+      - cl-mh06-xiangtan-exposure
+      - cl-mh06-pang-case-factual
+      - cl-mh06-shaoshan-rice-seized
+      - cl-mh06-lifelong-impact
+
+  - id: persp-mh06-academic-biography
+    school: 西方学术传记采信与转述派
+    summary: >-
+      在当代西方毛泽东传记中，潘佐夫与莱文（2012）明确采信毛泽东1936年自述，认为农民反抗给其留下不可磨灭的印象并影响一生，并把毛家运米被劫一节作史实叙述（但误将1910年长沙风潮、韶山哥老会与“吃大户”并叙于1906年冬萍乡语境）；肖特（1999/2000）则采取转述立场，引用毛“影响我的一生”之说而未加质疑或明确背书，并据 NCH 1910年6—7月报道将 P'ang 案比定为湘潭花石事件（同时反事实论证事发地不在韶山）。
+    proponents:
+      - 亚历山大·潘佐夫与史蒂文·莱文（Alexander V. Pantsov & Steven I. Levine，2012，明确采信自述）
+      - 菲利普·肖特（Philip Short，1999/2000，仅转述自述并比定花石案，未明确背书）
+    reliesOnEvidenceIds:
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-mao-oral-changsha
+      - ev-mh06-pang-millstone-maker
+      - ev-mh06-shaoshan-eat-rice
+      - ev-mh06-mao-lifelong-impact
+    challengedByEvidenceIds:
+      - ev-mh06-mao-oral-chronology-drift
+      - ev-mh06-revisionist-denial
+    supportedClaimIds:
+      - cl-mh06-hunan-macro-crisis
+      - cl-mh06-xiangtan-exposure
+      - cl-mh06-pang-case-factual
+      - cl-mh06-shaoshan-rice-seized
+      - cl-mh06-lifelong-impact
+
+  - id: persp-mh06-social-history
+    school: 晚清新政危机与官绅博弈社会史派
+    summary: >-
+      立足清末奏折、《宣统政纪》、《申报》、《东方杂志》与外交档案等同时代史料，跳出单一的“阶级启蒙”或“革命前奏”框架，着重剖析清末新政如何通过苛捐杂税加重民众负担并将制度权力向城市精英倾斜（周锡瑞），考察风潮规模与外县会党活动（罗森鲍姆1975专文题涉绅权，本稿仅核摘要、全文未核），并揭示官府、旧绅士与新绅士（因预备立宪进程缓慢渐生失望）的博弈及清廷社会控制机制失灵（李细珠2009、杨鹏程2002/2008；受惩旧绅王先谦、叶德辉与新派立宪绅士谭延闿、龙璋等系本稿据卷35与《申报》举例，非李细珠摘要原句）；另饶怀民（1990）在“群众自发的反帝反封建斗争”框架下强调会党参与（1990年时挑战“单纯饥民暴动”通说）。注：对湘潭波及与听闻结论，本派仅支持“湘潭县域受波及”一半。
+    proponents:
+      - 周锡瑞（Joseph W. Esherick，1976）
+      - 阿瑟·罗森鲍姆（Arthur L. Rosenbaum，1975）
+      - 李细珠（2009、2010）
+      - 杨鹏程（2002、2008）
+      - 饶怀民（1990，在“群众自发的反帝反封建斗争”框架下强调会党参与，1990年时挑战“单纯饥民暴动”通说）
+    reliesOnEvidenceIds:
+      - ev-mh06-1906-flood
+      - ev-mh06-pingliuli-uprising
+      - ev-mh06-1909-flood-embargo
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-changsha-rice-price
+      - ev-mh06-changsha-price-repression
+      - ev-mh06-official-gentry-conflict
+      - ev-mh06-official-gentry-contemporary
+      - ev-mh06-xiangtan-spillover-1910
+      - ev-mh06-riot-organization
+      - ev-mh06-secret-society-incitement
+      - ev-mh06-structural-crisis-historiography
+    supportedClaimIds:
+      - cl-mh06-hunan-macro-crisis
+      - cl-mh06-xiangtan-exposure
+
+  - id: persp-mh06-revisionist
+    school: 批判与修正派传记立场
+    summary: >-
+      全面质疑毛泽东1936年早年口述中的革命同情叙事。张戎与乔·哈利戴（2005, p. 8）的两项否定依据不同：称党史研究者详查未见 P'ang 踪迹，章注据未公开的1994年10月21日对地方党史研究者访谈（难以由外部独立复核）；否认毛泽东从农民出身获得任何社会关怀，则另起一段，据已刊文献（1915年4月5日杨昌济日记 *Mao 1990, p. 636 及1917—1919年等毛泽东早期已刊文字），属可复核语料但解读具选择性与论战性。本条目不将其列入支持韶山两插曲或“影响一生”的结论，仅将其置于反证一侧。
+    proponents:
+      - 张戎（Jung Chang，2005）
+      - 乔·哈利戴（Jon Halliday，2005）
+    reliesOnEvidenceIds:
+      - ev-mh06-revisionist-denial
+      - ev-mh06-changsha-riot-outbreak
+    challengedByEvidenceIds:
+      - ev-mh06-pang-millstone-maker
+      - ev-mh06-shaoshan-eat-rice
+      - ev-mh06-mao-lifelong-impact
+      - ev-mh06-mao-oral-changsha
+    supportedClaimIds:
+      - cl-mh06-hunan-macro-crisis
+
+  - id: persp-mh06-oral-history-critique
+    school: 口述史交叉印证立场（本稿编者史料批判）
+    summary: >-
+      明确声明本视角为本稿编者的史料批判立场（并非某一已发表学派的共识）：主张将同时代档案可硬证实的湖南社会危机与26年后的个人回忆严格剥离。一方面承认毛泽东1936年口述在长沙风潮“布政使安抚—去职—镇压”的宏观轮廓上与档案相合；另一方面指出斯诺文本存在“Next year”系年冲突（可能源于记忆压缩、1968年版附注所述笔记重组审改，或1910年3月县域“排家坐食”错置）、P'ang 案虽有花石候选但存在六处不合、毛家谷米被劫缺乏同时代卷宗，且缺乏1910年即时材料佐证“影响一生”的当时心理定论。
+    proponents:
+      - 本条目编者（史料批判方法论立场，非独立学派代表）
+    reliesOnEvidenceIds:
+      - ev-mh06-changsha-riot-outbreak
+      - ev-mh06-xiangtan-spillover-1910
+      - ev-mh06-riot-trigger-casualty-dispute
+      - ev-mh06-mao-oral-changsha
+      - ev-mh06-mao-oral-chronology-drift
+    challengedByEvidenceIds:
+      - ev-mh06-pang-millstone-maker
+      - ev-mh06-shaoshan-eat-rice
+      - ev-mh06-mao-lifelong-impact
+    supportedClaimIds:
+      - cl-mh06-hunan-macro-crisis
+      - cl-mh06-xiangtan-exposure

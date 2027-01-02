@@ -16,6 +16,13 @@
       "revision": 1
     },
     {
+      "eventId": "mao-hunan-famine-gelaohui-1906-1910",
+      "batchId": "batch-2027-001",
+      "approvedAt": "2027-01-02T03:54:45.348Z",
+      "contentSha256": "6d509bb7103c668cbe4d8037cbed93ae2efb70fa3cfe4c2733d9ed18a6f9de74",
+      "revision": 1
+    },
+    {
       "eventId": "mao-sishu-education-rebellion-1902-1906",
       "batchId": "batch-2027-001",
       "approvedAt": "2027-01-02T03:40:33.949Z",

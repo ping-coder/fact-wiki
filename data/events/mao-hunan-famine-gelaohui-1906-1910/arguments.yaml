@@ -1,0 +1,280 @@
+arguments:
+  - id: arg-mh06-01
+    fromId: ev-mh06-1906-flood
+    toId: sc-mh06-1906-crisis
+    relation: requires
+    weight: 0.85
+    criticality: major
+    warrant: 若1906年春夏湖南特大水灾（含湘潭）并非史实，则“1906年湘省水灾与起义构成区域动荡先声”的灾荒半边必然不成立。
+
+  - id: arg-mh06-02
+    fromId: ev-mh06-pingliuli-uprising
+    toId: sc-mh06-1906-crisis
+    relation: requires
+    weight: 0.85
+    criticality: keystone
+    warrant: 1906年12月萍浏醴会党起义与四省会剿清乡是当年湘赣边界武装动荡的核心事实，缺之则该中间推论崩塌。
+
+  - id: arg-mh06-03
+    fromId: ev-mh06-1909-flood-embargo
+    toId: sc-mh06-1909-1910-structural
+    relation: requires
+    weight: 0.9
+    criticality: keystone
+    warrant: 1909年滨湖水灾、鄂灾促湘勿阻粮出境与1910年春禁米迟缓、二十一日约章宣禁期内商贩抢运，是解释1910年春米荒的必要前提。
+
+  - id: arg-mh06-04
+    fromId: ev-mh06-changsha-rice-price
+    toId: sc-mh06-1909-1910-structural
+    relation: supports
+    weight: 0.8
+    criticality: major
+    warrant: 地方实数（每石八千二百至八千五六百文）、寄谕“每石十千”（约每升百文）与风潮中官府应急平粜价（每升六十→五十→四十文）对照，直接量化印证1910年春米荒的严峻程度。
+
+  - id: arg-mh06-05
+    fromId: ev-mh06-structural-crisis-historiography
+    toId: sc-mh06-1909-1910-structural
+    relation: supports
+    weight: 0.55
+    criticality: moderate
+    warrant: 周锡瑞等学者对清末新政增税、筹款负担与民众怨愤的分析，为灾荒与外运叠加新政财政拮据提供了制度史解释（二手解释权重适度控制）。
+
+  - id: arg-mh06-06
+    fromId: ev-mh06-changsha-riot-outbreak
+    toId: sc-mh06-changsha-riot-facts
+    relation: requires
+    weight: 0.95
+    criticality: keystone
+    warrant: 《宣统政纪》、《申报》与 FRUS 1910 多源互证的1910年4月13—15日焚署毁洋及岑春蓂开缺，是风潮核心史实的承重基石。
+
+  - id: arg-mh06-07
+    fromId: ev-mh06-changsha-price-repression
+    toId: sc-mh06-changsha-riot-facts
+    relation: supports
+    weight: 0.8
+    criticality: major
+    warrant: 事发后击毙并正法多人、缉捕百余人、中外兵舰十余艘泊湘江与电请息借120万两筹赔，有力佐证风潮规模与官府强力镇压事实。
+
+  - id: arg-mh06-31
+    fromId: ev-mh06-riot-immediate-causes
+    toId: sc-mh06-changsha-riot-facts
+    relation: supports
+    weight: 0.3
+    criticality: minor
+    warrant: 同时代报刊与《东方杂志》所载贫民投水、碧湘街米坊争价等至少五种直接起因，为风潮爆发提供低权重背景佐证。
+
+  - id: arg-mh06-32
+    fromId: ev-mh06-riot-trigger-casualty-dispute
+    toId: sc-mh06-changsha-riot-facts
+    relation: qualifies
+    weight: 0.35
+    criticality: moderate
+    warrant: 正向边界前提：核心史实（焚署毁洋、镇压与开缺）的认定越独立于投水者姓名、“百钱茶米”归属与三档死伤细节之异说，下游核心结论越不受局部争议限制。
+
+  - id: arg-mh06-33
+    fromId: ev-mh06-secret-society-incitement
+    toId: sc-mh06-changsha-riot-facts
+    relation: qualifies
+    weight: 0.2
+    criticality: minor
+    warrant: 正向边界前提：会党、拳会煽动之说仅见于外交转述电文及部分学者所论外县零星活动（湘潭揭帖经原报判为痞徒造谣），未主导4月13—15日省城风潮；该边界越确凿，省城核心史实越不受会党主导说限制（饶怀民1990全文未核，权重严控为0.2）。
+
+  - id: arg-mh06-09
+    fromId: ev-mh06-official-gentry-conflict
+    toId: sc-mh06-elite-fracture
+    relation: requires
+    weight: 0.9
+    criticality: keystone
+    warrant: 庄赓良权宜“署院”、岑庄同遭革职、王先谦与叶德辉等被参办及谭延闿遭申饬，是晚清湖南官绅裂解的直接档案依据。
+
+  - id: arg-mh06-34
+    fromId: ev-mh06-official-gentry-contemporary
+    toId: sc-mh06-elite-fracture
+    relation: supports
+    weight: 0.75
+    criticality: major
+    warrant: 《申报》与《东方杂志》所载王先谦等电请易抚、岑庄互送抚印及瑞澂会奏折等同时代记录，直接印证官绅裂痕，避免该推论过度依赖单一二手综述。
+
+  - id: arg-mh06-10
+    fromId: ev-mh06-structural-crisis-historiography
+    toId: sc-mh06-elite-fracture
+    relation: supports
+    weight: 0.55
+    criticality: moderate
+    warrant: 李细珠与周锡瑞对旧绅受惩、新绅因预备立宪进程缓慢渐生失望及清廷社会控制失灵的论述，深化了档案反映的精英裂痕（二手解释权重适度控制）。
+
+  - id: arg-mh06-35
+    fromId: ev-mh06-riot-organization
+    toId: sc-mh06-elite-fracture
+    relation: supports
+    weight: 0.35
+    criticality: moderate
+    warrant: NCDN、京报访函、瑞澂参折与杨鹏程研究指出风潮第二日起或有组织者介入并按绅权利益选择打击目标，为官绅裂痕提供有限补充（仍存“一时乌合”反说）。
+
+  - id: arg-mh06-12
+    fromId: sc-mh06-1906-crisis
+    toId: cl-mh06-hunan-macro-crisis
+    relation: supports
+    weight: 0.75
+    criticality: major
+    warrant: 1906年水灾与萍浏醴起义确立了五年周期（1906—1910）中湖南社会危机的前半段连续性。
+
+  - id: arg-mh06-13
+    fromId: sc-mh06-1909-1910-structural
+    toId: cl-mh06-hunan-macro-crisis
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: 1909年灾荒、米粮外运争议与禁运迟缓说明1910年动荡具有深刻的经济与民生背景，而非偶发治安事件。
+
+  - id: arg-mh06-14
+    fromId: ev-mh06-changsha-riot-outbreak
+    toId: cl-mh06-hunan-macro-crisis
+    relation: requires
+    weight: 0.9
+    criticality: keystone
+    warrant: 若1910年4月长沙抢米风潮不实，则本结论所列危机高峰在逻辑上必然不成立（直接挂接 verified 强证论据作为门控基石）。
+
+  - id: arg-mh06-36
+    fromId: sc-mh06-changsha-riot-facts
+    toId: cl-mh06-hunan-macro-crisis
+    relation: supports
+    weight: 0.9
+    criticality: major
+    warrant: 综合了镇压、外舰、赔款电请与直接起因的长沙风潮核心事实推论，是1906—1910年湖南严重社会危机的最重要支撑支柱。
+
+  - id: arg-mh06-15
+    fromId: sc-mh06-elite-fracture
+    toId: cl-mh06-hunan-macro-crisis
+    relation: supports
+    weight: 0.8
+    criticality: major
+    warrant: 官场分裂与旧新士绅博弈证明该危机已从粮荒蔓延至晚清地方治理体系的政治合法性危机。
+
+  - id: arg-mh06-17
+    fromId: ev-mh06-xiangtan-spillover-1910
+    toId: cl-mh06-xiangtan-exposure
+    relation: requires
+    weight: 0.8
+    criticality: keystone
+    warrant: 多渠道同时代记载证实湘潭县域确出现“排家坐食”、四乡抢米、分扎清乡与官府平粜，是本结论“湘潭县确受余波波及”半边的必要前提。
+
+  - id: arg-mh06-24
+    fromId: ev-mh06-mao-oral-changsha
+    toId: sc-mh06-mao-recall-outline
+    relation: supports
+    weight: 0.8
+    criticality: major
+    warrant: 毛泽东1936年口述大体保留了返乡豆商传闻及“庄赓良安抚—去职—镇压”的宏观轮廓（已与系年冲突推论拆分，避免极性反转）。
+
+  - id: arg-mh06-37
+    fromId: sc-mh06-mao-recall-outline
+    toId: cl-mh06-xiangtan-exposure
+    relation: supports
+    weight: 0.75
+    criticality: major
+    warrant: 口述大体保留长沙风潮宏观轮廓，支持身处湘潭韶山的少年毛泽东当年较可能听闻此事。
+
+  - id: arg-mh06-19
+    fromId: sc-mh06-changsha-riot-facts
+    toId: cl-mh06-xiangtan-exposure
+    relation: supports
+    weight: 0.65
+    criticality: moderate
+    warrant: 省城长沙距湘潭水陆交通频密且风潮震动全省，提高了湘潭乡村经由商贩获知省城变故的现实可能性。
+
+  - id: arg-mh06-21
+    fromId: ev-mh06-pang-millstone-maker
+    toId: sc-mh06-pang-episode-oral
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: 斯诺英文版 P'ang the Millstone-maker 原文及中译本构成 P'ang 磨匠抗官案的原始口述线索（1910年花石候选比定尚存六处不合，仅在 detail 记述而不另连正向边）。
+
+  - id: arg-mh06-25
+    fromId: sc-mh06-pang-episode-oral
+    toId: cl-mh06-pang-case-factual
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: sc 与 cl 同一命题，链接强度高；证据之弱已由上游 s 值体现。
+
+  - id: arg-mh06-22
+    fromId: ev-mh06-shaoshan-eat-rice
+    toId: sc-mh06-eat-rice-oral
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: 毛泽东1936年口述毛贻昌外运谷米被村民拦抢的细节，直接支撑“吃大户”插曲在口述史中的存在。
+
+  - id: arg-mh06-38
+    fromId: sc-mh06-eat-rice-oral
+    toId: cl-mh06-shaoshan-rice-seized
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: sc 与 cl 同一命题，链接强度高；证据之弱已由上游 s 值体现。
+
+  - id: arg-mh06-26
+    fromId: ev-mh06-xiangtan-spillover-1910
+    toId: cl-mh06-shaoshan-rice-seized
+    relation: qualifies
+    weight: 0.45
+    criticality: moderate
+    warrant: 正向县域边界前提：《申报》1910年3月28日“排家坐食”与5月“四乡抢米”仅证明湘潭县级背景相容，该背景越确凿则本命题越不受宏观环境缺证之限，但绝不直接充当毛家个案之强证。
+
+  - id: arg-mh06-23
+    fromId: ev-mh06-mao-oral-chronology-drift
+    toId: sc-mh06-mao-recall-distorted
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: 将1910年4月长沙风潮置前、并称“Next year”（次年）发生“吃大户”却均早于1910年秋16周岁赴东山，直接证明口述“次年”系年与档案冲突（1910年5—6月花石候选比定提示前段次序未必倒置）。
+
+  - id: arg-mh06-27
+    fromId: sc-mh06-mao-recall-distorted
+    toId: cl-mh06-pang-case-factual
+    relation: contradicts
+    weight: 0.3
+    criticality: moderate
+    warrant: 斯诺文本存在“Next year”系年冲突与相对时间副词不可靠性，削弱仅凭该段口述断定 P'ang 案确凿系年与实情的可信度。
+
+  - id: arg-mh06-39
+    fromId: sc-mh06-mao-recall-distorted
+    toId: cl-mh06-shaoshan-rice-seized
+    relation: contradicts
+    weight: 0.3
+    criticality: moderate
+    warrant: 斯诺文本将“吃大户”系于“Next year”（与1910年秋赴东山矛盾），直接削弱该插曲在1936年口述中的编年与细节可靠性。
+
+  - id: arg-mh06-40
+    fromId: ev-mh06-revisionist-denial
+    toId: cl-mh06-pang-case-factual
+    relation: contradicts
+    weight: 0.3
+    criticality: moderate
+    warrant: 张戎与哈利戴（2005, p. 8）称党史研究者详查未见 P'ang 踪迹，对本结论构成直接反证；惟其否定依据系未公开的1994年10月21日访谈，故权重严格控制在0.3。
+
+  - id: arg-mh06-28
+    fromId: ev-mh06-mao-lifelong-impact
+    toId: cl-mh06-lifelong-impact
+    relation: supports
+    weight: 0.85
+    criticality: major
+    warrant: 毛泽东1936年亲口称长沙抢米风潮“影响了我的一生”并深恨官府不公，是支持此1910年心理冲击命题的唯一正面依据（已删去同源重复支撑边，且须注意缺乏1910年即时材料之推断跨度）。
+
+  - id: arg-mh06-30
+    fromId: sc-mh06-mao-recall-distorted
+    toId: cl-mh06-lifelong-impact
+    relation: contradicts
+    weight: 0.45
+    criticality: moderate
+    warrant: 口述距事发逾26年且存在系年不可靠与叙事重组特征，直接削弱“当年即产生决定性终身冲击”的因果断言。
+
+  - id: arg-mh06-41
+    fromId: ev-mh06-revisionist-denial
+    toId: cl-mh06-lifelong-impact
+    relation: contradicts
+    weight: 0.3
+    criticality: moderate
+    warrant: 张戎与哈利戴（2005, p. 8）否认毛从农民出身获得社会关怀，所据为已刊文献：1915年4月5日杨昌济日记及1917—1919年等毛泽东早期已刊文字（含1917年致黎锦熙信、1919年《民众的大联合》等，章注 *Mao 1990, p. 636、p. 85 等）；其解读具选择性与论战性，故低权重0.3。
