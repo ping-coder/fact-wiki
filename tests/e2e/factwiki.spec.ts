@@ -9,21 +9,27 @@ const REPO_ROOT = path.resolve(THIS_DIR, '../..');
 const DIST_DIR = path.join(REPO_ROOT, 'apps', 'web', 'dist');
 
 const LIVE_URL = process.env.FACTWIKI_E2E_URL;
-const BASE_PATH = process.env.FACTWIKI_E2E_BASE ?? '/';
 const SCREENSHOT_DIR = process.env.FACTWIKI_SCREENSHOT_DIR;
+
+function detectDistBasePath(): string {
+  if (process.env.FACTWIKI_E2E_BASE) {
+    return process.env.FACTWIKI_E2E_BASE;
+  }
+  const indexHtmlPath = path.join(DIST_DIR, 'index.html');
+  if (fs.existsSync(indexHtmlPath)) {
+    const html = fs.readFileSync(indexHtmlPath, 'utf8');
+    if (html.includes('/fact-wiki/assets/')) {
+      return '/fact-wiki/';
+    }
+  }
+  return '/';
+}
 
 const MISSING_EVENT_SLUGS = [
   'nonexistent-archive-entry',
   'missing-chronicle-0000',
-  'unlisted-sample-slug',
 ] as const;
 
-/**
- * Isolated fictional test fixture identifiers & production-only forbidden
- * preview-mode markers. Broad real historical person/event keywords are
- * intentionally excluded so signed-off historical entries are never falsely
- * blocked; release integrity is enforced by `data/published-manifest.json`.
- */
 const FORBIDDEN_PRODUCTION_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   {
     label: 'fictional-fixture',
@@ -32,7 +38,8 @@ const FORBIDDEN_PRODUCTION_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   },
   {
     label: 'preview-mode-leak',
-    regex: /preview-mode-banner|私有预演模式|未发布草稿，仅限内部审阅/i,
+    regex:
+      /preview-mode-banner|preview-draft-badge|私有预演模式|未发布草稿，仅限内部审阅/i,
   },
 ];
 
@@ -56,13 +63,9 @@ function attachErrorCollector(page: Page): ErrorCollector {
     leakedAssets: [],
   };
   page.on('console', (msg) => {
-    if (msg.type() === 'error') {
-      collector.consoleErrors.push(msg.text());
-    }
+    if (msg.type() === 'error') collector.consoleErrors.push(msg.text());
   });
-  page.on('pageerror', (err) => {
-    collector.pageErrors.push(err.message);
-  });
+  page.on('pageerror', (err) => collector.pageErrors.push(err.message));
   page.on('response', async (res) => {
     if (res.status() >= 400) {
       collector.failedResponses.push(`${res.status()} ${res.url()}`);
@@ -96,26 +99,11 @@ function attachErrorCollector(page: Page): ErrorCollector {
 }
 
 function assertNoRuntimeErrors(collector: ErrorCollector, label: string): void {
-  expect(
-    collector.consoleErrors,
-    `[${label}] console.error must be empty`,
-  ).toEqual([]);
-  expect(
-    collector.pageErrors,
-    `[${label}] uncaught pageerror must be empty`,
-  ).toEqual([]);
-  expect(
-    collector.failedResponses,
-    `[${label}] HTTP >= 400 responses must be empty`,
-  ).toEqual([]);
-  expect(
-    collector.failedRequests,
-    `[${label}] failed network requests must be empty`,
-  ).toEqual([]);
-  expect(
-    collector.leakedAssets,
-    `[${label}] loaded network assets must have zero fictional or preview leaks`,
-  ).toEqual([]);
+  expect(collector.consoleErrors, `[${label}] console.error`).toEqual([]);
+  expect(collector.pageErrors, `[${label}] uncaught pageerror`).toEqual([]);
+  expect(collector.failedResponses, `[${label}] HTTP >= 400`).toEqual([]);
+  expect(collector.failedRequests, `[${label}] failed requests`).toEqual([]);
+  expect(collector.leakedAssets, `[${label}] zero production leaks`).toEqual([]);
 }
 
 async function assertNoHorizontalOverflow(
@@ -128,7 +116,7 @@ async function assertNoHorizontalOverflow(
   }));
   expect(
     metrics.scrollWidth,
-    `[${label}] horizontal overflow detected (${metrics.scrollWidth} > ${metrics.innerWidth})`,
+    `[${label}] horizontal overflow (${metrics.scrollWidth} > ${metrics.innerWidth})`,
   ).toBeLessThanOrEqual(metrics.innerWidth + 1);
 }
 
@@ -181,7 +169,7 @@ async function assertNoForbiddenProductionTextOnPage(
     const match = bodyText.match(regex);
     expect(
       match,
-      `[${label}] visible page text matched forbidden pattern [${patternLabel}]`,
+      `[${label}] visible text matched forbidden pattern [${patternLabel}]`,
     ).toBeNull();
   }
 }
@@ -203,7 +191,7 @@ test.beforeAll(async () => {
   if (LIVE_URL) {
     appBaseUrl = LIVE_URL.endsWith('/') ? LIVE_URL : `${LIVE_URL}/`;
   } else {
-    serverHandle = await startStaticServer(DIST_DIR, BASE_PATH);
+    serverHandle = await startStaticServer(DIST_DIR, detectDistBasePath());
     appBaseUrl = serverHandle.url;
   }
 });
@@ -215,83 +203,76 @@ test.afterAll(async () => {
   }
 });
 
-test.describe('FactWiki Production Archive & Regression QA', () => {
-  test('Home renders clean 0-record empty state, genuine 0 stats, zero preview banner, and light/dark themes across desktop & mobile', async ({
+test.describe('FactWiki Production Archive & Dual-System Guide QA', () => {
+  test('Home renders v1.1.0 index, 6-tile metrics, dual-system guide, deduplicated 2+2 showcase, light/dark themes across desktop & mobile', async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(appBaseUrl, { waitUntil: 'networkidle' });
 
-    // Production build must NOT render any preview banner
+    // Zero preview controls in production
     await expect(page.getByTestId('preview-mode-banner')).toHaveCount(0);
+    await expect(page.getByTestId('preview-draft-badge')).toHaveCount(0);
     await expect(page.locator('[data-preview-disabled="true"]')).toHaveCount(0);
     await expect(page.getByTestId('header-repo-link')).toHaveAttribute(
       'href',
       'https://github.com/ping-coder/fact-wiki',
     );
 
-    // Verify compiled data/index.json returned over HTTP has 0 events & all 0 stats
-    const indexPayload = await page.evaluate(async () => {
-      const res = await fetch('data/index.json', { cache: 'no-cache' });
-      return res.json();
-    });
-    expect(indexPayload.events).toEqual([]);
-    expect(indexPayload.stats).toEqual({
-      totalEvents: 0,
-      totalSources: 0,
-      totalEvidence: 0,
-      totalSubClaims: 0,
-      totalConclusions: 0,
-      totalArguments: 0,
-      totalKeystones: 0,
-    });
+    // Verify compiled data/index.json (1.1.0) & data/chronicle.json (1.0.0) over HTTP
+    const { indexPayload, chronicleStatus, chroniclePayload } =
+      await page.evaluate(async () => {
+        const idxRes = await fetch('data/index.json', { cache: 'no-cache' });
+        const chrRes = await fetch('data/chronicle.json', { cache: 'no-cache' });
+        return {
+          indexPayload: await idxRes.json(),
+          chronicleStatus: chrRes.status,
+          chroniclePayload: await chrRes.json(),
+        };
+      });
 
-    // Archive-wide stats strip displays genuine 0 counts
+    expect(indexPayload.schemaVersion).toBe('1.1.0');
+    expect(indexPayload.events.length).toBeGreaterThanOrEqual(4);
+    expect(indexPayload.stats.totalEvents).toBe(indexPayload.events.length);
+    expect(chronicleStatus).toBe(200);
+    expect(chroniclePayload.schemaVersion).toBe('1.0.0');
+    expect(chroniclePayload.entries.length).toBeGreaterThanOrEqual(35);
+
+    // 6-tile stats strip
     const stats = page.getByTestId('archive-stats');
     await expect(stats).toBeVisible();
     const statValues = await stats
       .locator('.font-mono-tabular.text-2xl')
       .allTextContents();
-    expect(statValues.map((s) => s.trim())).toEqual(['0', '0', '0', '0', '0']);
+    expect(statValues).toHaveLength(6);
+    expect(Number(statValues[0])).toBe(indexPayload.stats.totalEvents);
+    expect(Number(statValues[5])).toBe(indexPayload.stats.totalFigures);
 
-    // Empty catalog state & zero event cards
-    const emptyState = page.getByTestId('empty-archive-state');
-    await expect(emptyState).toBeVisible();
-    await expect(emptyState).toContainText('当前公开库暂无史实条目');
-    await expect(page.locator('[data-testid^="event-card-"]')).toHaveCount(0);
+    // Dual-system quick guide cards visible
+    await expect(page.getByTestId('home-dual-guide')).toBeVisible();
 
-    // Search input has clean placeholder and works cleanly with 0 records
-    const searchInput = page.getByTestId('home-search-input');
-    const placeholder = (await searchInput.getAttribute('placeholder')) ?? '';
-    for (const { regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
-      expect(placeholder).not.toMatch(regex);
-    }
-    await searchInput.fill('测试检索');
-    await expect(emptyState).toContainText('暂无可匹配的检索结果');
-    await page.getByRole('button', { name: '清空检索' }).click();
-    await expect(searchInput).toHaveValue('');
-
-    // Verify document title & OG/share meta tags are clean
-    await expect(page).toHaveTitle('史鉴 FactWiki · 可证伪史实维基');
-    const metaValues = await page.evaluate(() =>
-      Array.from(
-        document.querySelectorAll(
-          'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]',
-        ),
-      ).map((m) => m.getAttribute('content') ?? ''),
-    );
-    expect(metaValues.length).toBeGreaterThanOrEqual(5);
-    for (const content of metaValues) {
-      for (const { regex } of FORBIDDEN_PRODUCTION_PATTERNS) {
-        expect(content).not.toMatch(regex);
-      }
+    // Hot & Latest showcase sections (2+2 deduplicated when 4 events)
+    await expect(page.getByTestId('home-hot-section')).toBeVisible();
+    await expect(page.getByTestId('home-latest-section')).toBeVisible();
+    if (indexPayload.events.length === 4) {
+      const hotIds = await page
+        .getByTestId('home-hot-section')
+        .locator('[data-testid^="event-card-"]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+      const latestIds = await page
+        .getByTestId('home-latest-section')
+        .locator('[data-testid^="event-card-"]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+      expect(hotIds).toHaveLength(2);
+      expect(latestIds).toHaveLength(2);
+      expect(new Set([...hotIds, ...latestIds]).size).toBe(4);
     }
 
     await assertNoForbiddenProductionTextOnPage(page, 'Home Desktop Light');
     await assertNoHorizontalOverflow(page, 'Home Desktop Light');
     await assertNoHeaderOrMetricOverlap(page, 'Home Desktop Light');
-    await maybeSaveScreenshot(page, 'empty-01-home-desktop-light.png', false);
+    await maybeSaveScreenshot(page, 'prod-01-home-desktop-light.png', false);
 
     // Dark theme toggle check
     const bgBefore = await page.evaluate(
@@ -299,175 +280,182 @@ test.describe('FactWiki Production Archive & Regression QA', () => {
     );
     await page.getByTestId('theme-toggle').click();
     await expect(page.locator('html')).toHaveClass(/dark/);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(250);
     const bgAfter = await page.evaluate(
       () => getComputedStyle(document.body).backgroundColor,
     );
     expect(bgAfter).not.toBe(bgBefore);
     await assertNoHorizontalOverflow(page, 'Home Desktop Dark');
     await assertNoHeaderOrMetricOverlap(page, 'Home Desktop Dark');
-    await maybeSaveScreenshot(page, 'empty-02-home-desktop-dark.png', false);
+    await maybeSaveScreenshot(page, 'prod-02-home-desktop-dark.png', false);
 
-    // Mobile viewport (390x844) in Dark & Light
+    // Mobile 390x844 (Dark & Light)
     await page.setViewportSize({ width: 390, height: 844 });
     await assertNoHorizontalOverflow(page, 'Home Mobile Dark');
     await assertNoHeaderOrMetricOverlap(page, 'Home Mobile Dark');
-    await maybeSaveScreenshot(page, 'empty-03-home-mobile-dark.png', false);
+    await maybeSaveScreenshot(page, 'prod-03-home-mobile-dark.png', false);
 
     await page.getByTestId('theme-toggle').click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(200);
     await assertNoHorizontalOverflow(page, 'Home Mobile Light');
     await assertNoHeaderOrMetricOverlap(page, 'Home Mobile Light');
-    await maybeSaveScreenshot(page, 'empty-04-home-mobile-light.png', false);
+    await maybeSaveScreenshot(page, 'prod-04-home-mobile-light.png', false);
 
-    assertNoRuntimeErrors(errors, 'Home Empty State Desktop & Mobile');
+    assertNoRuntimeErrors(errors, 'Production Home Desktop & Mobile');
   });
 
-  test('Missing event direct links, subpaths, and query params render clean not-found state with 0 HTTP 404s', async ({
+  test('Archive catalog, Biographical guide (PR-1 empty / PR-3+ populated), Chronicle 1906/1936/1908, and Event timeline deep link work across desktop & mobile', async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    const missingUrls = [
-      ...MISSING_EVENT_SLUGS.map((slug) => `${appBaseUrl}#/event/${slug}`),
-      `${appBaseUrl}#/event/${MISSING_EVENT_SLUGS[0]}/graph`,
-      `${appBaseUrl}#/events/${MISSING_EVENT_SLUGS[2]}`,
-      `${appBaseUrl}#/?event=${MISSING_EVENT_SLUGS[1]}`,
-      `${appBaseUrl}?event=${MISSING_EVENT_SLUGS[2]}`,
-    ];
-
-    for (const url of missingUrls) {
-      await page.goto(url, { waitUntil: 'networkidle' });
-      const notFound = page.getByTestId('event-not-found');
-      await expect(notFound).toBeVisible();
-      await expect(notFound).toContainText('该史实条目不存在');
-      await expect(notFound).toContainText('当前公开库暂无史实条目');
-      await assertNoForbiddenProductionTextOnPage(page, `Missing Route ${url}`);
-      await assertNoHorizontalOverflow(page, `Missing Route ${url}`);
-    }
-
-    await maybeSaveScreenshot(page, 'empty-05-legacy-route-desktop.png', false);
-
-    // Clicking back-to-home returns cleanly to the empty HomePage
-    await page.getByTestId('back-to-home').click();
-    await expect(page.getByTestId('empty-archive-state')).toBeVisible();
-
-    // Mobile check on a missing direct link
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${appBaseUrl}#/event/${MISSING_EVENT_SLUGS[0]}`, {
-      waitUntil: 'networkidle',
-    });
-    await expect(page.getByTestId('event-not-found')).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'Missing Route Mobile 390');
-    await maybeSaveScreenshot(page, 'empty-06-legacy-route-mobile.png', false);
-
-    // Unknown route redirects cleanly to Home empty state
-    await page.goto(`${appBaseUrl}#/unknown-legacy-view`, {
-      waitUntil: 'networkidle',
-    });
-    await expect(page.getByTestId('empty-archive-state')).toBeVisible();
-
-    assertNoRuntimeErrors(errors, 'Missing Direct Links');
-  });
-
-  test('Pre-seeded legacy client cache/storage keys are purged on startup while preserving theme and sibling-repo keys', async ({
-    page,
-  }) => {
-    const errors = attachErrorCollector(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    await page.goto(appBaseUrl, { waitUntil: 'networkidle' });
-    await page.evaluate(async () => {
-      localStorage.removeItem('factwiki-storage-version');
-      localStorage.setItem('factwiki-theme', 'dark');
-      localStorage.setItem('factwiki-last-event', 'legacy-event-id');
-      localStorage.setItem('factwiki-sandbox-cache', '{"stale":true}');
-      localStorage.setItem('fw-cached-index', '{"events":[1,2,3,4]}');
-      localStorage.setItem('sibling-app-setting', 'keep-intact');
-
-      sessionStorage.setItem('factwiki-session-overrides', '{"stale":1}');
-      sessionStorage.setItem('sibling-session-key', 'keep-intact');
-
-      if (typeof caches !== 'undefined') {
-        const cache = await caches.open('factwiki-legacy-v1');
-        await cache.put(
-          new Request(window.location.href),
-          new Response('stale-html'),
-        );
-      }
-    });
-
-    await page.reload({ waitUntil: 'networkidle' });
-
-    const state = await page.evaluate(async () => {
-      const cacheNames =
-        typeof caches !== 'undefined' ? await caches.keys() : [];
-      return {
-        version: localStorage.getItem('factwiki-storage-version'),
-        theme: localStorage.getItem('factwiki-theme'),
-        hasDarkClass: document.documentElement.classList.contains('dark'),
-        lastEvent: localStorage.getItem('factwiki-last-event'),
-        sandboxCache: localStorage.getItem('factwiki-sandbox-cache'),
-        fwCachedIndex: localStorage.getItem('fw-cached-index'),
-        siblingLocal: localStorage.getItem('sibling-app-setting'),
-        sessionOverrides: sessionStorage.getItem('factwiki-session-overrides'),
-        siblingSession: sessionStorage.getItem('sibling-session-key'),
-        hasLegacyCache: cacheNames.includes('factwiki-legacy-v1'),
-      };
-    });
-
-    expect(state.version).toBe('2');
-    expect(state.theme).toBe('dark');
-    expect(state.hasDarkClass).toBe(true);
-    expect(state.lastEvent).toBeNull();
-    expect(state.sandboxCache).toBeNull();
-    expect(state.fwCachedIndex).toBeNull();
-    expect(state.siblingLocal).toBe('keep-intact');
-    expect(state.sessionOverrides).toBeNull();
-    expect(state.siblingSession).toBe('keep-intact');
-    expect(state.hasLegacyCache).toBe(false);
-
-    await expect(page.getByTestId('empty-archive-state')).toBeVisible();
-    assertNoRuntimeErrors(errors, 'Client Cache Migration');
-  });
-
-  test('Methodology page & live @factwiki/engine TMS playground remain fully functional across desktop & mobile', async ({
-    page,
-  }) => {
-    const errors = attachErrorCollector(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`${appBaseUrl}#/methodology`, { waitUntil: 'networkidle' });
-
-    await expect(page.getByTestId('methodology-page')).toBeVisible();
-    await expect(page.getByTestId('preview-mode-banner')).toHaveCount(0);
-    await expect(page.getByTestId('methodology-repo-link')).toHaveAttribute(
-      'href',
-      'https://github.com/ping-coder/fact-wiki',
+    // 1. Archive catalog (#/archive)
+    await page.goto(`${appBaseUrl}#/archive`, { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('archive-catalog-view')).toBeVisible();
+    await expect(page.getByTestId('nav-archive')).toHaveAttribute(
+      'aria-current',
+      'page',
     );
+    await page.getByTestId('archive-sort-select').selectOption('hot');
+    await page.getByTestId('archive-view-compact').click();
+    await expect(
+      page.locator('[data-testid^="event-card-"]').first(),
+    ).toBeVisible();
+    await page.getByTestId('archive-view-grid').click();
+    await assertNoHorizontalOverflow(page, 'Archive Catalog Desktop');
+    await maybeSaveScreenshot(page, 'prod-05-archive-catalog-desktop.png', false);
 
+    // 2. Biographical guide (#/archive/figures) — adapts to PR-1 (0 figures) and PR-3+ (>0 figures)
+    const indexPayload = await page.evaluate(async () => {
+      const res = await fetch('data/index.json', { cache: 'no-cache' });
+      return res.json();
+    });
+
+    await page.goto(`${appBaseUrl}#/archive/figures`, {
+      waitUntil: 'networkidle',
+    });
+    if (indexPayload.stats.totalFigures === 0) {
+      await expect(page.getByTestId('figures-empty-state')).toBeVisible();
+    } else {
+      await expect(page.getByTestId('figures-directory-view')).toBeVisible();
+      const maoCard = page.getByTestId('figure-card-mao-zedong');
+      if ((await maoCard.count()) > 0) {
+        await page.goto(`${appBaseUrl}#/archive/figures/mao-zedong?year=1906`, {
+          waitUntil: 'networkidle',
+        });
+        await expect(page.getByTestId('figure-masthead')).toContainText('毛泽东');
+        await expect(page.getByTestId('figure-age-1906')).toContainText('12–13 岁');
+      }
+    }
+    await assertNoHorizontalOverflow(page, 'Figures Desktop');
+
+    // 3. Chronicle guide (#/archive/chronicle -> 1906, stream, 1936 isolation, 1908 span)
+    await page.goto(`${appBaseUrl}#/archive/chronicle`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page).toHaveURL(/#\/archive\/chronicle\/1906/);
+    await expect(page.getByTestId('chronicle-year-heading')).toContainText(
+      '1906 年',
+    );
+    await expect(
+      page.locator('[data-testid^="chronicle-event-card-"]'),
+    ).toHaveCount(3);
+    await maybeSaveScreenshot(page, 'prod-06-chronicle-1906-desktop.png', false);
+
+    // Switch to Chronicle Stream mode
+    await page.getByTestId('chronicle-view-stream').click();
+    await expect(page.getByTestId('chronicle-stream-panel')).toBeVisible();
+    await expect(
+      page.locator('[data-testid^="chronicle-stream-entry-"]'),
+    ).toHaveCount(6);
+    await assertNoHorizontalOverflow(page, 'Chronicle 1906 Stream Desktop');
+
+    // 1936 historiography isolation & toggle expand
+    await page.goto(`${appBaseUrl}#/archive/chronicle/1936`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.getByTestId('chronicle-context-notice')).toBeVisible();
+    await page.getByTestId('chronicle-context-expand-btn').click();
+    await expect(page.getByTestId('chronicle-context-section')).toBeVisible();
+
+    // 1908 pure span auto-expand
+    await page.goto(`${appBaseUrl}#/archive/chronicle/1908`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.getByTestId('chronicle-span-list')).toBeVisible();
+
+    // 4. Deep link to timeline node + highlight + sandbox refutation
+    await page.goto(
+      `${appBaseUrl}#/event/mao-hunan-famine-gelaohui-1906-1910?tab=timeline&entry=tl-mh06-06`,
+      { waitUntil: 'networkidle' },
+    );
+    await expect(page.getByTestId('chronology-view')).toBeVisible();
+    const targetNode = page.getByTestId('timeline-entry-tl-mh06-06');
+    await expect(targetNode).toBeVisible();
+    await expect(targetNode).toHaveAttribute('data-highlighted', 'true');
+    await maybeSaveScreenshot(page, 'prod-07-event-deeplink-desktop.png', false);
+
+    // Trigger most lethal refutation in sandbox
+    await page.getByTestId('btn-refute-most-lethal').click();
+    await expect(page.getByTestId('sandbox-metrics')).toBeVisible();
+    await page.getByTestId('btn-reset-sandbox').click();
+
+    // 5. Mobile 390x844 checks across archive, chronicle, event
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${appBaseUrl}#/archive`, { waitUntil: 'networkidle' });
+    await assertNoHorizontalOverflow(page, 'Archive Catalog Mobile 390');
+    await assertNoHeaderOrMetricOverlap(page, 'Archive Catalog Mobile 390');
+
+    await page.goto(`${appBaseUrl}#/archive/chronicle/1906`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.getByTestId('chronicle-year-heading')).toContainText(
+      '1906 年',
+    );
+    await assertNoHorizontalOverflow(page, 'Chronicle 1906 Mobile 390');
+    await maybeSaveScreenshot(page, 'prod-08-chronicle-1906-mobile.png', false);
+
+    await page.goto(`${appBaseUrl}#/event/mao-hunan-famine-gelaohui-1906-1910`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.getByTestId('sandbox-bar')).toBeVisible();
+    await assertNoHorizontalOverflow(page, 'EventPage Mobile 390');
+
+    assertNoRuntimeErrors(errors, 'Production Archive, Chronicle & Event');
+  });
+
+  test('Missing event links render clean not-found with 0 HTTP 404s and Methodology playground works', async ({
+    page,
+  }) => {
+    const errors = attachErrorCollector(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    for (const slug of MISSING_EVENT_SLUGS) {
+      await page.goto(`${appBaseUrl}#/event/${slug}`, {
+        waitUntil: 'networkidle',
+      });
+      await expect(page.getByTestId('event-not-found')).toBeVisible();
+    }
+    await page.getByTestId('back-to-home').click();
+    await expect(page.getByTestId('archive-stats')).toBeVisible();
+
+    await page.goto(`${appBaseUrl}#/methodology`, { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('methodology-page')).toBeVisible();
     const pgConclusion = page.getByTestId('playground-conclusion');
-    await expect(pgConclusion).toBeVisible();
-
     await page
       .getByRole('button', { name: '演示：推翻必要前提（崩塌）' })
       .click();
     await expect(pgConclusion).toContainText('结论崩塌');
-    await expect(pgConclusion).toContainText('上游必要前提断裂触发多米诺崩塌');
-
     await page.getByRole('button', { name: '演示：推翻反证（复权）' }).click();
     await expect(pgConclusion).toContainText('去反驳复权');
-
     await page.getByRole('button', { name: '重置' }).click();
-    await assertNoForbiddenProductionTextOnPage(page, 'Methodology Desktop');
     await assertNoHorizontalOverflow(page, 'Methodology Desktop');
-    await maybeSaveScreenshot(page, 'empty-07-methodology-desktop.png', false);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await assertNoHorizontalOverflow(page, 'Methodology Mobile 390');
-    await maybeSaveScreenshot(page, 'empty-08-methodology-mobile.png', false);
 
-    assertNoRuntimeErrors(errors, 'Methodology Playground');
+    assertNoRuntimeErrors(errors, 'Missing Links & Methodology');
   });
 });

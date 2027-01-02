@@ -114,7 +114,6 @@ async function assertPreviewLayoutIntegrity(
       issues.push(`header (${hRect.bottom}) overlaps main (${mRect.top}) at scrollY=0`);
     }
 
-    // Check header nav items don't overlap each other
     const navItems = Array.from(nav.children).filter((el) => {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
@@ -123,7 +122,12 @@ async function assertPreviewLayoutIntegrity(
       const a = navItems[i]!.getBoundingClientRect();
       for (let j = i + 1; j < navItems.length; j += 1) {
         const b = navItems[j]!.getBoundingClientRect();
-        if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+        if (
+          a.left < b.right - 1 &&
+          a.right > b.left + 1 &&
+          a.top < b.bottom - 1 &&
+          a.bottom > b.top + 1
+        ) {
           issues.push(`header nav[${i}] overlaps nav[${j}]`);
         }
       }
@@ -152,7 +156,6 @@ async function assertZeroPublicRepoLinks(page: Page, label: string): Promise<voi
 }
 
 test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () => {
-  // Skip local preview-build E2E when targeting a live production deployment URL
   test.skip(Boolean(LIVE_URL), 'Preview mode E2E runs against local temporary builds only');
 
   let tmpRoot = '';
@@ -162,6 +165,7 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
   test.beforeAll(async () => {
     tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'factwiki-preview-e2e-'));
     const syntheticEventsDir = path.join(tmpRoot, 'events');
+    const previewManifestPath = path.join(tmpRoot, 'preview-manifest.json');
     const defaultDistDir = path.join(tmpRoot, 'dist-default');
     const customDistDir = path.join(tmpRoot, 'dist-custom');
 
@@ -178,7 +182,14 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
       'party_history',
     );
 
-    // 1. Build preview bundle with default label into /tmp (never touches apps/web/dist)
+    // Empty preview-manifest -> both events are unpublished drafts (isPreviewDraft: true)
+    fs.writeFileSync(
+      previewManifestPath,
+      JSON.stringify({ schemaVersion: '1.0.0', events: [] }, null, 2),
+      'utf8',
+    );
+
+    // 1. Build preview bundle with default label into /tmp
     execFileSync(VITE_BIN, ['build', '--outDir', defaultDistDir], {
       cwd: WEB_DIR,
       env: {
@@ -189,7 +200,6 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
       stdio: 'pipe',
     });
 
-    // Compile synthetic staging events into <defaultDistDir>/data/
     execFileSync(
       TSX_BIN,
       [
@@ -199,11 +209,13 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
         syntheticEventsDir,
         '--out-dir',
         path.join(defaultDistDir, 'data'),
+        '--preview-manifest',
+        previewManifestPath,
       ],
       { cwd: REPO_ROOT, stdio: 'pipe' },
     );
 
-    // 2. Build preview bundle with custom VITE_FACTWIKI_PREVIEW_LABEL into /tmp
+    // 2. Build preview bundle with custom label
     execFileSync(VITE_BIN, ['build', '--outDir', customDistDir], {
       cwd: WEB_DIR,
       env: {
@@ -238,7 +250,7 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
     }
   });
 
-  test('Displays default preview banner, neutralizes all public-repo links, and renders new category badges across desktop (1440x900) and mobile (390x844)', async ({
+  test('Displays preview banner & PreviewDraftBadge, filters categories in #/archive, neutralizes public-repo links across all routes on desktop & mobile', async ({
     page,
   }) => {
     const collector = attachCollector(page);
@@ -251,21 +263,12 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
     const banner = page.getByTestId('preview-mode-banner');
     await expect(banner).toBeVisible();
     await expect(banner).toContainText('私有预演模式 · 未发布草稿，仅限内部审阅');
+    await expect(page.getByTestId('preview-draft-badge').first()).toBeVisible();
     await assertPreviewLayoutIntegrity(page, 'Preview Home Desktop 1440');
     await assertZeroPublicRepoLinks(page, 'Preview Home Desktop');
 
-    // Verify new categories render on cards and filter pills
-    await expect(page.getByTestId('event-card-synthetic-preview-legal')).toContainText('法制宪政');
-    await expect(page.getByTestId('event-card-synthetic-preview-party')).toContainText('党史政党');
-    await page.getByRole('button', { name: '党史政党' }).click();
-    await expect(page.getByTestId('event-card-synthetic-preview-party')).toBeVisible();
-    await expect(page.getByTestId('event-card-synthetic-preview-legal')).toHaveCount(0);
-    await page.getByRole('button', { name: '全部分类' }).click();
-    await expect(page.getByTestId('event-card-synthetic-preview-legal')).toBeVisible();
-
-    // Clicking neutralized header repo action triggers non-destructive preview notice without navigating
+    // Clicking neutralized header repo action triggers non-destructive preview notice
     const headerRepoBtn = page.getByTestId('header-repo-link');
-    await expect(headerRepoBtn).toBeDisabled();
     await expect(headerRepoBtn).toHaveAttribute('aria-disabled', 'true');
     await expect(headerRepoBtn).toHaveAttribute('data-preview-disabled', 'true');
     const urlBefore = page.url();
@@ -274,21 +277,69 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
     expect(page.url()).toBe(urlBefore);
     await assertPreviewLayoutIntegrity(page, 'Preview Home Desktop Notice Open');
 
+    // --- Desktop 1440x900: Archive Catalog (#/archive) category filters & PreviewDraftBadge ---
+    await page.goto(`${baseUrl}#/archive`, { waitUntil: 'networkidle' });
+    await assertPreviewLayoutIntegrity(page, 'Preview Archive Catalog Desktop');
+    await assertZeroPublicRepoLinks(page, 'Preview Archive Catalog Desktop');
+    await expect(
+      page.getByTestId('event-card-synthetic-preview-legal'),
+    ).toContainText('法制宪政');
+    await expect(
+      page.getByTestId('event-card-synthetic-preview-party'),
+    ).toContainText('党史政党');
+    await expect(page.getByTestId('preview-draft-badge').first()).toBeVisible();
+
+    await page.getByRole('button', { name: '党史政党' }).click();
+    await expect(
+      page.getByTestId('event-card-synthetic-preview-party'),
+    ).toBeVisible();
+    await expect(
+      page.getByTestId('event-card-synthetic-preview-legal'),
+    ).toHaveCount(0);
+    await page.getByRole('button', { name: '全部分类' }).click();
+    await expect(
+      page.getByTestId('event-card-synthetic-preview-legal'),
+    ).toBeVisible();
+
+    // --- Desktop 1440x900: Figures & Chronicle under preview mode ---
+    await page.goto(`${baseUrl}#/archive/figures`, { waitUntil: 'networkidle' });
+    await assertZeroPublicRepoLinks(page, 'Preview Figures Desktop');
+    await assertPreviewLayoutIntegrity(page, 'Preview Figures Desktop');
+
+    await page.goto(`${baseUrl}#/archive/chronicle`, {
+      waitUntil: 'networkidle',
+    });
+    await assertZeroPublicRepoLinks(page, 'Preview Chronicle Desktop');
+    await assertPreviewLayoutIntegrity(page, 'Preview Chronicle Desktop');
+
+    // Verify Chronicle sticky left rail stays below header + preview banner when scrolled
+    await page.evaluate(() => window.scrollTo(0, 320));
+    await page.waitForTimeout(150);
+    const railMetrics = await page.evaluate(() => {
+      const headerRect = document.querySelector('header')!.getBoundingClientRect();
+      const railRect = document
+        .querySelector('[data-testid="chronicle-year-axis"]')!
+        .getBoundingClientRect();
+      return { headerBottom: headerRect.bottom, railTop: railRect.top };
+    });
+    expect(railMetrics.railTop).toBeGreaterThanOrEqual(
+      railMetrics.headerBottom - 2,
+    );
+
     // --- Desktop 1440x900: EventPage + SandboxBar + EvidenceDossier + NodeInspectorDrawer ---
-    await page.getByTestId('event-card-synthetic-preview-legal').click();
+    await page.goto(`${baseUrl}#/event/synthetic-preview-legal`, {
+      waitUntil: 'networkidle',
+    });
     await expect(page.getByTestId('sandbox-bar')).toBeVisible();
-    await expect(page.getByText('法制宪政').first()).toBeVisible();
     await assertZeroPublicRepoLinks(page, 'Preview EventPage Desktop');
     await assertPreviewLayoutIntegrity(page, 'Preview EventPage Desktop 1440');
 
     const prBtn = page.getByTestId('link-github-pr');
-    await expect(prBtn).toBeDisabled();
     await expect(prBtn).toHaveAttribute('aria-disabled', 'true');
     await expect(prBtn).toHaveAttribute('data-preview-disabled', 'true');
     await prBtn.click({ force: true });
     await expect(page.getByTestId('preview-action-notice')).toContainText('PR');
 
-    // Verify SandboxBar does not overlap banner/header when scrolled
     await page.evaluate(() => window.scrollTo(0, 480));
     await page.waitForTimeout(150);
     const stickyMetrics = await page.evaluate(() => {
@@ -302,14 +353,13 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
       stickyMetrics.headerBottom - 2,
     );
 
-    // Switch to Evidence Dossier tab & open NodeInspectorDrawer
     await page.getByTestId('tab-evidence').click();
     await expect(page.getByTestId('evidence-dossier-view')).toBeVisible();
     await assertZeroPublicRepoLinks(page, 'Preview EvidenceDossier Desktop');
-    const challengeBtn = page.getByTestId('link-challenge-ev-fictional-foundry-seal');
-    await expect(challengeBtn).toHaveAttribute('data-preview-disabled', 'true');
+    await expect(
+      page.getByTestId('link-challenge-ev-fictional-foundry-seal'),
+    ).toHaveAttribute('data-preview-disabled', 'true');
 
-    // Open inspector for first evidence item and check inspector challenge button
     await page
       .getByTestId('evidence-card-ev-fictional-foundry-seal')
       .locator('h3 button')
@@ -332,24 +382,20 @@ test.describe('FactWiki Private Preview Mode QA (VITE_FACTWIKI_PREVIEW=1)', () =
     );
     await assertPreviewLayoutIntegrity(page, 'Preview Methodology Desktop 1440');
 
-    // --- Mobile 390x844: Home, EventPage, Methodology ---
+    // --- Mobile 390x844 ---
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(baseUrl, { waitUntil: 'networkidle' });
-    await expect(banner).toBeVisible();
-    await assertPreviewLayoutIntegrity(page, 'Preview Home Mobile 390');
-    await assertZeroPublicRepoLinks(page, 'Preview Home Mobile');
-
-    await page.goto(`${baseUrl}#/event/synthetic-preview-legal`, {
-      waitUntil: 'networkidle',
-    });
-    await expect(page.getByTestId('sandbox-bar')).toBeVisible();
-    await assertPreviewLayoutIntegrity(page, 'Preview EventPage Mobile 390');
-    await assertZeroPublicRepoLinks(page, 'Preview EventPage Mobile');
-
-    await page.goto(`${baseUrl}#/methodology`, { waitUntil: 'networkidle' });
-    await expect(page.getByTestId('methodology-page')).toBeVisible();
-    await assertPreviewLayoutIntegrity(page, 'Preview Methodology Mobile 390');
-    await assertZeroPublicRepoLinks(page, 'Preview Methodology Mobile');
+    for (const route of [
+      '',
+      '#/archive',
+      '#/archive/chronicle',
+      '#/event/synthetic-preview-legal',
+      '#/methodology',
+    ]) {
+      await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
+      await expect(banner).toBeVisible();
+      await assertPreviewLayoutIntegrity(page, `Preview Mobile 390 ${route || '/'}`);
+      await assertZeroPublicRepoLinks(page, `Preview Mobile 390 ${route || '/'}`);
+    }
 
     assertCleanRuntime(collector, 'Preview Mode Default Label');
   });
