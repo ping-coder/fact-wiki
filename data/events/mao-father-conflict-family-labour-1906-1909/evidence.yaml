@@ -1,0 +1,312 @@
+evidence:
+  - id: ev-mf06-01
+    title: "13岁辍学全日务农、夜间记账与遮窗偷读口述"
+    summary: "毛泽东1936年回忆称13岁离开私塾，白天同成年人一样干农活，夜间帮父记账并遮窗读书；起讫与务农时长各家存异说。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第124、125、127页，毛泽东回忆父亲毛贻昌在其识字不多时便要求他夜间用算盘记账；第124页称8岁入当地私塾，“remained there until I was thirteen years old”；第127页称13岁时正式离开私塾，协助长工白天从事成年人同等强度的全日农活，夜间继续记账。须注意计岁与起讫分歧：按公历周岁口径，毛13岁的区间为1906-12-26至1907-12-25（几乎全落入1907年）；国内通说定1906年末离开井湾里毛宇居塾（年谱系统编年转述如汪建新2023作1906年秋入井湾里、1907—1908年辍学、1909年复学；年谱纸本原文待核）。务农时长各说不一：金冲及传作约两年（十四至十五岁；另该书电子本见“一九〇八年在井湾里私塾就读时”一句，与自述“停学两年”不合，属异文，待核纸本）；龙剑宇（2003）作至1909年秋“已辍学3年之久”；潘佐夫、莱文（2012:27，其时序与本条主线不同）作婚后不久即离家、在失业学生处住一年，务农期或仅一年多。离塾原因亦存分歧：施拉姆（1966）作父命/父意（obliged by his father），潘佐夫记塾师责打、父亲不反对并召其回家务农；张戎、哈利戴（2005）作1907年被塾师开除后父亲停付学费。其间毛仍在深夜遮住窗户，躲避父亲注意继续阅读经书之外的书籍。此一生活主线无重大异议，但起讫、原因与时长存异说，且每日工时与账簿原件均无同时代实物存世。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-jin-1996
+      - src-mf06-long-2003
+      - src-mf06-schram-1966
+      - src-mf06-chang-halliday-2005
+      - src-mf06-pantsov-levine-2012
+    date: "1906-12"
+    originalQuote: "I finally left the primary school when I was thirteen and began to work long hours on the farm, helping the hired labourer, doing the full labour of a man during the day and at night keeping books for my father."
+    modernTranslation: "我十三岁时终于离开了私塾，开始在田间长时间劳作，帮着长工干活，白天做着一个成年男子的全部农活，晚上则替父亲记账。"
+    status: probable
+    baseConfidence: 72
+    category: eyewitness
+    falsificationCriteria: "若发现1907—1908年韶山私塾的连续在籍学籍簿、缴费账册或同时代书信，证明毛泽东该期间持续全日在塾就读而非务农记账，则可推翻或大幅修正本论据。"
+    tags:
+      - 辍学务农
+      - 记账
+      - 口述史
+
+  - id: ev-mf06-02
+    title: "13岁当众骂父、池塘对峙与“一膝下跪”妥协"
+    summary: "毛泽东追述13岁时在家宴遭父斥责后当众骂父并威胁跳塘，最终以“一膝下跪”换取父诺不再殴打；早期中文传记另有异文。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第126页，毛泽东称自己约13岁时，父亲在家中宴请众多宾客，父子发生争执，父亲当众骂他“懒而无用”（lazy and useless）。毛当众骂了父亲（I cursed him；董乐山译“我骂了他”）并离家出走，母亲与父亲先后追赶；毛跑到池塘边威胁若父亲再逼近便跳塘。双方以“停战条件”交涉：父要求道歉磕头认错，毛同意单膝下跪磕头（one-knee k'ou-t'ou），条件是父亲答应不再打他。毛据此总结称，公开反抗维护权利时父亲会软化，温顺服从则只换来更多责骂与殴打。需强调该细节完全出自约三十年后的单一口述，无任何在场宾客或同时代文字佐证；斯诺原文仅称“a pond”，未指明塘名（韶山毛泽东同志纪念馆故居旧址介绍载故居前长满荷花的池塘名“南岸塘”，不能单独证明原文即特指此塘）。主要中文传记亦存在细节异文：萧三（1949:20–21）作“十來歲”、池塘在“住屋前兩個水塘中間”，并称回家后母亲按其肩令其双膝跪下，毛只跪一膝；金冲及传（1996）将事件系于1906年冬至（按年份差1906−1893=13计为“十三岁”，与斯诺周岁口径不同，该日毛周岁12岁），以母亲调解收场，不载下跪（纸本页码待核）。二者均依据斯诺或乡间传闻，不是独立的同时代佐证。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-xiaosan-1949
+      - src-mf06-jin-1996
+      - src-mf06-ssmzd-residence
+    date: "1906"
+    originalQuote: "My father insisted that I apologize and k'ou-t'ou as a sign of submission. I agreed to give a one-knee k'ou-t'ou if he would promise not to beat me. Thus the war ended, and from it I learned that when I defended my rights by open rebellion my father relented, but when I remained meek and submissive he only cursed and beat me the more."
+    modernTranslation: "父亲坚持要我道歉并磕头以示屈服。我同意如果他答应不打我，就单膝下跪磕头。这场战争就这样结束了，我由此学会了：当我以公开反抗维护自己的权利时，父亲就软了下来；而当我保持温顺服从时，他只会骂我、打我得更厉害。"
+    status: probable
+    baseConfidence: 68
+    category: eyewitness
+    falsificationCriteria: "若发现1906年前后毛家亲友日记、书信或同期地方记录，明确证伪此次家宴冲突及池塘对峙发生，或发现毛泽东本人更早且内容截然相反的亲笔自述，则本论据须降级或推翻。"
+    tags:
+      - 父子冲突
+      - 一膝下跪
+      - 孤证口述
+
+  - id: ev-mf06-03
+    title: "“执政党”与“反对派”家庭两派及母子策略分歧"
+    summary: "毛泽东以“执政党”“反对派”“统一战线”概括家庭内部对抗，并提及母亲主张迂回策略。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第125页，毛泽东回忆家中因父亲吝啬苛刻（如农历十五仅给长工鸡蛋而不给肉，给毛则既无蛋也无肉）及母亲暗中周济穷人而频繁争吵。他将家庭分为两“派”：父亲是“执政党”（Ruling Power），自己、母亲、弟弟有时乃至长工组成“反对派”（Opposition）；而在“反对派”的“统一战线”内部存在路线分歧——母亲主张间接进攻（indirect attack），批评公开流露情绪与公然反抗，认为那不是中国人的处世之道。该叙述揭示了晚清乡土家庭中母子联结与父权约束的常见张力，但“两派”“统一战线”明显系1936年保安时期的政治语汇投射，不宜直接等同于1906年13岁少年的真实认知概念。"
+    sourceIds:
+      - src-mf06-snow-1937
+    date: "1906"
+    originalQuote: "There were two 'parties' in the family. One was my father, the Ruling Power. The Opposition was made up of myself, my mother, my brother and sometimes even the labourer. In the 'United Front' of the Opposition, however, there was a difference of opinion. My mother advocated a policy of indirect attack."
+    modernTranslation: "家里有两个“党派”。一派是父亲，即“执政党”。“反对派”由我、母亲、弟弟，有时甚至包括长工组成。然而在“反对派”的“统一战线”内部存在意见分歧：母亲主张迂回进攻的策略。"
+    status: probable
+    baseConfidence: 66
+    category: eyewitness
+    falsificationCriteria: "若1937年 Gollancz 初版、1937年中译本或斯诺保安采访笔记中没有“两派/执政党/统一战线”一段，或措辞显著不同，则本论据须修正。"
+    tags:
+      - 家庭反对派
+      - 政治隐喻
+      - 宗法家庭
+
+  - id: ev-mf06-04a
+    title: "斯诺第126页脚注的幽默修辞限定与第126—127页毛氏自评"
+    summary: "斯诺注明毛以幽默笑谈使用政治术语；毛在第126页称“学会了恨他”，继而在第126—127页称父严或许使其受益。"
+    detail: "在斯诺《红星照耀中国》Modern Library 1944年版第126页“辩证斗争”（dialectical struggle）一语下，斯诺特意加脚注说明毛泽东使用这些政治术语时是幽默的，回忆往事时频频发笑。正文第126页毛泽东称“I learned to hate him”（学会了恨他），并在第126—127页接着说父亲的严厉“或许使我受益”（At the same time it probably benefited me），迫使自己做事更加勤勉、记账更仔细，好让父亲找不到批评的把柄。本条严格限定于斯诺文本内部的两个说话人记录（斯诺脚注与毛泽东口述自评），为判断政治术语的幽默修辞属性提供直接文本依据。"
+    sourceIds:
+      - src-mf06-snow-1937
+    date: "1936"
+    originalQuote: "[斯诺脚注，ML1944 p. 126 n. 1] Mao used all these political terms humorously in his explanations, laughing as he recalled such incidents.\n[毛泽东口述，ML1944 pp. 126–127] At the same time it probably benefited me. It made me most diligent in my work, it made me keep my books carefully, so that he should have no basis for criticizing me."
+    modernTranslation: "[斯诺脚注，ML1944 第126页注1] 毛泽东在解释时都是幽默地使用这些政治术语的，回忆这些往事时一路发笑。\n[毛泽东口述，ML1944 第126—127页] 与此同时，这或许也使我受益：它让我做起事来极为勤勉，让我非常仔细地记账，好让他找不到批评我的把柄。"
+    status: probable
+    baseConfidence: 74
+    category: eyewitness
+    falsificationCriteria: "若1937年 Gollancz 初版、1938年 Random House 初版或斯诺1936年保安原始访谈笔记中并无第126页该条幽默脚注，或“it probably benefited me”一段措辞显著不同，则本论据须修正。"
+    tags:
+      - 史料批判
+      - 政治隐喻
+      - 斯诺脚注
+
+  - id: ev-mf06-04b
+    title: "施拉姆、费根、潘佐夫对父子关系的修正解读"
+    summary: "施拉姆认为父子关系并非单纯的无休止仇恨并淡化其解释权重；费根质疑冲突程度；潘佐夫称毛贻昌远不像毛后来回忆的那么坏。"
+    detail: "三位现代西方传记作者对斯诺笔下的父子冲突均呈降温或修正取向，但论点各有侧重，不宜混为一谈。其一，施拉姆（1966，Ch. 1, pp. 20–22）承认父子常剧烈冲突（often clashed violently），认为此类冲突在中国家庭中颇为常见（common enough），批评台湾作者以“unfilial”论定毛天性叛逆，主张毛的革命取向更应从“与更广阔世界的接触”（his contact with the larger world）中寻找，并指出父子关系“并非单纯无休止的仇恨”（not simply one of unremitting hatred）；施拉姆并未主张毛1936年夸大了冲突，也未讨论幽默政治术语。其二，费根（2002，Ch. 2, pp. 14–16, 23，页码待核）指出1930年代中国青年知识分子中“反父权/反严父”叙事盛行，认为毛的追述很可能夸大了冲突程度；同时费根认为父亲起初不愿、后来转而支持其求学（warmed to it），并长期供养他至成年。其三，潘佐夫、莱文（2012，Ch. 1–2，页码待核）明言毛贻昌“远不像毛后来回忆的那么坏”，并称父亲勉强同意出资1400文（grudgingly agreed；该句无注号）。但东山费用由谁支付各说不一：斯诺口述中毛自称“我交了1400文”（I paid 1,400 coppers），费根本人也说学费系毛向亲友筹措（含雇工费用）；父亲是经亲友以“增加挣钱能力”相劝后才“最终同意”（斯诺 Modern Library 1944年版 pp. 131–132），长沙时期亦为有条件供学（unless I entered school，p. 142）。东山阶段（含萧瑜1959年12元雇工说及湘潭米店学徒计划）详考留待后续波次。"
+    sourceIds:
+      - src-mf06-schram-1966
+      - src-mf06-feigon-2002
+      - src-mf06-pantsov-levine-2012
+    date: "1966—2012"
+    status: probable
+    baseConfidence: 62
+    category: historiographical
+    falsificationCriteria: "若经核对施拉姆（1966）、费根（2002）或潘佐夫、莱文（2012）纸本原文发现上述评价被误归，或发现新证证明毛贻昌从未资助毛1910年后的求学费用，则本论据须修正。"
+    tags:
+      - 史学解读
+      - 修正观点
+      - 父子关系
+
+  - id: ev-mf06-05
+    title: "《韶山毛氏族谱》四修本载罗氏“元配”名分、生卒与葬地"
+    summary: "1941年四修族谱齿录卷十五记“元配罗氏”，生于1889年10月20日，卒于1910年2月11日，葬楠竹坨并立嗣。"
+    detail: "据《韶山毛氏族谱》（1941年四修本；纪念馆官网页只称《韶山毛氏族谱》，据所录“继娶贺氏”推定为四修本；纂修人存毛泽均/毛泽启、毛泽钧/毛宇居、毛国翘/毛宇居等诸说，待核原谱），毛泽东名下仅著姓氏“罗氏”，不载“罗一秀”之名。各录文有元配/原配、殁/没之异，原谱用字待核。其生辰为清光绪十五年己丑九月二十六日丑时（公历1889年10月20日），卒期为宣统二年庚戌正月初二日寅时（公历1910年2月11日，周岁20岁；按传统农历跨年虚岁计为22岁，因1889年己丑至1910年庚戌跨21个春节，部分通俗文章以1910减1889误作虚岁21岁；韶山市政府网作“正月初三”，与多数录文不合，不采；该网另作1940年成书），葬于韶山南岸土地冲楠竹坨。以下逐字引文据韶山毛泽东同志纪念馆官网“毛氏宗祠”家世展览转录（注：该网页将光绪十五年干支“己丑”误录为“巳丑”）。“齿录卷十五·震房竹溪客卿伟才支派下系表”“酉山卯向”及“子一，远智，承夫继配杨氏子为嗣”（即将毛泽东与杨开慧所生第三子毛岸龙记为罗氏嗣子）不见于该网页，而据龙剑宇《毛泽东的家世渊源》（2003）所录原文，并得馆外出版物赵志超《毛泽东一家人》（2000）及史一帆《激扬文字》（2007）互证（胡长明、刘胜生1996年文作者供职于纪念馆，与网页转录同出一馆，不构成独立印证）。另须注意，潘佐夫、莱文（2012:27，注7）把此条读作罗氏亲生子交杨家抚养，系误读“承夫继配杨氏子为嗣”的承嗣格式。另据转引线索，宣统三年（1911）三修本及《杨林罗氏族谱》亦有对应记载，均未载具体成婚年月日。原谱有全国图书馆文献缩微复制中心2002年7册影印本（潘佐夫引作第7册第387页），待目验；且本论据仅能证实宗法名分、生卒与葬地，不能证明夫妻是否同居。"
+    sourceIds:
+      - src-mf06-mao-genealogy-1941
+      - src-mf06-long-2003
+      - src-mf06-zhao-2000
+      - src-mf06-pantsov-levine-2012
+    date: "1941"
+    originalQuote: "元配罗氏，清光绪十五年巳丑九月二十六丑时生，宣统二年庚戌正月初二寅时殁，葬韶山南岸土地冲楠竹坨。"
+    status: verified
+    baseConfidence: 84
+    category: documentary
+    falsificationCriteria: "若经直接目验1911年三修本与1941年四修本《韶山毛氏族谱》原件影印件，发现齿录中并无罗氏条目、生卒干支与1889/1910不符或并无立嗣毛岸龙之记录，则可推翻或修订本论据。"
+    tags:
+      - 族谱
+      - 罗一秀
+      - 强证史料
+
+  - id: ev-mf06-06
+    title: "斯诺笔下“14岁娶20岁女子”及否认同居自述"
+    summary: "毛泽东1936年称14岁时父母为其娶一20岁女子，但从未与之同居，亦不视其为妻。"
+    detail: "在斯诺《红星照耀中国》Modern Library 1944年版中，毛泽东并未在“Childhood”一章提及包办婚姻，而是在第二章“Days in Changsha”（第145页）讲述新民学会同仁“无暇谈恋爱、不谈女性与私事”（no time for love or 'romance'… too urgent to discuss women or personal matters）、并自称“对女性不感兴趣”（I was not interested in women）时顺带提及此事。毛明确表示父母在其14岁时为其娶了一名20岁女子，但他“从未与她共同生活过——此后也从未如此”，不把她当作自己的妻子，当时也几乎未曾挂念。值得注意的是，毛在1936年的这一追述中未提及该女子姓名，也未提及她已于1910年初病逝。本论据直接反映了1936年毛泽东本人的口述立场，既证实婚事出于父母安排，又表明其主观否认，但本身不能作为1907—1910年间从未圆房的独立物理证据。"
+    sourceIds:
+      - src-mf06-snow-1937
+    date: "1936"
+    originalQuote: "My parents had married me when I was fourteen to a girl of twenty, but I had never lived with her—and never subsequently did. I did not consider her my wife and at this time gave little thought to her."
+    modernTranslation: "我十四岁的时候，父母给我娶了一个二十岁的女子，但我从未和她共同生活过——后来也从未如此。我不把她当成我的妻子，那时也几乎没有怎么想过她。"
+    status: probable
+    baseConfidence: 70
+    category: eyewitness
+    falsificationCriteria: "若发现毛泽东本人写于1908—1936年间的亲笔书信或日记，明确承认曾与罗氏同居或以妻相称，或发现斯诺1936年原始记录中毛并无“never lived with her”之表述，则本论据需大幅修正。"
+    tags:
+      - 包办婚姻
+      - 罗一秀
+      - 同居争议
+
+  - id: ev-mf06-07
+    title: "成婚年份（1907—1909诸说）、年龄差与称谓分歧考辨"
+    summary: "族谱未载婚年；《年谱》作1907—1908年合并条未定确年，各家异说跨1907—1909年；两人实差约4岁而非6岁。"
+    detail: "由于《韶山毛氏族谱》未载具体成婚日期，后世对婚年形成跨1907—1909年的多种说法：《毛泽东年谱（1893—1949）》上卷将此事放入“1907—1908年”合并条目（“由父母做主，娶罗氏为妻。不久，罗氏病逝。”，据肖特中译本2010年编者注转引，未定具体年份）；部分国内资料作1907年（如韶山市人民政府网称“大约是1907年嫁到毛家”；金冲及传作“十四岁那年”娶“十八岁”的罗氏，按其年份差计岁口径即1907年）；肖特（家谱表作 m. 1908）、张戎与哈利戴（2005，作婚后一年多病逝）作1908年；潘佐夫、莱文（2012）作1907年末或1908年；史景迁（1999）作1907或1908年；赵志超（2000）另作罗氏1909年来到毛家。按双方精确出生日期核算，罗氏生于1889年10月20日，毛泽东生于1893年12月26日，相差1528天（约4.18周岁，4个农历干支年），并非毛1936年口述“14岁/20岁”所呈现的6岁差距：若按斯诺文本的周岁口径，毛“14岁”对应1907-12-26至1908-12-25，与罗氏18周岁的重叠区间为1907-12-26至1908-10-19；而在1908年（戊申）春节后至12月25日前，毛周岁恰好14岁，罗虚岁恰好20岁（1908−1889+1=20）。由此可见，1936年口述之“14与20”极可能系男方用周岁、女方沿乡俗用虚岁，或隔三十年追述的概数误差。此外，罗氏称谓亦各异：族谱只著“罗氏”；中文百科与党史文章通作“罗一秀”（系乳名秀妹子与长女排行合称）；潘佐夫作 Luo Yigu（释为“First Daughter”，即长女“一姑”，未加注），龙剑宇《毛泽东的家世渊源》（2003）亦作“罗一姑”，“罗一秀”“罗一姑”均为后世称谓；肖特作“Miss Luo”，张戎作“Woman Luo”。"
+    sourceIds:
+      - src-mf06-nianpu-1993
+      - src-mf06-jin-1996
+      - src-mf06-zhao-2000
+      - src-mf06-long-2003
+      - src-mf06-short-1999
+      - src-mf06-chang-halliday-2005
+      - src-mf06-pantsov-levine-2012
+    date: "1907—1908"
+    status: contested
+    baseConfidence: 62
+    category: historiographical
+    falsificationCriteria: "若发现1907—1909年的毛罗两家原始婚书、庚帖、迎亲礼簿或同期家书，精确写明成婚年月日及女方本名，即可终结婚年与称谓争议并取代本论据的存疑定性。"
+    tags:
+      - 婚年争议
+      - 虚岁实岁
+      - 罗氏称谓
+
+  - id: ev-mf06-08
+    title: "罗氏过门居毛家、1910年病逝与毛对罗家后续姻亲往来"
+    summary: "各家分载罗氏过门、1910年痢疾病逝及毛1925年与1950年代对罗家姻亲的往来；肖特未载病逝与往来。"
+    detail: "关于罗氏过门后的境遇与两家后续往来，不同来源的记载范围差异显著，须逐书拆开核对：潘佐夫、莱文（2012:25–28，注11引马社香）记罗氏之父为罗合楼，罗氏系毛的远亲，1910年2月11日死于痢疾（全书未载罗石泉、黄谱臣及1925/1950年往来）。肖特（1999:29–30）只记她过门入住毛家（moved into the family home），随即称此后下落“不得而知”（Nor is it known what happened to Miss Luo），并录“或留毛家为毛父之妾”的乡间说法（书中未载罗合楼、罗石泉及病逝日期）。罗氏（母毛氏；赵志超2000另作“祖母毛氏”）与毛贻昌、文素勤同住至病逝、1925年毛回韶山拜访罗合楼与罗石泉（罗合楼之侄、罗氏堂兄，1888—1951，同年入党）、1950年嘱毛岸英探望“田舅罗石泉”，据胡长明、刘胜生（1996，第111–114页，原文待核）、赵志超《毛泽东一家人》（2000）“连襟黄谱臣、毛华村”节、张民主编/胡长明执行主编《毛泽东家事图系》（2003，注：胡长明与胡刘1996同人，不独立）与韶山市人民政府网《毛泽东的婚姻》。此外，上述中文著述载1950年5月8日毛泽东复连襟黄谱臣信，信中询问其夫人是否仍为罗合楼次女，如是则致问候（据《家事图系》，其时该女已故）；全文见赵志超（2000）、《家事图系》（2003），未见于1983年版《毛泽东书信选集》372封目录及所检《建国以来毛泽东文稿》第一册，是否收入其他官方书信集待核。1959年毛回韶山接见罗家姻亲时，同席者为罗合楼三女婿毛华村。整体而言，上述记载显示毛虽不承认包办婚姻，但并未与罗家断绝乡土姻亲情谊；同时仍无法反证1907—1910年间是否实际圆房。"
+    sourceIds:
+      - src-mf06-hu-liu-1996
+      - src-mf06-zhao-2000
+      - src-mf06-short-1999
+      - src-mf06-pantsov-levine-2012
+      - src-mf06-shaoshan-oral-records
+    date: "1910-02-11"
+    status: probable
+    baseConfidence: 63
+    category: historiographical
+    falsificationCriteria: "若档案证明1910年罗氏系病逝于娘家而非毛家、1925年及1950年毛泽东与罗家并无任何接触，或证实1950年致黄谱臣信系伪作，则本论据须大幅修正。"
+    tags:
+      - 姻亲往来
+      - 罗合楼
+      - 罗石泉
+
+  - id: ev-mf06-09
+    title: "《盛世危言》晚清刊本及其商战、议院改革主张"
+    summary: "1892年（壬辰）郑观应自序成稿（署于广州五羊城居易山房），收洋务57篇；1895年（乙未）刊《盛世危言全编》十四卷十二册，卷三有《商战》，卷五有《议院》。"
+    detail: "郑观应退居澳门期间修订《盛世危言》（据夏东元主编《郑观应志》2009），其1892年（壬辰）《初刊自序》落款署广州五羊城居易山房，收洋务57篇。通行版本史（据《郑观应志》及《中国大百科全书》“盛世危言”条，纸本页码待核）记光绪十九年至二十年（1893—1894）刊行五卷本，光绪二十一年（1895）刊行十四卷十二册本《盛世危言全编》，光绪二十六年（1900）又出八卷增订本；但须注意1895年本第1册所附陈炽癸巳七月（1893）序及另一序均称“危言八卷”，与1894年五卷本通说存在版本学张力（或指稿本卷数）。本次已核中国国家图书馆“数字古籍”所藏1895年十四卷十二册刻本影像（第1、2、4、5册均已录 ID）：卷三有《商战》，卷五有《议院上》等篇。原书主张涵盖铁路、电报、轮船等西洋实业与器物，并倡言“商战”、兴办学校、“设议院、上下院”（后世及现代常将其概括为实行“君主立宪”）。本论据仅证实该书的出版事实与思想内容，不单独证明毛泽东于何时阅读或所持具体版本。"
+    sourceIds:
+      - src-mf06-shengshi-weiyan-1895
+      - src-mf06-xia-dongyuan-2009
+    date: "1895"
+    status: verified
+    baseConfidence: 84
+    category: documentary
+    falsificationCriteria: "若国图、上图的版本著录或夏东元《郑观应集》版本说明显示十四卷本并非1895年刊行、1894年前并无五卷本，或1900年并无八卷本，则修正版本史表述。"
+    tags:
+      - 盛世危言
+      - 郑观应
+      - 强证史料
+
+  - id: ev-mf06-10
+    title: "深夜偷读《盛世危言》激发复学愿望及文本传递差异"
+    summary: "毛泽东追述深夜遮窗偷读《盛世危言》，深受触动并萌生恢复学业之念；斯诺初版将作者写作复数（1968年修订版已改单数）。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第127—129页，毛泽东回忆自己在辍学务农期间，深夜遮住房间窗户以防父亲看见灯光，借此读到《盛世危言》（英文作 Words of Warning / Shen Shih Wei-yen）并“非常喜欢”。父亲认为这类书浪费时间，只希望他读有助于打赢官司的经典；而该书则直接激发了毛泽东恢复学业的愿望，加上对农活的厌倦，最终引发他与父亲的争吵。另金冲及传（1996）把读此书与李漱清返乡并叙，未系年。对比原书（ev-mf06-09），1937/1938年及 Modern Library 1944年的斯诺文本把作者写作复数（The authors, a number of old reformist scholars），1968年修订版则改为单数（The author, one of a number of old reformist scholars）并加注作者为郑观应、倡导议会政府（注：该注所称 published in 1898 有误，不采）；复数可能源于记录或转译，也可能反映1895年本自序所记陈炽、吴瀚涛、杨然青等人“先后参定”、卷首附有多篇他序的编纂形态，不宜径直断为毛的记忆误差；文中仅提及铁路、电话、电报、轮船等西洋器械而略去议院，亦可视为口述或转述的选择性概括。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-jin-1996
+      - src-mf06-shengshi-weiyan-1895
+    date: "1908"
+    originalQuote: "I used to cover up the window of my room late at night so that my father would not see the light. In this way I read a book called Words of Warning (Shen Shih Wei-yen), which I liked very much. ... Words of Warning stimulated in me a desire to resume my studies."
+    modernTranslation: "我过去常常在深夜把房间的窗户遮起来，免得父亲看见灯光。就这样，我读了一本叫《盛世危言》的书，非常喜欢。……《盛世危言》激发了我恢复学业的愿望。"
+    status: probable
+    baseConfidence: 70
+    category: eyewitness
+    falsificationCriteria: "若发现1907—1910年毛泽东亲笔读书笔记或借书记录证明其迟至1911年赴长沙后才首次接触《盛世危言》，则本论据关于该书推动1909年复学的因果关联需推翻。"
+    tags:
+      - 盛世危言
+      - 复学动机
+      - 文本传递
+
+  - id: ev-mf06-11
+    title: "1909年复学乌龟井（毛简臣／毛岱钟两说）与1910年春东茅塘（毛麓钟）之衔接"
+    summary: "斯诺记毛先赴“失业法科学生”处读半年，再随“老儒”读经史；前者比定存毛简臣与毛岱钟两说，后者比定毛麓钟。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第129页，毛泽东因厌倦农活并渴望复学与父亲争吵后离家，先到“一位失业法科学生”（an unemployed law student）家中读半年；“此后又在一位老儒（an old Chinese scholar）门下多读了些经书，并阅读了许多当代文章与几本书”。斯诺原文未列两位塾师姓名。前一位的比定有两说：旧说为韶山乌龟井（一作乌龟颈）的毛岱钟（如黄丽镛《毛泽东读古书实录》）；龙剑宇《毛泽东的家世渊源》（中央文献出版社2003，第九章第208页前后）、张民主编/胡长明执行主编《毛泽东家事图系》（2003，注：胡长明与胡刘1996同人，不独立）、赵志超《毛泽东一家人》（2000）及莫志斌主编《青年毛泽东》等韶山纪念馆系统著作改定塾师为其父毛简臣，称毛岱钟（1890—1936）是毛的同学，1912年春退出新军后才入法政学堂（与斯诺 Modern Library 1944年版 pp. 139–140 所记1912年“a friend of mine had become a law student”相合），“法科学生”或为1936年追述时投射的后来身份，故“曾就读湖南官办法政学堂”作为1909年身份在两说间存在分歧。萧三（1949:13）只作“一個學新學的（法政學生）”，点名毛麓钟而未点名毛岱钟。《毛泽东年谱》纸本原文待核（年谱系统编年转述如汪建新2023对1909年仅作“在韶山乌龟颈私塾就读”，未载塾师姓名）。后一位“老儒”比定为1910年春东茅塘的堂伯父（龙剑宇2003、赵志超2000；金冲及传作堂叔）、秀才毛麓钟（萧三1949:13已作此比定）；网文常称选读《纲鉴类纂》，而年谱系统编年转述作《纲鉴类传》，书名异文待核年谱纸本。此后毛麓钟与八舅文玉清、表哥王季范一起劝说父亲同意毛于1910年秋赴湘乡东山高等小学堂就读（据金冲及传）。此外，潘佐夫、莱文（2012）作在失业学生处住“一年”（lived for a year），且置于婚后不久，与斯诺“半年”及紧接《盛世危言》的时序不同。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-xiaosan-1949
+      - src-mf06-jin-1996
+      - src-mf06-long-2003
+      - src-mf06-zhao-2000
+      - src-mf06-pantsov-levine-2012
+    date: "1909-09"
+    originalQuote: "We quarrelled about it, and finally I ran away from home. I went to the home of an unemployed law student, and there I studied for half a year. After that I studied more of the Classics under an old Chinese scholar, and also read many contemporary articles and a few books."
+    modernTranslation: "我们为此吵了起来，最后我离家出走，去了一位失业的法科学生家里，在那里读了半年书。此后我又在一位老儒门下多读了些经典，也读了许多当代文章和几本书。"
+    status: probable
+    baseConfidence: 65
+    category: historiographical
+    falsificationCriteria: "若年谱原文、族谱或纪念馆档案确认乌龟井（颈）塾师为毛岱钟本人或其父毛简臣，或发现两段就读次序倒置的同时代记录，则据以修正本论据的比定。"
+    tags:
+      - 毛简臣
+      - 毛岱钟
+      - 毛麓钟
+      - 复学
+
+  - id: ev-mf06-12
+    title: "瓜分危机小册子与“激进教师”（党史多比定李漱清）之启蒙影响"
+    summary: "斯诺记毛受主张拆庙兴学的“激进教师”影响，并读到开篇“呜呼，中国其将亡矣！”的瓜分小册子；原书未定谳，系年存三种说法。"
+    detail: "据斯诺《红星照耀中国》Modern Library 1944年版第131页，毛泽东在追述长沙抢米风潮与韶山饥荒事件之后提及两项思想影响：其一是当地小学一位反对佛教、主张拆庙兴学的“激进教师”（斯诺原文未提姓名；金冲及传第一章记有“一个叫李漱清的维新派教师从外地回到韶山”，党史多据此比定）；其二是读到一本讲述列强瓜分中国的小册子，开篇一句为“Alas, China will be subjugated!”（通译“呜呼，中国其将亡矣！”），述及日本占领朝鲜与台湾、中国丧失越南与缅甸宗主权，使毛首次感到国家前途黯淡，并意识到“it was the duty of all the people to help save it”（董乐山译作“国家兴亡，匹夫有责”）。关于该小册子原书：萧三（1949:23–24）记书名为《论中国有被列强瓜分之危险》，首句作“呜呼，中国其云亡矣”；潘佐夫、莱文（2012:27）称作者为陈天华，但只注斯诺；《警世钟》1903、1904年本的开篇均与毛所记首句不合；原书尚未比定。时间边界亦存在三种系年并存：斯诺将其置于1910年4月长沙抢米风潮之后（且日本1905年将朝鲜变为保护国、1910年8月正式吞并朝鲜）；萧三列于第8节《年十四五而志於救國》下，并称它促使毛拒绝去米店当学徒、转赴东山；潘佐夫则将其与婚后在失业学生家的一年连在一起叙述。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-xiaosan-1949
+      - src-mf06-jin-1996
+      - src-mf06-pantsov-levine-2012
+    date: "1909—1910"
+    originalQuote: "I remember even now that this pamphlet opened with the sentence 'Alas, China will be subjugated!' It told of Japan's occupation of Korea and Formosa, of the loss of suzerainty in Indo-China, Burma and elsewhere."
+    modernTranslation: "我至今还记得这本小册子的开头第一句是：“呜呼，中国其将亡矣！”它讲述了日本占领朝鲜和台湾，以及中国丧失印度支那、缅甸等地的宗主权。"
+    status: probable
+    baseConfidence: 66
+    category: eyewitness
+    falsificationCriteria: "若考定毛泽东所读小册子系1911年以后方始刊印的作品，即可证明毛1936年将其阅读时间提前倒置，从而推翻其属于1909—1910年韶山时期的定位。"
+    tags:
+      - 李漱清
+      - 瓜分危机
+      - 政治启蒙
+
+  - id: ev-mf06-13
+    title: "冯桂芬《校邠庐抗议》1892年刻本及1898年清廷刷印颁行"
+    summary: "《校邠庐抗议》1861年自序、1892年潘氏敏德堂刻本二卷传世；1898年清廷以天津广仁堂书板刷印一千部发各衙门签议。"
+    detail: "清代学者冯桂芬于咸丰十一年（1861）写成政论集《校邠庐抗议》，卷下《采西学议》（叶六十九a—b）提出“以中国之伦常名教为原本，辅以诸国富强之术”等改革主张。本次已核中国国家图书馆“数字古籍”所藏清光绪十八年（1892）潘氏敏德堂二卷刻本影像（第1、2册均已录 ID）。关于清廷颁行：光绪二十四年（1898）五月二十九日辛巳（7月17日），孙家鼐奏请以天津广仁堂书板刷印颁行，谕令荣禄刷印一千部，六月初六日戊子（7月24日）谕发各衙门签议（《大清德宗景皇帝实录》卷420、421；所用为天津广仁堂书板，非敏德堂本）；至于1889年翁同龢推荐、光绪帝抄录数篇之说，见于二手著述（待核《翁同龢日记》），并非印行颁布。上述文献说明该书1909年前已有多种刻本行世（另有《申报》1886年8月5日寄售广告为旁证），但不能单独证明毛泽东在1909年读过此书。"
+    sourceIds:
+      - src-mf06-jiaobinlu-1892
+      - src-mf06-dezong-shilu-1898
+    date: "1892"
+    status: verified
+    baseConfidence: 84
+    category: documentary
+    falsificationCriteria: "若《大清德宗景皇帝实录》光绪二十四年五、六月条查无刷印颁发的记载，或1889年翁同龢条实况与二手转述不符，则改写颁行与流传一句。"
+    tags:
+      - 校邠庐抗议
+      - 冯桂芬
+      - 强证史料
+
+  - id: ev-mf06-14
+    title: "斯诺与年谱文本比对界定1909—1910年书目归属边界"
+    summary: "斯诺“Childhood”章未提《校邠庐抗议》与《史记》《汉书》（见潘佐夫转引年谱2002年印本），并将《新民丛报》《世界英雄豪杰传》明确系于1910年东山时期。"
+    detail: "逐页检索斯诺《红星照耀中国》Modern Library 1944年版“Childhood”章（pp. 121–134，涉及1906—1910年的部分为 pp. 124–134）可见，毛泽东在讲述1906—1910年夏韶山复学阶段时，明确点名的近代新书仅有《盛世危言》与前述“瓜分小册子”，并未提及冯桂芬《校邠庐抗议》，亦未在复学段具体点名《史记》《汉书》。潘佐夫、莱文（2012:27，注8引《毛泽东年谱（1893—1949）》2002年印本上卷第6页）所述在失业学生处读《史记》《汉书》《校邠庐抗议》，源自中文年谱（本条经潘佐夫转引，所据为2002年印本，纸本待核），不见于斯诺原文；肖特（1999）此段只据斯诺记“失业法科学生”，未列书目。另年谱系统编年转述（汪建新2023）把《史记》《汉书》系于1910年春毛麓钟处，潘佐夫的归段是否忠实于年谱原文，待核纸本。与此同时，斯诺原文 pp. 133–134 明确将表兄寄送的梁启超《新民丛报》及《世界英雄豪杰传》（Great Heroes of the World）置于1910年秋入读湘乡东山高等小学堂之后。此项可逐字核对的文本比对清晰确立了1909年与1910年两阶段书目的归属边界。"
+    sourceIds:
+      - src-mf06-snow-1937
+      - src-mf06-nianpu-1993
+      - src-mf06-pantsov-levine-2012
+    date: "1909—1910"
+    status: probable
+    baseConfidence: 70
+    category: historiographical
+    falsificationCriteria: "若斯诺1937年初版、1968年修订版或《西行漫记》的复学段提到冯桂芬、《校邠庐抗议》或《史记》《汉书》，或潘佐夫所据年谱2002年印本原文并无此说，则本论据失效。"
+    tags:
+      - 书目考辨
+      - 时间边界
+      - 史料批判
+
+  - id: ev-mf06-15
+    title: "心理史学与“敌意持续”读法（白鲁恂1976、张戎与哈利戴2005）"
+    summary: "白鲁恂从心理史学推演毛终身投射对父亲敌意的感知；张戎与哈利戴认为父子敌对真实深刻，并转引毛1968年谈话。"
+    detail: "西方传记与政治心理学中存在“敌意持续”一路读法，与费根等“修辞夸大说”形成对照，但均未提供1906—1909年新的同时代档案史料。白鲁恂（Lucian W. Pye, 1976）在《毛泽东：领袖中的人》中认为，毛终身在重演对其“所谓残酷父亲”（allegedly cruel father）的“童年战斗”（childhood battles），在父亲去世很久后仍不断试图证明父亲是错的；须注意白鲁恂并不断言毛贻昌事实上残暴，其论点在于毛对父亲敌意的感知在持续投射。张戎、哈利戴（2005，非心理史学家）则直言“Mao hated his father”，认为毛并非单纯受害者而是常常反击取胜，并转引毛泽东1968年7月28日对红卫兵领袖的谈话称“My father was bad. If he were alive today, he should be 'jet-planed'”（据张戎、哈利戴转引，中文原始谈话记录待核）。二说属于二手诠释性读法，对将父子冲突完全淡化或仅作阶段性摩擦的判断构成反面提醒。"
+    sourceIds:
+      - src-mf06-pye-1976
+      - src-mf06-chang-halliday-2005
+    date: "1976—2005"
+    status: contested
+    baseConfidence: 55
+    category: historiographical
+    falsificationCriteria: "若发现毛泽东1968年7月28日中文原始谈话记录并无上述关于其父之语，或经核对白鲁恂（1976）纸本原文发现上述心理史学论点被曲解，则本论据须相应修正。"
+    tags:
+      - 心理史学
+      - 敌意持续
+      - 史学分歧

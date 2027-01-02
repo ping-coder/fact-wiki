@@ -1,0 +1,82 @@
+perspectives:
+  - id: persp-mf06-official-narrative
+    school: "官方党史与反封建成长叙事派"
+    summary: "官方叙事本身历经演变：萧三（1949）以反封建成长叙事为主，把“统一战线”当作实际斗争方法并略去“父严受益”，同时承认这些术语是后来笑着幽默引用的新词，对初婚沉默；《毛泽东年谱》（1993）作“1907—1908年”合并条，记“由父母做主，娶罗氏为妻”；金冲及传（1996）则吸收了“父严受益”、父亲经劝说同意复学与继续供学，以及“默默的抗婚”。"
+    proponents:
+      - "萧三（1949）"
+      - "中共中央文献研究室"
+      - "金冲及（主编，1996）"
+      - "胡长明、刘胜生"
+    reliesOnEvidenceIds:
+      - ev-mf06-01
+      - ev-mf06-02
+      - ev-mf06-09
+      - ev-mf06-10
+      - ev-mf06-11
+      - ev-mf06-12
+    challengedByEvidenceIds:
+      - ev-mf06-04b
+      - ev-mf06-07
+      - ev-mf06-14
+    supportedClaimIds:
+      - sc-mf06-labour-duration
+      - sc-mf06-pond-confrontation
+      - sc-mf06-reform-books-reschooling
+      - cl-mf06-intellectual-turning-point
+
+  - id: persp-mf06-oral-critique
+    school: "口述史与文本修辞修正派"
+    summary: "强调1936年斯诺采访的追述属性、年龄误差（14/20岁）与时代语境，但内部取向有别：费根（2002）指1930年代反父权话语潮流可能使毛夸大了冲突程度，并质疑毛否认同居的自述；潘佐夫与莱文（2012）称毛贻昌远不像毛后来回忆的那么坏；施拉姆（1966）则承认父子常剧烈冲突，并未主张“夸大说”，而是认为关系并非单纯无休止仇恨，并降低家庭冲突对其革命取向的解释权重。"
+    proponents:
+      - "Stuart R. Schram"
+      - "Lee Feigon"
+      - "Alexander V. Pantsov & Steven I. Levine"
+    reliesOnEvidenceIds:
+      - ev-mf06-04a
+      - ev-mf06-04b
+      - ev-mf06-06
+      - ev-mf06-07
+      - ev-mf06-14
+    challengedByEvidenceIds:
+      - ev-mf06-02
+      - ev-mf06-03
+      - ev-mf06-08
+      - ev-mf06-15
+    supportedClaimIds:
+      - sc-mf06-political-metaphor-retro
+      - cl-mf06-patriarchal-tension
+      - cl-mf06-oral-boundary
+
+  - id: persp-mf06-psychohistory
+    school: "心理史学与敌意持续读法"
+    summary: "认为毛泽东对父亲的敌意并非可轻描淡写的修辞或阶段性摩擦，但未提供1906—1909年新的同时代档案：白鲁恂（1976）从心理史学推演毛终身持续投射对“所谓残酷父亲”的敌意感知（并不断言父亲事实上残暴）；张戎与哈利戴（2005）则直接主张父子敌对真实深刻，并转引毛1968年7月28日谈话。"
+    proponents:
+      - "Lucian W. Pye（1976）"
+      - "Jung Chang & Jon Halliday（2005，非心理史学家，持敌意持续立场）"
+    reliesOnEvidenceIds:
+      - ev-mf06-02
+      - ev-mf06-03
+      - ev-mf06-15
+    challengedByEvidenceIds:
+      - ev-mf06-04a
+      - ev-mf06-04b
+    supportedClaimIds:
+      - sc-mf06-pond-confrontation
+
+  - id: persp-mf06-genealogy-social
+    school: "谱牒实证与晚清宗法婚姻史派"
+    summary: "着重比对《韶山毛氏族谱》录文、地方亲属考证与现代综合传记，在晚清乡土宗法礼制与家庭劳力结构中考察罗氏婚姻：胡长明与刘胜生、龙剑宇、赵志超及潘佐夫与莱文（分别）确认其过门、1910年病逝与后续姻亲往来，肖特（1999）则只记其过门并录乡间流言；各家亦如实界定婚年（1907—1909诸说）与同居问题的史料空白。"
+    proponents:
+      - "Alexander V. Pantsov & Steven I. Levine"
+      - "胡长明、刘胜生"
+      - "龙剑宇"
+    reliesOnEvidenceIds:
+      - ev-mf06-05
+      - ev-mf06-07
+      - ev-mf06-08
+    challengedByEvidenceIds:
+      - ev-mf06-06
+    supportedClaimIds:
+      - sc-mf06-marriage-ritual-status
+      - sc-mf06-marriage-date-cohab-uncertain
+      - cl-mf06-arranged-marriage-duality

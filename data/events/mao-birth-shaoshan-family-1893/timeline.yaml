@@ -1,0 +1,108 @@
+timeline:
+  - id: tl-mb93-01-house-1878
+    dateDisplay: 1878年（清光绪四年）
+    sortKey: "1878-01-01-01"
+    title: 曾祖父毛四端买入上屋场五间半茅屋
+    summary: 毛泽东曾祖父毛祖人（字四端）购入韶山冲上屋场东头五间半茅屋（与邻户以堂屋为界各住一半，据萧三1949及 Pantsov & Levine 2012），为日后毛氏定居之处。
+    phase: 家世背景
+    evidenceIds:
+      - ev-mb93-shangwuchang-house
+    claimIds:
+      - sc-mb93-birth-facts
+
+  - id: tl-mb93-02-grandmother-1884
+    dateDisplay: 1884年（清光绪十年四月二十六日）
+    sortKey: "1884-05-01-01"
+    title: 祖母刘氏去世
+    summary: 毛泽东祖母刘氏（1846年生）去世，早于毛泽东出生约9年，故毛泽东幼年未曾与祖母共同生活。
+    phase: 家世背景
+    evidenceIds:
+      - ev-mb93-family-lineage
+    claimIds:
+      - sc-mb93-birth-facts
+
+  - id: tl-mb93-03-divide-1888
+    dateDisplay: 1880年代后期（年份不详；金冲及作17岁当家后）
+    sortKey: "1888-01-01-01"
+    title: 分家（年份不详）、外祖父卒与毛贻昌避债从军
+    summary: 毛祖人诸子分家年份不详（曹耘山2009称毛顺生1887年17岁当家时已承祖上分得之田产屋产）。1888年外祖父文芝仪（1821年生）去世。因家道负债，毛贻昌于青年时期外出当兵（“湘军”及17岁当家后据金冲及《毛泽东传》，亦见 Pantsov & Levine 2012）；服役时长在斯诺“多年（many years）”、金冲及“几年”、Pantsov “long absence”与萧三1949及曹耘山2009“一年多”间存差异，无同时代兵册可定案。
+    phase: 家世背景
+    evidenceIds:
+      - ev-mb93-shangwuchang-house
+      - ev-mb93-snow-birth-and-father
+      - ev-mb93-tangjiatuo-fostering
+    claimIds:
+      - sc-mb93-early-economic-stage
+
+  - id: tl-mb93-04-birth-1893
+    dateDisplay: 1893年12月26日（光绪十九年十一月十九日辰时）
+    sortKey: "1893-12-26-01"
+    title: 毛泽东诞生于韶山冲上屋场
+    summary: 毛泽东生于湖南湘潭县七都七甲韶山冲上屋场茅屋，族谱记派名泽东、字咏芝（后多作润之）、行三（前两兄早殇）。
+    phase: 诞生与童年
+    evidenceIds:
+      - ev-mb93-birth-zupu
+      - ev-mb93-family-lineage
+      - ev-mb93-shangwuchang-house
+      - ev-mb93-snow-birth-and-father
+    claimIds:
+      - sc-mb93-birth-facts
+      - cl-mb93-birth-and-kin-confirmed
+
+  - id: tl-mb93-05-fostering-1895
+    dateDisplay: 1893—1902年（拜石在襁褓期；8岁入塾前多在外家）
+    sortKey: "1893-12-27-01"
+    title: 拜石观音与外婆家寄养（传记与口述）
+    summary: 据金冲及《毛泽东传》第1章（未注出处），因两兄早夭，毛母于襁褓期抱毛泽东拜石观音小庙巨石为干娘、取小名“石三伢子”，并称其8岁（1902年）入塾以前的大部分时间在湘乡四都太平坳唐家圫（棠佳阁／棠桂阁）外婆家；该情节未见于1936年斯诺自述与萧三1949，干娘石地点亦有多种异说。
+    phase: 诞生与童年
+    evidenceIds:
+      - ev-mb93-tangjiatuo-fostering
+      - ev-mb93-family-lineage
+    claimIds:
+      - sc-mb93-fostering-tradition
+      - cl-mb93-maternal-childhood-probable
+
+  - id: tl-mb93-06-zemin-1896
+    dateDisplay: 1896年4月3日
+    sortKey: "1896-04-03-01"
+    title: 弟毛泽铭（毛泽民）出生
+    summary: 毛贻昌与文氏第四子毛泽铭（后常用名毛泽民）出生；连同祖父毛恩普与毛泽东，构成斯诺自述中1900年代初的“五口之家”。
+    phase: 诞生与童年
+    evidenceIds:
+      - ev-mb93-family-lineage
+      - ev-mb93-rgaspi-1915-wealth
+    claimIds:
+      - sc-mb93-birth-facts
+
+  - id: tl-mb93-07-trade-1900
+    dateDisplay: 约1899—1901年
+    sortKey: "1900-01-01-01"
+    title: 毛贻昌转向农商兼营；幼年劳动与随母礼佛
+    summary: 1900年前后毛贻昌年满30岁，据毛泽民《履历表》由专事耕种转向耕种兼农村贩卖商业。同期毛泽东自述6岁起参加农活，受笃信佛教、乐善好施的母亲熏陶（另斯诺记其9岁与母商议劝父信佛，按周岁或年份差约在1902—1903年，属事件2时段；仅按虚岁落在1901年）。
+    phase: 家境转折
+    evidenceIds:
+      - ev-mb93-rgaspi-1915-wealth
+      - ev-mb93-snow-birth-and-father
+      - ev-mb93-snow-buddhism-charity
+      - ev-mb93-mother-jimuwen-1919
+    claimIds:
+      - sc-mb93-early-economic-stage
+      - sc-mb93-mother-buddhism-impact
+
+  - id: tl-mb93-08-later-boundary
+    dateDisplay: 约1904—1917年（后续对照，不属本时段）
+    sortKey: "1904-01-01-01"
+    title: 增购7亩至22亩（年份存争议）与1917年改建瓦房
+    summary: 斯诺本称10岁（周岁为1903年12月至1904年12月）后、祖父1904年卒前增购7亩至22亩，并将积资“两三千元”置于增购7亩之后（did not buy more land／continued）、“十三岁”段落前后（原文未给年份）；金冲及传引毛泽连回忆系买进毛菊生7亩于11岁（约1904—1905年）；毛泽民1939年《履历表》则称1915年方买叔父田7亩、仅最后三年为富农；1917年上屋场改扩建为13间青瓦房。现有各方史源均不支持将上述规模倒填至1893—1901年。
+    phase: 后续对照与边界
+    evidenceIds:
+      - ev-mb93-snow-land-15-to-22
+      - ev-mb93-jusheng-7mou
+      - ev-mb93-rgaspi-1915-wealth
+      - ev-mb93-shangwuchang-house
+      - ev-mb93-no-1890s-ledger
+    claimIds:
+      - sc-mb93-7mou-date-1904
+      - sc-mb93-early-rich-peasant
+      - cl-mb93-no-backdating-wealth
+      - cl-mb93-class-label-anachronistic

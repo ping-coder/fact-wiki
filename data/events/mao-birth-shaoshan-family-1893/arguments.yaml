@@ -1,0 +1,288 @@
+arguments:
+  - id: arg-mb93-01
+    fromId: ev-mb93-birth-zupu
+    toId: sc-mb93-birth-facts
+    relation: requires
+    weight: 0.9
+    warrant: 《韶山毛氏族谱》是现存唯一明载毛泽东农历生辰时辰与“行三”排行的原始谱牒基石，若其记载为伪，则1893年12月26日辰时之精确纪年无法成立。
+    criticality: keystone
+
+  - id: arg-mb93-02
+    fromId: ev-mb93-family-lineage
+    toId: sc-mb93-birth-facts
+    relation: supports
+    weight: 0.65
+    warrant: 1919年祭文与1941年族谱相互独立，共同印证“行三”与两兄早殇。
+    criticality: major
+
+  - id: arg-mb93-03
+    fromId: ev-mb93-shangwuchang-house
+    toId: sc-mb93-birth-facts
+    relation: supports
+    weight: 0.62
+    warrant: 上屋场五间半茅屋于1878年买入的沿革，印证了1893年底毛泽东诞生于此的具体空间位置。
+    criticality: major
+
+  - id: arg-mb93-04
+    fromId: ev-mb93-snow-birth-and-father
+    toId: sc-mb93-birth-facts
+    relation: supports
+    weight: 0.45
+    warrant: 毛泽东1936年在保安自述1893年生于湘潭县韶山村，从独立口述渠道印证了出生年份与地名（但不含精确月日时辰）。
+    criticality: moderate
+
+  - id: arg-mb93-05
+    fromId: ev-mb93-mother-name-boundary
+    toId: sc-mb93-mother-name-evidential
+    relation: requires
+    weight: 0.85
+    warrant: 区分“文氏”“文七妹”“文素勤”三重来源边界，完全依赖对毛文两家族谱、1966年访谈与1939年毛泽民俄藏《履历表》的对照考证。
+    criticality: keystone
+
+  - id: arg-mb93-06
+    fromId: ev-mb93-family-lineage
+    toId: sc-mb93-mother-name-evidential
+    relation: supports
+    weight: 0.42
+    warrant: 毛氏族谱齿录将毛贻昌配室记作“文氏”，确立了毛母姓氏及宗族谱牒不录女性本名的基础事实。
+    criticality: minor
+
+  - id: arg-mb93-07
+    fromId: ev-mb93-tangjiatuo-fostering
+    toId: sc-mb93-fostering-tradition
+    relation: requires
+    weight: 0.8
+    warrant: 湘乡唐家圫外婆家寄养及拜石观音得名“石三伢子”的情节依赖官方传记所述与亲属口述传统，若无该传统则此命题失去依据。
+    criticality: keystone
+
+  - id: arg-mb93-08
+    fromId: ev-mb93-family-lineage
+    toId: sc-mb93-fostering-tradition
+    relation: supports
+    weight: 0.48
+    warrant: 族谱“长、次早殇”及1919年《祭母文》的记录为父母因恐第三子再夭而寄养外家、祈福避邪提供了合理的历史动机背景。
+    criticality: moderate
+
+  - id: arg-mb93-09
+    fromId: ev-mb93-snow-birth-and-father
+    toId: sc-mb93-fostering-tradition
+    relation: contradicts
+    weight: 0.32
+    warrant: 斯诺未提寄养且称6岁参加农活，与“8岁前主要在外家”之说有张力（金冲及传将两者并置）。
+    criticality: minor
+
+  - id: arg-mb93-10
+    fromId: ev-mb93-mother-jimuwen-1919
+    toId: sc-mb93-mother-buddhism-impact
+    relation: supports
+    weight: 0.65
+    warrant: 证明至1919年母亲以博爱著称、笃信佛教，并直接追述其养育之恩（同时代文本，以抄件传世），但不给出熏陶发生的时点。
+    criticality: major
+
+  - id: arg-mb93-11
+    fromId: ev-mb93-snow-buddhism-charity
+    toId: sc-mb93-mother-buddhism-impact
+    relation: supports
+    weight: 0.76
+    warrant: 母亲给孩子宗教教育（童年）；9岁劝父情节按周岁约在1903年（1902年12月至1903年12月），直接呈现幼年至少年早期宗教与情感影响的具体内容。
+    criticality: major
+
+  - id: arg-mb93-12
+    fromId: ev-mb93-shangwuchang-house
+    toId: sc-mb93-early-economic-stage
+    relation: supports
+    weight: 0.38
+    warrant: 只能证明13间瓦房不可倒填，不能区分15亩与22亩阶段。
+    criticality: moderate
+
+  - id: arg-mb93-13
+    fromId: ev-mb93-pre1904-15mou-ceiling
+    toId: sc-mb93-early-economic-stage
+    relation: supports
+    weight: 0.78
+    warrant: 斯诺访谈、毛泽民1939年履历表与金冲及传虽在赎田进度与后续购田年份上有分歧，但均一致表明毛泽东10岁（周岁为1903年12月至1904年12月）前田产不逾约15亩。
+    criticality: major
+
+  - id: arg-mb93-15
+    fromId: ev-mb93-snow-land-15-to-22
+    toId: sc-mb93-7mou-date-1904
+    relation: supports
+    weight: 0.74
+    warrant: 斯诺本记述毛家在毛泽东10岁后、祖父去世（1904年）前买进额外7亩田达22亩，是约1904—1905年说的核心来源。
+    criticality: major
+
+  - id: arg-mb93-16
+    fromId: ev-mb93-western-biographies-class
+    toId: sc-mb93-early-rich-peasant
+    relation: supports
+    weight: 0.28
+    warrant: 肖特称毛泽东出生时家有约2.5英亩水田、按当时标准相对殷实；潘佐夫沿用斯诺／金冲及时序（非独立印证）。
+    criticality: minor
+
+  - id: arg-mb93-17
+    fromId: ev-mb93-rgaspi-1915-wealth
+    toId: sc-mb93-7mou-date-1904
+    relation: contradicts
+    weight: 0.78
+    warrant: 毛泽民1939年《履历表》明确记载1915年方买进叔父田7亩且仍负债，与“约1904—1905年增购7亩”直接冲突。
+    criticality: keystone
+
+  - id: arg-mb93-19
+    fromId: sc-mb93-birth-facts
+    toId: cl-mb93-birth-and-kin-confirmed
+    relation: requires
+    weight: 0.9
+    warrant: 出生日期、时辰与韶山上屋场地点的成立，是本条核心结论得以成立的逻辑必要前提。
+    criticality: keystone
+
+  - id: arg-mb93-21
+    fromId: sc-mb93-fostering-tradition
+    toId: cl-mb93-maternal-childhood-probable
+    relation: supports
+    weight: 0.55
+    warrant: 唐家圫寄养与拜石观音的传记与口述传统及其细节存疑，支撑结论中“寄养见于追述、细节存疑”的部分。
+    criticality: moderate
+
+  - id: arg-mb93-22
+    fromId: sc-mb93-mother-buddhism-impact
+    toId: cl-mb93-maternal-childhood-probable
+    relation: supports
+    weight: 0.78
+    warrant: 母亲“博爱”与佛教信仰获1919年《祭母文》、1936年口述及金冲及传支撑，是本结论中最具稳固性的组成部分。
+    criticality: major
+
+  - id: arg-mb93-23
+    fromId: sc-mb93-early-economic-stage
+    toId: cl-mb93-no-backdating-wealth
+    relation: requires
+    weight: 0.85
+    warrant: 只有确立1893—1901年毛家居五间半茅屋且尚未达到22亩与两三千元规模，才能逻辑上证成“现有各方史源均不支持倒填”的核心结论。
+    criticality: keystone
+
+  - id: arg-mb93-24
+    fromId: ev-mb93-party-history-class
+    toId: cl-mb93-no-backdating-wealth
+    relation: supports
+    weight: 0.45
+    warrant: 《毛泽东传》系购7亩于毛泽东11岁（约1904—1905年），故22亩不早于约1904年；高菊村所录老人称1901—1920年逐渐富裕。
+    criticality: moderate
+
+  - id: arg-mb93-25
+    fromId: ev-mb93-no-1890s-ledger
+    toId: cl-mb93-no-backdating-wealth
+    relation: contradicts
+    weight: 0.15
+    warrant: 已公布账簿立于1924年、1893—1901年契账未见公布，限制了对1890年代精确赎田与积资进程的直接验证；因 TMS `qualifies` 呈“节点越真惩罚越小”的反向极性，此处改用低权重 `contradicts` 表示精度保留。
+    criticality: minor
+
+  - id: arg-mb93-26
+    fromId: ev-mb93-no-1890s-ledger
+    toId: cl-mb93-class-label-anachronistic
+    relation: supports
+    weight: 0.5
+    warrant: 以高菊村2015及本轮检索为限，未见刊布的1893—1901年原始账簿、借据与雇工契约，使后世定量化阶级成分计算在清末时段缺乏可检验数据基础。
+    criticality: moderate
+
+  - id: arg-mb93-27
+    fromId: ev-mb93-party-history-class
+    toId: cl-mb93-class-label-anachronistic
+    relation: supports
+    weight: 0.5
+    warrant: 金冲及传未作阶级分期，高菊村文呈现1950年土改成分之争与毛泽东晚年追称，印证单一静态阶级标签难以准确覆盖不同时段。
+    criticality: moderate
+
+  - id: arg-mb93-28
+    fromId: ev-mb93-rgaspi-1915-wealth
+    toId: cl-mb93-class-label-anachronistic
+    relation: supports
+    weight: 0.55
+    warrant: 毛泽民在1939年档案中特意写明“按中国苏维埃阶级分析，最后三年是富农”，直接揭示现代阶级标签系1930年代以后依据特定标准回溯套用。
+    criticality: moderate
+
+  - id: arg-mb93-29
+    fromId: sc-mb93-early-rich-peasant
+    toId: cl-mb93-class-label-anachronistic
+    relation: contradicts
+    weight: 0.2
+    warrant: 若1904年前后已增购至22亩并被称“富农”，则1890年代末的积累或已高于15亩基线，对1893—1901年的描述须保留误差；因增购仍在1901年后且 TMS `qualifies` 呈反向极性，此处采用低权重 `contradicts`。
+    criticality: minor
+
+  - id: arg-mb93-31
+    fromId: ev-mb93-family-lineage
+    toId: cl-mb93-birth-and-kin-confirmed
+    relation: supports
+    weight: 0.65
+    warrant: 世系齿录（并获1919年《祭母文》独立印证）直接支撑结论中的直系世系部分。
+    criticality: major
+
+  - id: arg-mb93-32
+    fromId: sc-mb93-mother-name-evidential
+    toId: cl-mb93-mother-name-layers
+    relation: supports
+    weight: 0.85
+    warrant: 三重史料边界考证直接支撑毛母名号分层核心结论（该子命题本身以 `requires` 绑定 `ev-mb93-mother-name-boundary`）。
+    criticality: keystone
+
+  - id: arg-mb93-33
+    fromId: ev-mb93-rgaspi-1915-wealth
+    toId: sc-mb93-early-rich-peasant
+    relation: contradicts
+    weight: 0.55
+    warrant: 毛泽民履历表明言“最后三年是富农”，个人简历称父亲虽为“善于用改良方法的剥削者”，但“达到富农地位仅二三年”，直接反驳1904年前后即已跨入富农之说。
+    criticality: major
+
+  - id: arg-mb93-34
+    fromId: ev-mb93-jusheng-7mou
+    toId: sc-mb93-7mou-date-1904
+    relation: supports
+    weight: 0.42
+    warrant: 金冲及传引毛泽连1973年回忆系买进毛菊生7亩于毛泽东十一岁（约1904—1905年），反对1915年说，但与斯诺同源（终极来源均为毛泽东本人）且按周岁晚于祖父卒年，故仅设中等权重。
+    criticality: moderate
+
+  - id: arg-mb93-35
+    fromId: sc-mb93-7mou-date-1904
+    toId: sc-mb93-early-rich-peasant
+    relation: supports
+    weight: 0.55
+    warrant: 早期跃升说以约1904—1905年增购7亩至22亩为前提。
+    criticality: major
+
+  - id: arg-mb93-36
+    fromId: ev-mb93-schram-class-doubt
+    toId: cl-mb93-class-label-anachronistic
+    relation: supports
+    weight: 0.4
+    warrant: 施拉姆指出中国农村极穷、毛泽东1936年可能稍微夸大了家庭阶级成分，直接支持对回溯套用现代阶级标签保持克制。
+    criticality: moderate
+
+  - id: arg-mb93-37
+    fromId: ev-mb93-schram-class-doubt
+    toId: sc-mb93-early-rich-peasant
+    relation: contradicts
+    weight: 0.25
+    warrant: 施拉姆怀疑毛泽东可能稍微夸大了家庭阶级成分，对早期跃升“富农”说构成保留；因本节点为疑点削弱项且 TMS `qualifies` 呈反向极性，采用低权重 `contradicts` 而非 `qualifies`。
+    criticality: minor
+
+  - id: arg-mb93-38
+    fromId: ev-mb93-gao-gradual-wealth
+    toId: sc-mb93-early-rich-peasant
+    relation: contradicts
+    weight: 0.22
+    warrant: 致富为1901—1920年渐进过程，1904年前是否已达“富农”存疑；因本节点为疑点削弱项且 TMS `qualifies` 呈反向极性，采用低权重 `contradicts` 而非 `qualifies`。
+    criticality: minor
+
+  - id: arg-mb93-39
+    fromId: ev-mb93-jin-mother-buddhism
+    toId: sc-mb93-mother-buddhism-impact
+    relation: supports
+    weight: 0.4
+    warrant: 金冲及传第1章明载毛母向孩子灌输“积德行善”“因果报应”信念，补足熏陶时点的传记依据（因与斯诺同源性较高，设中等偏低权重）。
+    criticality: moderate
+
+  - id: arg-mb93-40
+    fromId: ev-mb93-chang-halliday-wealth
+    toId: sc-mb93-early-rich-peasant
+    relation: supports
+    weight: 0.16
+    warrant: 代表海外传记对毛家财富定性光谱的最激进一端（“村中最富者之一”）；因其史料使用受学界广泛批评且未限定1893—1901年，仅设极低权重。
+    criticality: minor

@@ -1,0 +1,240 @@
+arguments:
+  - id: arg-ms02-01
+    fromId: ev-ms02-03
+    toId: sc-ms02-01
+    relation: supports
+    weight: 0.85
+    warrant: "1936年斯诺访谈关于8岁至13岁就读本地私塾的自述，是确定1902—1906年私塾求学时段最核心的正向依据（因另有年谱与地方考订路径，不设为 requires 以免单点雪崩）。"
+    criticality: major
+
+  - id: arg-ms02-02
+    fromId: ev-ms02-04
+    toId: sc-ms02-01
+    relation: supports
+    weight: 0.8
+    warrant: "1964年谈话及中发〔1972〕12号多次称读孔夫子“六年”；斯诺记复学至少半年，年谱记约一年，金冲及传等据此采用累计读法。"
+    criticality: major
+
+  - id: arg-ms02-03
+    fromId: ev-ms02-05
+    toId: sc-ms02-01
+    relation: supports
+    weight: 0.55
+    warrant: "《毛泽东年谱》等官方编年对1902—1906年与1909—1910年两段私塾的排比，从二手考订层面印证两段式累计。"
+    criticality: moderate
+
+  - id: arg-ms02-30
+    fromId: ev-ms02-17
+    toId: sc-ms02-01
+    relation: contradicts
+    weight: 0.15
+    warrant: "萧瑜1959年回忆录称毛自言仅随“王先生”读过两年，与“六年”累计说冲突；因属极晚出、政治敌对且经第三人转述，以极低权重 contradicts 入图（避免 qualifies 公式方向反号）。"
+    criticality: minor
+
+  - id: arg-ms02-04
+    fromId: ev-ms02-05
+    toId: sc-ms02-02
+    relation: supports
+    weight: 0.78
+    warrant: "分年据《毛泽东年谱》、塾师名据龙剑宇2003等（李锐书与年谱是否载全待核纸本）整编出南岸至井湾里五处私塾及四位塾师序列，是通说的主要依据。"
+    criticality: major
+
+  - id: arg-ms02-05
+    fromId: ev-ms02-03
+    toId: sc-ms02-02
+    relation: supports
+    weight: 0.4
+    warrant: "斯诺访谈8至13岁的总体就学时段为1902—1906年私塾迁转序列提供了外框锚点。"
+    criticality: minor
+
+  - id: arg-ms02-06
+    fromId: ev-ms02-10
+    toId: sc-ms02-02
+    relation: contradicts
+    weight: 0.35
+    warrant: "1936年斯诺与1949年萧三文本均未载1902—1906年塾师姓名，且官方文献内部存在四/五/“六”/八处计塾口径与异文；因由缺载推论后出整编属默证推理，采用中等偏低权重。"
+    criticality: moderate
+
+  - id: arg-ms02-31
+    fromId: ev-ms02-16
+    toId: sc-ms02-02
+    relation: contradicts
+    weight: 0.4
+    warrant: "张戎与哈利戴（2005）转引赵志超（1992）称多次转塾系被开除或“请走”，且1907年遭第4位塾师开除后停付学费，直接挑战中性“迁转”及1906年底离塾通说。"
+    criticality: moderate
+
+  - id: arg-ms02-07
+    fromId: ev-ms02-06
+    toId: sc-ms02-03a
+    relation: requires
+    weight: 0.9
+    warrant: "斯诺访谈与萧三传记关于以经书遮盖偷读旧小说的记述，是“私塾期偷读中国旧小说”这一单一口述命题的必要前提。"
+    criticality: keystone
+
+  - id: arg-ms02-32
+    fromId: ev-ms02-17
+    toId: sc-ms02-03a
+    relation: contradicts
+    weight: 0.15
+    warrant: "萧瑜1959年回忆录称毛十四五岁时躲在古墓后偷读最流行的两部小说，与8—13岁在私塾中偷读五种的记述存在轻微出入；因来源可靠性极低，以低权重 contradicts 入图（避免 qualifies 反号）。"
+    criticality: minor
+
+  - id: arg-ms02-08
+    fromId: ev-ms02-07
+    toId: sc-ms02-03b
+    relation: supports
+    weight: 0.9
+    warrant: "逐字核查证实斯诺1937/1944/1968各版及董乐山译本均无“8岁痛恨孔子”句，原文仅作“熟读经书但不喜欢（disliked them）”。"
+    criticality: keystone
+
+  - id: arg-ms02-09
+    fromId: ev-ms02-11
+    toId: sc-ms02-03b
+    relation: supports
+    weight: 0.6
+    warrant: "逐字比对直接证实三本在册数（萧三本多《封神演义》）、分期（“稍晚”）与第三部唐代演义书名（Fan T'ang／《说唐》／《隋唐》）上均存在确凿差异。"
+    criticality: moderate
+
+  - id: arg-ms02-13
+    fromId: ev-ms02-08
+    toId: sc-ms02-05
+    relation: requires
+    weight: 0.82
+    warrant: "1936年斯诺访谈关于约10岁逃学出走三日、离家约八里的自述，是逃学通行细节全包（10岁、八里、邹春培、“罢工”）的唯一源头前提。"
+    criticality: keystone
+
+  - id: arg-ms02-14
+    fromId: ev-ms02-13
+    toId: sc-ms02-05
+    relation: contradicts
+    weight: 0.55
+    warrant: "萧三1949年本在年龄（九岁）与距离（十来里路）上与斯诺（十岁、八里）不符，董译与萧三在“罢课／罢工”上用词有别，且两者均未点名塾师，削弱通行细节包的精确度。"
+    criticality: major
+
+  - id: arg-ms02-15
+    fromId: ev-ms02-09
+    toId: sc-ms02-05
+    relation: contradicts
+    weight: 0.38
+    warrant: "斯诺注明毛泽东笑着、幽默地套用现代政治术语回忆童年，削弱了将“罢工”按字面理解为10岁幼童政治抗争概念的解读。"
+    criticality: moderate
+
+  - id: arg-ms02-16
+    fromId: sc-ms02-01
+    toId: cl-ms02-01
+    relation: supports
+    weight: 1.0
+    warrant: "1902—1906年私塾求学时段与“六年”两段式累计口径的成立，是核心求学框架结论的主干支撑。"
+    criticality: keystone
+
+  - id: arg-ms02-17
+    fromId: sc-ms02-02
+    toId: cl-ms02-01
+    relation: supports
+    weight: 0.45
+    warrant: "五处私塾迁转序列通说为总体求学框架提供地方层面的补充，但受自身争议度制约而不主导框架本身。"
+    criticality: moderate
+
+  - id: arg-ms02-33
+    fromId: ev-ms02-18
+    toId: cl-ms02-01
+    relation: contradicts
+    weight: 0.12
+    warrant: "首次辍学原因与确切年份存在记账、父以“科举已废”唤回（李敏）、1907年被开除停费（张戎与哈利戴）诸晚出异说，轻微制约1906年底离塾边界的确定性（以低权重 contradicts 避免 qualifies 反号）。"
+    criticality: minor
+
+  - id: arg-ms02-19a
+    fromId: sc-ms02-03a
+    toId: cl-ms02-02
+    relation: supports
+    weight: 0.65
+    warrant: "私塾期以经书遮盖偷读旧小说的口述记述，支撑阅读启蒙经历本身具较高可信度的前半结论。"
+    criticality: major
+
+  - id: arg-ms02-19b
+    fromId: sc-ms02-03b
+    toId: cl-ms02-02
+    relation: supports
+    weight: 0.85
+    warrant: "斯诺各版无“8岁痛恨孔子”句及三本书目存在版本差异的文本核查，直接支撑剥离“自幼反孔”标签并审慎对待书目的结论。"
+    criticality: keystone
+
+  - id: arg-ms02-34
+    fromId: ev-ms02-12
+    toId: cl-ms02-02
+    relation: supports
+    weight: 0.6
+    warrant: "斯诺1936年访谈、萧三1949年本及金冲及传均将“无农民主角”反思置于1906年以后，且缺乏清末同时代旁证，支撑剥离“早熟阶级觉察”后见之明。"
+    criticality: major
+
+  - id: arg-ms02-21
+    fromId: ev-ms02-09
+    toId: cl-ms02-02
+    relation: supports
+    weight: 0.75
+    warrant: "斯诺访谈的1936年转译重组审校链路及“13岁后”叙事位置，直接强化去后见之明的审慎阅读史判断。"
+    criticality: major
+
+  - id: arg-ms02-22
+    fromId: ev-ms02-04
+    toId: cl-ms02-02
+    relation: supports
+    weight: 0.65
+    warrant: "1964年“那时很相信孔夫子，还写过文章”的晚年自述，直接支撑剥离“自幼反孔”标签的审慎结论（本条为1964年谈话进入 cl-ms02-02 的唯一路径）。"
+    criticality: moderate
+
+  - id: arg-ms02-35
+    fromId: ev-ms02-15
+    toId: cl-ms02-02
+    relation: contradicts
+    weight: 0.25
+    warrant: "佩恩1950年书所记毛对友人言“八岁起痛恨孔子”与“剥离自幼反孔”构成反向证词；因属无中文原话的间接转述、可信度低，以低权重 contradicts 入图（避免 qualifies 反号）。"
+    criticality: minor
+
+  - id: arg-ms02-24
+    fromId: ev-ms02-08
+    toId: cl-ms02-03
+    relation: supports
+    weight: 0.85
+    warrant: "1936年斯诺访谈保留的当事人自述，是“约9—10岁逃学出走约三日”核心口述叙事的唯一正向依据，避免重复计边。"
+    criticality: keystone
+
+  - id: arg-ms02-23
+    fromId: sc-ms02-05
+    toId: cl-ms02-03
+    relation: qualifies
+    weight: 0.6
+    warrant: "通行细节全包（10岁、八里、邹春培、“罢工”）的成立程度越高，对核心逃学叙事的印证越强、惩罚越小，反之则压低核心叙事的置信度（与 qualifies 公式同向）。"
+    criticality: moderate
+
+  - id: arg-ms02-25
+    fromId: sc-ms02-02
+    toId: cl-ms02-03
+    relation: qualifies
+    weight: 0.45
+    warrant: "私塾迁转时序通说（决定1903—1904年究属南岸邹春培抑或关公桥毛咏生）越稳固，对核心逃学叙事背景的限定越有利（与 qualifies 公式同向）。"
+    criticality: minor
+
+  - id: arg-ms02-26
+    fromId: ev-ms02-01
+    toId: cl-ms02-04
+    relation: supports
+    weight: 0.9
+    warrant: "1905年《停罢科举诏》与《申报》1905年9月6日电传上谕交叉互证，直接确证清廷立停科举的政令与日期。"
+    criticality: keystone
+
+  - id: arg-ms02-27
+    fromId: ev-ms02-02
+    toId: cl-ms02-04
+    relation: supports
+    weight: 0.75
+    warrant: "2006年国务院国发〔2006〕19号第96项原件与2022年湘潭市名录直接证实“韶山冲毛泽东旧居增补点”及南岸私塾单体获国家级文保合并登录。"
+    criticality: major
+
+  - id: arg-ms02-36
+    fromId: ev-ms02-14
+    toId: cl-ms02-04
+    relation: supports
+    weight: 0.3
+    warrant: "《清史稿·选举二》从二手史志层面补充1902年《钦定章程》与1904年《奏定章程》之更订及1905年会奏背景。"
+    criticality: moderate

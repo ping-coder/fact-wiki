@@ -1,0 +1,264 @@
+arguments:
+  - id: arg-mf06-01
+    fromId: ev-mf06-01
+    toId: sc-mf06-labour-duration
+    relation: requires
+    weight: 0.85
+    warrant: "若毛泽东13岁辍学务农与夜间记账的口述追述不成立，则1906年末至1909年务农记账主线将失去最直接的事实来源。"
+    criticality: keystone
+
+  - id: arg-mf06-02
+    fromId: ev-mf06-10
+    toId: sc-mf06-labour-duration
+    relation: supports
+    weight: 0.20
+    warrant: "深夜遮窗偷读《盛世危言》的细节侧证了其在辍学务农期间被父亲严控夜间时间、仍坚持自学的日常状态（与 ev-mf06-01 同出斯诺 Modern Library 1944年版 p. 127 同一段，非独立印证）。"
+    criticality: minor
+
+  - id: arg-mf06-03
+    fromId: sc-mf06-marriage-date-cohab-uncertain
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.75
+    warrant: "婚年（1907—1909诸说）分歧、4岁与6岁的年龄差偏差以及同居问题缺乏同时代佐证，直接印证了本时期高度依赖事后追述的史料边界。"
+    criticality: major
+
+  - id: arg-mf06-04
+    fromId: ev-mf06-02
+    toId: sc-mf06-pond-confrontation
+    relation: requires
+    weight: 0.80
+    warrant: "家宴当众受斥、骂父离家、池塘边威胁跳塘与“一膝下跪”的口述是构成“跳塘对峙反映尖锐代际冲突”推论的唯一核心依据。"
+    criticality: keystone
+
+  - id: arg-mf06-05
+    fromId: ev-mf06-03
+    toId: sc-mf06-pond-confrontation
+    relation: supports
+    weight: 0.65
+    warrant: "家中围绕饮食待遇、周济穷人形成的“两派”张力与母亲的迂回策略，为单次池塘对峙提供了长期家庭矛盾背景。"
+    criticality: major
+
+  - id: arg-mf06-06
+    fromId: ev-mf06-04b
+    toId: sc-mf06-pond-confrontation
+    relation: contradicts
+    weight: 0.25
+    warrant: "费根（2002）关于1930年代反父权话语潮流可能夸大冲突程度的批评，以及潘佐夫与莱文（2012）认为毛贻昌远不像毛后来回忆的那么坏的修正解读，均削弱了对父子冲突尖锐程度的字面评估。"
+    criticality: moderate
+
+  - id: arg-mf06-07
+    fromId: ev-mf06-04a
+    toId: sc-mf06-political-metaphor-retro
+    relation: supports
+    weight: 0.85
+    warrant: "斯诺第126页脚注明确记录毛系幽默发笑地使用政治术语，结合第126—127页毛承认父严使其受益的平衡自评，强力支撑其属1936年带幽默色彩的事后政治隐喻重构（核心“事后重构”亦由 ev-mf06-03 术语本身支撑，故不滥用 requires）。"
+    criticality: major
+
+  - id: arg-mf06-08
+    fromId: ev-mf06-03
+    toId: sc-mf06-political-metaphor-retro
+    relation: supports
+    weight: 0.60
+    warrant: "文本直接使用“Ruling Power”“Opposition”“United Front”等典型1936年政治语汇，明显超出1906年13岁农家少年的概念范畴。"
+    criticality: moderate
+
+  - id: arg-mf06-09
+    fromId: ev-mf06-14
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.55
+    warrant: "斯诺原文未提及《校邠庐抗议》与《史记》《汉书》（系潘佐夫转引年谱2002年印本），而部分书目明确归属1910年东山时期，说明后世传记对1909年阅读史存在叠加整合，需严守强弱史料边界。"
+    criticality: moderate
+
+  - id: arg-mf06-10
+    fromId: ev-mf06-05
+    toId: sc-mf06-marriage-ritual-status
+    relation: requires
+    weight: 0.90
+    warrant: "《韶山毛氏族谱》（1941年四修本）齿录卷十五载明“元配罗氏”生卒干支、葬地与立嗣，是确立罗氏宗法元配身份不可或缺的强证基石。"
+    criticality: keystone
+
+  - id: arg-mf06-11
+    fromId: ev-mf06-08
+    toId: sc-mf06-marriage-ritual-status
+    relation: supports
+    weight: 0.65
+    warrant: "罗氏过门居毛家至1910年病逝及毛1925年、1950年对罗家姻亲的往来，从社会实践层面印证了该宗法婚姻的成立（1925、1950年往来出自胡长明系列考证与赵志超2000，肖特未载病逝与往来）。"
+    criticality: major
+
+  - id: arg-mf06-12
+    fromId: ev-mf06-06
+    toId: sc-mf06-marriage-ritual-status
+    relation: supports
+    weight: 0.60
+    warrant: "当事人1936年确认婚事出自父母安排（斯诺 Modern Library 1944年版 p. 145），从当事人一侧印证过门与包办婚姻事实；其“不视其为妻”的主观否认，由 arg-mf06-26 在结论层体现（避免原 qualifies 边产生“证据越强惩罚越小”的极性反号）。"
+    criticality: moderate
+
+  - id: arg-mf06-13
+    fromId: ev-mf06-07
+    toId: sc-mf06-marriage-date-cohab-uncertain
+    relation: supports
+    weight: 0.85
+    warrant: "《年谱》1907—1908年合并条及跨1907—1909年的文献分歧，加上按1889/1893生年核算出的4.18周岁差距与“14岁/20岁”口述间的偏差，直接说明婚年难以精确锁定。"
+    criticality: major
+
+  - id: arg-mf06-14
+    fromId: ev-mf06-06
+    toId: sc-mf06-marriage-date-cohab-uncertain
+    relation: supports
+    weight: 0.60
+    warrant: "斯诺文本仅有毛泽东1936年单方面否认同居的追述，且系在回忆长沙时期顺带提及、未提罗氏病逝，不足以构成同时代独立确证。"
+    criticality: major
+
+  - id: arg-mf06-15
+    fromId: ev-mf06-05
+    toId: sc-mf06-marriage-date-cohab-uncertain
+    relation: supports
+    weight: 0.55
+    warrant: "族谱未载具体成婚年月日与是否圆房，同时其确凿的生卒干支反过来暴露了“14岁娶20岁”口述中的虚实岁/概数误差。"
+    criticality: moderate
+
+  - id: arg-mf06-16
+    fromId: ev-mf06-09
+    toId: sc-mf06-reform-books-reschooling
+    relation: supports
+    weight: 0.30
+    warrant: "该书1895年前已有十四卷刻本行世，为毛1936年所述的阅读提供版本上的可能性。"
+    criticality: minor
+
+  - id: arg-mf06-17
+    fromId: ev-mf06-10
+    toId: sc-mf06-reform-books-reschooling
+    relation: requires
+    weight: 0.80
+    warrant: "若《盛世危言》未激发毛泽东恢复学业的愿望，则“早期改良派读物推动1909年复学”的因果链条即失去核心依据。"
+    criticality: keystone
+
+  - id: arg-mf06-18
+    fromId: ev-mf06-11
+    toId: sc-mf06-reform-books-reschooling
+    relation: supports
+    weight: 0.75
+    warrant: "1909年先随“失业法科学生”（乌龟井／乌龟颈塾师存毛简臣／毛岱钟两说；潘佐夫作住一年）读半年、1910年春转随“老儒”（毛麓钟）读经史时论，构成了复学落地的具体路径与跨年衔接。"
+    criticality: major
+
+  - id: arg-mf06-19
+    fromId: ev-mf06-12
+    toId: sc-mf06-reform-books-reschooling
+    relation: supports
+    weight: 0.50
+    warrant: "“瓜分小册子”与激进教师（党史多比定李漱清）的影响展现了早期救亡意识的萌芽，而其在斯诺叙事中紧接1910年长沙抢米风潮的位置亦印证了时间线跨入1910年。"
+    criticality: moderate
+
+  - id: arg-mf06-21
+    fromId: ev-mf06-14
+    toId: sc-mf06-reform-books-reschooling
+    relation: supports
+    weight: 0.30
+    warrant: "斯诺与年谱文本比对直接支撑本推论后半句关于“部分传记提及的书目与救亡启蒙跨入1910年”的边界限定（为避免 TMS qualifies 公式在排除项上出现“证据越强惩罚越小”的极性反号，改以正向边界命题接入 supports）。"
+    criticality: minor
+
+  - id: arg-mf06-22
+    fromId: sc-mf06-labour-duration
+    toId: cl-mf06-patriarchal-tension
+    relation: supports
+    weight: 0.70
+    warrant: "辍学务农与夜间记账为父子冲突提供了具体的家庭经济控制与劳作压抑背景。"
+    criticality: major
+
+  - id: arg-mf06-23
+    fromId: sc-mf06-pond-confrontation
+    toId: cl-mf06-patriarchal-tension
+    relation: supports
+    weight: 0.80
+    warrant: "跳塘对峙与家庭两派的冲突经验支撑了“存在现实反权威博弈”这一半核心结论。"
+    criticality: major
+
+  - id: arg-mf06-24
+    fromId: sc-mf06-political-metaphor-retro
+    toId: cl-mf06-patriarchal-tension
+    relation: supports
+    weight: 0.75
+    warrant: "确认政治术语系1936年带幽默色彩的事后重构，直接支撑了“不宜按字面政治化解读”的限定判断。"
+    criticality: major
+
+  - id: arg-mf06-25
+    fromId: sc-mf06-marriage-ritual-status
+    toId: cl-mf06-arranged-marriage-duality
+    relation: requires
+    weight: 0.80
+    warrant: "宗法礼制上罗氏“元配”身份的登记，是构成“双重面貌”结论不可或缺的一极。"
+    criticality: keystone
+
+  - id: arg-mf06-26
+    fromId: ev-mf06-06
+    toId: cl-mf06-arranged-marriage-duality
+    relation: supports
+    weight: 0.85
+    warrant: "毛泽东1936年“从未同居、不视其为妻”的明确口述否认，强力支撑了“双重面貌”结论中主观否认的一极。"
+    criticality: major
+
+  - id: arg-mf06-27
+    fromId: sc-mf06-marriage-date-cohab-uncertain
+    toId: cl-mf06-arranged-marriage-duality
+    relation: supports
+    weight: 0.75
+    warrant: "婚年（1907—1909诸说）与是否同居缺乏同时代确证，解释了为何结论必须保留史料空白而非单向裁断。"
+    criticality: major
+
+  - id: arg-mf06-28
+    fromId: sc-mf06-reform-books-reschooling
+    toId: cl-mf06-intellectual-turning-point
+    relation: requires
+    weight: 0.85
+    warrant: "《盛世危言》激发复学及1909—1910年两阶段私塾衔接，直接支撑了“走出韶山前早期改良派启蒙过渡”的核心结论。"
+    criticality: keystone
+
+  - id: arg-mf06-29
+    fromId: sc-mf06-labour-duration
+    toId: cl-mf06-intellectual-turning-point
+    relation: supports
+    weight: 0.55
+    warrant: "对全日农活的不满与深夜坚持偷读，构成了促成毛泽东转向复学与外部新知的内在推力。"
+    criticality: moderate
+
+  - id: arg-mf06-30
+    fromId: sc-mf06-political-metaphor-retro
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.75
+    warrant: "政治隐喻的事后重构揭示了1936年单一追述在心理动机层面的史料局限，支撑本时期的史料边界结论。"
+    criticality: major
+
+  - id: arg-mf06-31
+    fromId: ev-mf06-05
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.50
+    warrant: "《韶山毛氏族谱》四修本录文直接支撑本结论后半句关于“族谱所载罗氏生卒名分具备强证基础”的判断。"
+    criticality: moderate
+
+  - id: arg-mf06-32
+    fromId: ev-mf06-09
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.45
+    warrant: "《盛世危言全编》1895年刻本影像直接支撑本结论后半句关于晚清刊本具备强证基础的判断。"
+    criticality: moderate
+
+  - id: arg-mf06-33
+    fromId: ev-mf06-13
+    toId: cl-mf06-oral-boundary
+    relation: supports
+    weight: 0.40
+    warrant: "《校邠庐抗议》1892年刻本影像与《大清德宗景皇帝实录》1898年刷印记载，直接支撑晚清刊本与实录具备强证基础的判断（而不误用于证明毛泽东1909年个人阅读）。"
+    criticality: minor
+
+  - id: arg-mf06-34
+    fromId: ev-mf06-15
+    toId: cl-mf06-patriarchal-tension
+    relation: contradicts
+    weight: 0.20
+    warrant: "白鲁恂的心理史学推演与张戎、哈利戴的敌意持续立场，对将父子冲突限定于阶段性劳作博弈的平衡结论构成轻度反证制约（二者均属诠释性读法，未提供同时代新史料，故取低权重；为避免 TMS qualifies 公式“证据越强惩罚越小”的极性反号，改用低权重 contradicts 而非 qualifies）。"
+    criticality: minor

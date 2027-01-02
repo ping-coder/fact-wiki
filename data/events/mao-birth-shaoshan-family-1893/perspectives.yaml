@@ -1,0 +1,70 @@
+perspectives:
+  - id: persp-mb93-official-chronicle
+    school: 官方传记与早期党内传记视角
+    summary: 采用斯诺的数字与时序：祖父典田、父亲当兵后赎田，约毛泽东10—11岁时买进堂弟毛菊生七亩达22亩，后积资两三千元、称韶山冲“财东”（金冲及传不分阶级分期；萧三称由中农成为富农，且自身系年有出入）；幼年多在湘乡外婆家，1902年回韶山入塾；出生时家仍处负债赎田期。在增购7亩时序上与部分海外传记（如潘佐夫直接引金书第2页）一致。注：《毛泽东年谱（1893—1949）》上卷原文待核纸本，本视角暂不将逄先知与中央文献研究室列为代表。
+    proponents:
+      - 金冲及
+      - 萧三
+    reliesOnEvidenceIds:
+      - ev-mb93-birth-zupu
+      - ev-mb93-family-lineage
+      - ev-mb93-shangwuchang-house
+      - ev-mb93-mother-jimuwen-1919
+      - ev-mb93-tangjiatuo-fostering
+      - ev-mb93-snow-land-15-to-22
+      - ev-mb93-jusheng-7mou
+      - ev-mb93-jin-mother-buddhism
+      - ev-mb93-pre1904-15mou-ceiling
+      - ev-mb93-party-history-class
+    challengedByEvidenceIds:
+      - ev-mb93-rgaspi-1915-wealth
+    supportedClaimIds:
+      - cl-mb93-birth-and-kin-confirmed
+      - cl-mb93-no-backdating-wealth
+      - cl-mb93-maternal-childhood-probable
+      - sc-mb93-7mou-date-1904
+
+  - id: persp-mb93-overseas-biography
+    school: 海外传记与富农—商农转型视角
+    summary: "以斯诺1936年访谈为重要起点，在增购7亩时序上与中国官方传记一致（潘佐夫等引用了俄藏1939年履历表，仅用于母名 Suqin，家境时序仍沿用斯诺与金冲及），分歧主要在评价框架（如肖特认为毛泽东出生时约2.5英亩水田按当时标准相对殷实［comfortably off］；潘佐夫以“profiteers like Mao's father”形容毛贻昌的谷米经营）。需注意施拉姆（1966）虽转述毛自述，却明确持保留态度，认为毛可能稍微夸大了家庭阶级成分，故不列为本派“富农—商农”代表。更激进的通俗批判传记 Chang & Halliday（2005）称毛贻昌“成为村中最富者之一”，其史料使用受学界广泛批评（见 Benton & Lin eds., Was Mao Really a Monster?, Routledge, 2009/2010, ISBN 978-0-415-49329-1）。"
+    proponents:
+      - 菲利普·肖特（Philip Short）
+      - 亚历山大·潘佐夫（Alexander Pantsov）
+    reliesOnEvidenceIds:
+      - ev-mb93-snow-birth-and-father
+      - ev-mb93-snow-buddhism-charity
+      - ev-mb93-snow-land-15-to-22
+      - ev-mb93-western-biographies-class
+      - ev-mb93-chang-halliday-wealth
+    challengedByEvidenceIds:
+      - ev-mb93-rgaspi-1915-wealth
+      - ev-mb93-no-1890s-ledger
+      - ev-mb93-schram-class-doubt
+    supportedClaimIds:
+      - sc-mb93-early-rich-peasant
+      - cl-mb93-maternal-childhood-probable
+
+  - id: persp-mb93-source-criticism
+    school: 韶山纪念馆地方史与毛泽民档案派（文物—口述互证）
+    summary: 主张“文物和老人对话”，对口述材料以采信为主：采信1939年毛泽民俄藏《履历表》所载母名“文素勤”及1966年以来关于“文七妹”“秀勤”的亲属口述；依毛泽民履历表主张1915年购田（曹耘山一系，并强调毛泽民对家庭致富的作用）；依高菊村（2015）所录老人访谈主张“1901—1920年渐进富裕”；并据毛耀辉2013年转述与老人座谈认为1950年土改未划定任何有产阶级成分（该问题存在两说，迄今未见土改成分档案原件）。注：关于斯诺口述多层翻译与阶级标签克制的方法论批判立场，属本条目编纂立场（见 event.yaml methodologyNote），不冒归具体学者名下。
+    proponents:
+      - 高菊村
+      - 刘胜生
+      - 龙正才
+      - 曹耘山
+    reliesOnEvidenceIds:
+      - ev-mb93-mother-name-boundary
+      - ev-mb93-rgaspi-1915-wealth
+      - ev-mb93-no-1890s-ledger
+      - ev-mb93-tangjiatuo-fostering
+      - ev-mb93-gao-gradual-wealth
+    challengedByEvidenceIds:
+      - ev-mb93-snow-land-15-to-22
+      - ev-mb93-jusheng-7mou
+      - ev-mb93-western-biographies-class
+    supportedClaimIds:
+      - sc-mb93-mother-name-evidential
+      - cl-mb93-mother-name-layers
+      - cl-mb93-maternal-childhood-probable
+      - cl-mb93-no-backdating-wealth
+      - cl-mb93-class-label-anachronistic
