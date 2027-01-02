@@ -10,3 +10,8 @@ export interface PublicRepoActionProps {
   testId?: string;
   children: React.ReactNode;
 }
+
+export interface PreviewDraftBadgeProps {
+  isDraft: boolean;
+  className?: string;
+}
