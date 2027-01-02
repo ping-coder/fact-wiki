@@ -1,0 +1,125 @@
+timeline:
+  - id: tl-mf06-01
+    dateDisplay: "1906年末（斯诺记13岁）"
+    sortKey: "1906-12-01-01"
+    title: "离开私塾，开始全日务农与夜间记账"
+    summary: "毛泽东按父意（施拉姆、潘佐夫；张戎、哈利戴作1907年被塾师开除）离开韶山井湾里私塾（毛宇居处；周岁13岁区间为1906-12-26至1907-12-25），白天随长工从事全日农活，夜间用算盘替毛贻昌记账。"
+    phase: "辍学劳作"
+    evidenceIds:
+      - ev-mf06-01
+    claimIds:
+      - sc-mf06-labour-duration
+
+  - id: tl-mf06-02
+    dateDisplay: "约1906年（斯诺记13岁左右）"
+    sortKey: "1906-12-15-01"
+    title: "当众骂父、池塘对峙与“一膝下跪”妥协"
+    summary: "据1936年口述，家宴中父骂其“懒而无用”，毛当众骂了父亲（I cursed him；董乐山译“我骂了他”）并离家至池塘边威胁跳塘，最终以单膝下跪换取父诺不再殴打。萧三（1949）与金冲及传（1996）另有细节异文。"
+    phase: "父子冲突"
+    evidenceIds:
+      - ev-mf06-02
+      - ev-mf06-03
+      - ev-mf06-04a
+      - ev-mf06-04b
+    claimIds:
+      - sc-mf06-pond-confrontation
+      - cl-mf06-patriarchal-tension
+
+  - id: tl-mf06-03
+    dateDisplay: "1907年—1909年夏"
+    sortKey: "1907-06-01-01"
+    title: "持续务农与深夜遮窗偷读《盛世危言》"
+    summary: "务农记账时长诸说一至三年（金冲及传作约两年，龙剑宇2003作约三年，潘佐夫时序下或仅一年多）；其间毛深夜遮窗偷读郑观应《盛世危言》，激发了恢复学业的愿望。"
+    phase: "辍学劳作"
+    evidenceIds:
+      - ev-mf06-01
+      - ev-mf06-09
+      - ev-mf06-10
+    claimIds:
+      - sc-mf06-labour-duration
+      - sc-mf06-reform-books-reschooling
+
+  - id: tl-mf06-04
+    dateDisplay: "1907年末或1908年"
+    sortKey: "1907-11-15-01"
+    title: "奉父母之命迎娶罗氏（婚年存1907—1909诸说）"
+    summary: "父母为其包办迎娶罗合楼长女罗氏（生于1889年10月20日）。《毛泽东年谱》作1907—1908年合并条目，未定确年；部分国内资料作1907年，肖特、张戎等作1908年，潘佐夫作1907年末或1908年，赵志超（2000）另作1909年来到毛家；是否同居无同时代确证。"
+    phase: "包办婚姻"
+    evidenceIds:
+      - ev-mf06-05
+      - ev-mf06-06
+      - ev-mf06-07
+      - ev-mf06-08
+    claimIds:
+      - sc-mf06-marriage-ritual-status
+      - sc-mf06-marriage-date-cohab-uncertain
+
+  - id: tl-mf06-05
+    dateDisplay: "1909年秋"
+    sortKey: "1909-09-01-01"
+    title: "复学乌龟井私塾（塾师诸说：毛简臣／毛岱钟）"
+    summary: "毛因渴望复学与厌倦农活同父争吵离家，先赴“失业的法科学生”处学习约半年（潘佐夫作婚后不久即去住一年）。乌龟井（一作乌龟颈）塾师比定存两说：旧说毛岱钟，韶山纪念馆系统近年著作改定为其父毛简臣。"
+    phase: "复学启蒙"
+    evidenceIds:
+      - ev-mf06-10
+      - ev-mf06-11
+      - ev-mf06-14
+    claimIds:
+      - sc-mf06-reform-books-reschooling
+      - cl-mf06-intellectual-turning-point
+
+  - id: tl-mf06-06
+    dateDisplay: "1910年2月11日（宣统二年正月初二，衔接参考）"
+    sortKey: "1910-02-11-01"
+    title: "罗氏在毛家病逝（婚姻终结边界）"
+    summary: "罗氏因痢疾病逝（周岁20岁，传统跨年虚岁22岁；韶山市政府网作“正月初三”不采），葬于韶山南岸土地冲楠竹坨。该节点标志名义婚姻终结。"
+    phase: "衔接与终结"
+    evidenceIds:
+      - ev-mf06-05
+      - ev-mf06-08
+    claimIds:
+      - sc-mf06-marriage-ritual-status
+      - cl-mf06-arranged-marriage-duality
+
+  - id: tl-mf06-07
+    dateDisplay: "1910年春—夏（衔接参考）"
+    sortKey: "1910-03-01-01"
+    title: "转赴东茅塘从毛麓钟复读并接触救亡思潮"
+    summary: "随秀才毛麓钟（堂伯父，金冲及传作堂叔）读经史时论，并受“激进教师”（党史多比定为维新派教师李漱清，见金冲及传）与“瓜分小册子”影响（同年秋考入东山高小，另入后续波次）。"
+    phase: "衔接与终结"
+    evidenceIds:
+      - ev-mf06-11
+      - ev-mf06-12
+      - ev-mf06-14
+    claimIds:
+      - sc-mf06-reform-books-reschooling
+      - cl-mf06-intellectual-turning-point
+
+  - id: tl-mf06-08
+    dateDisplay: "1936年夏秋（陕北保安）"
+    sortKey: "1936-09-01-01"
+    title: "向斯诺口述早年经历（核心口述史料生成）"
+    summary: "毛泽东在陕北保安接受埃德加·斯诺采访，追述13岁冲突、务农记账、读《盛世危言》及否认包办婚姻（后收于1937/1938年《红星照耀中国》）。"
+    phase: "史料生成"
+    evidenceIds:
+      - ev-mf06-01
+      - ev-mf06-02
+      - ev-mf06-03
+      - ev-mf06-04a
+      - ev-mf06-06
+      - ev-mf06-10
+    claimIds:
+      - sc-mf06-political-metaphor-retro
+      - cl-mf06-oral-boundary
+
+  - id: tl-mf06-09
+    dateDisplay: "1941年（民国三十年辛巳）"
+    sortKey: "1941-01-01-01"
+    title: "《韶山毛氏族谱》（四修本）载录罗氏为元配并立嗣"
+    summary: "四修族谱（纂修人存诸说）在齿录卷十五载录“元配罗氏”（各录文有元配/原配之异）生卒葬地，并将毛岸龙（远智）立为罗氏嗣子。"
+    phase: "史料生成"
+    evidenceIds:
+      - ev-mf06-05
+    claimIds:
+      - sc-mf06-marriage-ritual-status
+      - cl-mf06-arranged-marriage-duality
