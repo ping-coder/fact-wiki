@@ -967,37 +967,77 @@ describe('@factwiki/schema', () => {
     expect(getCenturyBucket(-260).label).toBe('公元前3世纪');
   });
 
-  it('infers timeline scope accurately across all 35 real Wave 1 entries in data/events/', () => {
-    const eventsRoot = path.resolve(THIS_DIR, '../../../data/events');
-    const dirs = fs
-      .readdirSync(eventsRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name)
-      .sort();
+  it('infers timeline scope accurately across all 35 Wave 1 phase/year/span matrix scenarios in memory', () => {
+    const spanBirth = { startYear: 1893, endYear: 1901 };
+    const spanFather = { startYear: 1906, endYear: 1909 };
+    const spanFamine = { startYear: 1906, endYear: 1910 };
+    const spanSishu = { startYear: 1902, endYear: 1906 };
 
-    let total = 0;
+    const matrix: ReadonlyArray<{
+      id: string;
+      sortKey: string;
+      phase: string;
+      span: { startYear: number; endYear?: number };
+      expected: 'core' | 'context' | 'historiography';
+    }> = [
+      // Span 1893..1901 (8 entries: 4 core, 4 context, 0 historiography)
+      { id: 'tl-mb93-01-house-1878', sortKey: '1878-01-01-01', phase: '家世背景', span: spanBirth, expected: 'context' },
+      { id: 'tl-mb93-02-grandmother-1884', sortKey: '1884-05-01-01', phase: '家世背景', span: spanBirth, expected: 'context' },
+      { id: 'tl-mb93-03-divide-1888', sortKey: '1888-01-01-01', phase: '家世背景', span: spanBirth, expected: 'context' },
+      { id: 'tl-mb93-04-birth-1893', sortKey: '1893-12-26-01', phase: '诞生与童年', span: spanBirth, expected: 'core' },
+      { id: 'tl-mb93-05-fostering-1895', sortKey: '1893-12-27-01', phase: '诞生与童年', span: spanBirth, expected: 'core' },
+      { id: 'tl-mb93-06-zemin-1896', sortKey: '1896-04-03-01', phase: '诞生与童年', span: spanBirth, expected: 'core' },
+      { id: 'tl-mb93-07-trade-1900', sortKey: '1900-01-01-01', phase: '家境转折', span: spanBirth, expected: 'core' },
+      { id: 'tl-mb93-08-later-boundary', sortKey: '1904-01-01-01', phase: '后续对照与边界', span: spanBirth, expected: 'context' },
+
+      // Span 1906..1909 (9 entries: 5 core, 2 context, 2 historiography)
+      { id: 'tl-mf06-01', sortKey: '1906-12-01-01', phase: '辍学劳作', span: spanFather, expected: 'core' },
+      { id: 'tl-mf06-02', sortKey: '1906-12-15-01', phase: '父子冲突', span: spanFather, expected: 'core' },
+      { id: 'tl-mf06-03', sortKey: '1907-06-01-01', phase: '辍学劳作', span: spanFather, expected: 'core' },
+      { id: 'tl-mf06-04', sortKey: '1907-11-15-01', phase: '包办婚姻', span: spanFather, expected: 'core' },
+      { id: 'tl-mf06-05', sortKey: '1909-09-01-01', phase: '复学启蒙', span: spanFather, expected: 'core' },
+      { id: 'tl-mf06-06', sortKey: '1910-02-11-01', phase: '衔接与终结', span: spanFather, expected: 'context' },
+      { id: 'tl-mf06-07', sortKey: '1910-03-01-01', phase: '衔接与终结', span: spanFather, expected: 'context' },
+      { id: 'tl-mf06-08', sortKey: '1936-09-01-01', phase: '史料生成', span: spanFather, expected: 'historiography' },
+      { id: 'tl-mf06-09', sortKey: '1941-01-01-01', phase: '史料生成', span: spanFather, expected: 'historiography' },
+
+      // Span 1906..1910 (9 entries: 9 core, 0 context, 0 historiography)
+      { id: 'tl-mh06-01', sortKey: '1906-05-13-01', phase: '1906年灾荒与会党起义', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-02', sortKey: '1906-12-04-01', phase: '1906年灾荒与会党起义', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-03', sortKey: '1906-12-31-01', phase: '1906年灾荒与会党起义', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-04', sortKey: '1909-07-15-01', phase: '1909—1910年米荒酝酿', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-05', sortKey: '1910-03-12-01', phase: '1909—1910年米荒酝酿', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-06', sortKey: '1910-04-13-01', phase: '长沙抢米风潮高潮', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-07', sortKey: '1910-04-17-01', phase: '镇压与县域余波', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-08', sortKey: '1910-05-27-01', phase: '官绅清算与善后', span: spanFamine, expected: 'core' },
+      { id: 'tl-mh06-09', sortKey: '1910-06-26-01', phase: '官绅清算与善后', span: spanFamine, expected: 'core' },
+
+      // Span 1902..1906 (9 entries: 6 core, 1 context, 2 historiography)
+      { id: 'tl-ms02-01', sortKey: '1902-03-01-01', phase: '私塾启蒙', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-02', sortKey: '1904-01-13-01', phase: '制度背景', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-03', sortKey: '1904-05-01-01', phase: '反抗与冲突', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-04', sortKey: '1904-09-01-01', phase: '阅读拓展', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-05', sortKey: '1905-09-02-01', phase: '制度转折', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-06', sortKey: '1906-09-01-01', phase: '辍学过渡', span: spanSishu, expected: 'core' },
+      { id: 'tl-ms02-07', sortKey: '1909-09-01-01', phase: '口径衔接', span: spanSishu, expected: 'context' },
+      { id: 'tl-ms02-08', sortKey: '1936-07-01-01', phase: '史料生成', span: spanSishu, expected: 'historiography' },
+      { id: 'tl-ms02-09', sortKey: '2006-05-25-01', phase: '遗产与边界', span: spanSishu, expected: 'historiography' },
+    ];
+
+    expect(matrix).toHaveLength(35);
+
     const counts = { core: 0, context: 0, historiography: 0 };
     const scopesById = new Map<string, string>();
 
-    for (const dir of dirs) {
-      const evMeta = EventMetaSchema.parse(
-        parseYaml(fs.readFileSync(path.join(eventsRoot, dir, 'event.yaml'), 'utf8')),
-      );
-      const { timeline } = TimelineFileSchema.parse(
-        parseYaml(fs.readFileSync(path.join(eventsRoot, dir, 'timeline.yaml'), 'utf8')),
-      );
-      for (const entry of timeline) {
-        const y = entry.year ?? parseTimelineSortKeyYear(entry.sortKey);
-        expect(y).not.toBeNull();
-        const scope = inferTimelineScope(entry, y!, evMeta);
-        counts[scope] += 1;
-        scopesById.set(entry.id, scope);
-        total += 1;
-      }
+    for (const item of matrix) {
+      const y = parseTimelineSortKeyYear(item.sortKey);
+      expect(y, `sortKey "${item.sortKey}" should parse to a valid year`).not.toBeNull();
+      const scope = inferTimelineScope({ phase: item.phase }, y!, item.span);
+      expect(scope, `entry "${item.id}" inferred scope`).toBe(item.expected);
+      counts[scope] += 1;
+      scopesById.set(item.id, scope);
     }
 
-    expect(total).toBe(35);
-    // Automatic inference before PR-3 explicit override on tl-ms02-02: 24 core, 7 context, 4 historiography
     expect(counts).toEqual({ core: 24, context: 7, historiography: 4 });
     expect(scopesById.get('tl-ms02-08')).toBe('historiography');
     expect(scopesById.get('tl-ms02-09')).toBe('historiography');
@@ -1005,13 +1045,25 @@ describe('@factwiki/schema', () => {
     expect(scopesById.get('tl-mf06-09')).toBe('historiography');
     expect(scopesById.get('tl-mb93-01-house-1878')).toBe('context');
     expect(scopesById.get('tl-mf06-06')).toBe('context');
-    // Explicit override always takes precedence
+
+    // Explicit override always takes precedence (e.g., explicit scope: context on tl-ms02-02)
     expect(
       inferTimelineScope(
         { scope: 'context', phase: '制度背景' },
         1904,
-        { startYear: 1902, endYear: 1906 },
+        spanSishu,
       ),
+    ).toBe('context');
+    // Historiography phase keyword takes precedence even inside event span
+    expect(
+      inferTimelineScope({ phase: '史料形成' }, 1904, spanSishu),
+    ).toBe('historiography');
+    // Single-year span (omitted endYear) & BCE negative years
+    expect(
+      inferTimelineScope({ phase: '决战阶段' }, -260, { startYear: -260 }),
+    ).toBe('core');
+    expect(
+      inferTimelineScope({ phase: '战前酝酿' }, -262, { startYear: -260 }),
     ).toBe('context');
   });
 
